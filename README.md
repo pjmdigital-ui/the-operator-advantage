@@ -23,15 +23,14 @@ Landing and signup page for **operatoradvantage.io**, presenting the parent bran
 
 ### Capturing signups (built: native GHL form)
 
-The page embeds the GHL form "The Operator Advantage - Signup" (First name, Email, a required "Send me" checkbox with both publications). Its styling is in `ghl/form.css`, pasted into the form's Custom CSS. Two published workflows tag contacts on submit: `pub:ai-operator` / `pub:strategic-operator`, plus `oa-subscriber`. All IDs are in `docs/asset-ids.md`.
+For now the page presents one list and does not mention the two publications. The page embeds the GHL form "The Operator Advantage - Signup" (First name, Email). Its styling is in `ghl/form.css`, pasted into the form's Custom CSS. The published workflow "OA - Tag subscribers" tags every submission `oa-subscriber`. All IDs are in `docs/asset-ids.md`.
 
-No confirmation (double opt-in) email exists yet. The thank-you message tells readers to check their inbox, so one still needs writing and adding to the workflows.
+No confirmation (double opt-in) email exists yet. The thank-you message tells readers to check their inbox, so one still needs writing and adding to the workflow.
 
 ## Still placeholders or open decisions (from the brand brief)
 
 - `/privacy` and `/terms` links point to pages that don't exist yet.
-- The cadences (weekly and twice a month) are the brief's proposals. Change the labels in the cards and checkboxes if they shift.
 - Meridiann is intentionally not mentioned, since its relationship to the brand is unconfirmed.
 - Brand name, publication names, tagline and authorship are still to be confirmed. Check operatoradvantage.io registration and the existing "Operator Advantage AI Newsletter" before launch.
-- Whether readers subscribe to each publication separately: the form lets them choose, with both checked by default.
+- The two publications are held back for now: no publication names on the page, no choice in the form.
 - Use of Todd's list: the brief's list-use and consent questions should be settled before anyone from it is added.
