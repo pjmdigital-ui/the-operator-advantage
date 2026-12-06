@@ -7,12 +7,19 @@ Landing and signup page for **operatoradvantage.io**, presenting the parent bran
 
 `index.html` is a standalone preview. Open it in a browser to see the page.
 
+## Branding
+
+- Logo: `assets/logo-full.webp` (full lockup with tagline), cropped to `assets/logo-icon.png` (OA chip mark, also used as the favicon).
+- Colors: background `#04040e`, panels `#0a0920` / `#0e0c26`, gradient `#b44cff → #7b6bff → #14c8ff`, white text.
+- Type: Montserrat ExtraBold, uppercase, for headings (the closest web font to the logo); Inter for body text.
+
 ## Putting it into MarketingOS (GoHighLevel)
 
 1. In the location, go to **Sites → Funnels** (or **Websites**), create a one-step funnel, and add a full-width section with a **Custom Code / Custom HTML** element.
 2. Copy everything in `index.html` between the `OA:BEGIN` and `OA:END` comments into that element. All styles are scoped under `.oa`, so they don't affect the rest of the funnel.
-3. Set the section padding to 0 and the page background to `#f4f1ea`.
-4. Connect the domain: **Settings → Domains**, add `operatoradvantage.io`, set the DNS records GHL gives you at your registrar, and point the funnel step to `/`.
+3. Set the section padding to 0 and the page background to `#04040e`.
+4. Upload `assets/logo-icon.png` and `assets/logo-full.webp` to **Media Storage**, then replace the two `assets/...` image paths in the pasted code with their Media Storage URLs. The relative paths only work in the local preview.
+5. Connect the domain: **Settings → Domains**, add `operatoradvantage.io`, set the DNS records GHL gives you at your registrar, and point the funnel step to `/`.
 
 ### Capturing signups: pick one
 
