@@ -7,9 +7,11 @@ Items marked **[CONFIRM]** need Paul's answer before this goes live.
 
 ---
 
+> **Lifetime access** to all 82 skills, plus **every new skill I release**, at no extra cost. No subscription.
+
 **FOR MARKETERS, COACHES, CONSULTANTS AND AGENCY OWNERS WHO USE CLAUDE**
 
-# Stop Prompting Claude From Scratch. Get 82 Skills That Run a Proven Process for Every Part of Your Marketing.
+# 82 Claude Skills That Engineer Your Campaigns, Write Killer Copy, Sharpen Your Offers, Build Your Funnels and Create Your Courses
 
 ### Install them once. Ask Claude for a headline, an offer, an email sequence or a funnel diagnosis, and the right skill runs the proven process for you, step by step.
 
@@ -169,17 +171,18 @@ You need a paid Claude plan (Pro, Max, Team or Enterprise) to use skills.
 
 ## Here's Everything You Get
 
-- **The E5 Skills:** 17 skills from research to scale
-- **The Copy Skills:** 17 skills for every piece of copy
-- **The WOMP Skills:** 16 skills built on the five persuasion levers
-- **The Strategy Skills:** 14 skills for research, diagnosis and offers
-- **The Funnel Skills:** 5 skills for pages, order forms and links
-- **The Builder Skills:** 7 skills for GoHighLevel and Claude Code
-- **The Course Skills:** 6 skills to turn a book into a course and community
-- **Every future skill** I add to the library
-- **The Operator Advantage Community,** where members share wins and ask questions
+- **The E5 Skills:** 17 skills from research to scale | $497
+- **The Copy Skills:** 17 skills for every piece of copy | $397
+- **The WOMP Skills:** 16 skills built on the five persuasion levers | $297
+- **The Strategy Skills:** 14 skills for research, diagnosis and offers | $297
+- **The Funnel Skills:** 5 skills for pages, order forms and links | $97
+- **The Builder Skills:** 7 skills for GoHighLevel and Claude Code | $197
+- **The Course Skills:** 6 skills to turn a book into a course and community | $197
+- **Every future skill** I add to the library | Included
+- **The Operator Advantage Community,** where members share wins and ask questions | Included
 
-All of it is yours for one payment of **$297**.
+Total value: $1,979
+Your price today: $297, one payment
 
 [ Yes, Give Me All 82 Skills for $297 → ]
 

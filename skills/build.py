@@ -31,11 +31,14 @@ def blocks(text):
     if cur: out.append(cur)
     return out
 
-hero, body = [], []
+hero, body, banner = [], [], ""
 seen_h1 = False
+in_set = False
 in_hero = True
 for b in blocks(letter):
     first = b[0]
+    if first.startswith("> "):
+        banner = inline(first[2:]); continue
     if in_hero:
         if first.startswith("**") and first.endswith("**") and not seen_h1:
             hero.append(f'<div class="oa-eyebrow">{inline(first[2:-2])}</div>'); continue
@@ -49,13 +52,39 @@ for b in blocks(letter):
     elif first.startswith("### "):
         t = first[4:]
         m = re.match(r"(.*?)\s*\((\d+ Skills)\)$", t)
-        body.append(f'<h3 class="oa-set-h"><span>{inline(m.group(1))}</span><small>{m.group(2)}</small></h3>' if m else f'<h3>{inline(t)}</h3>')
+        if m:
+            body.append(f'<div class="oa-setbox"><h3 class="oa-set-h"><span>{inline(m.group(1))}</span><small>{m.group(2)}</small></h3>')
+            in_set = True
+        else:
+            body.append(f'<h3>{inline(t)}</h3>')
     elif re.match(r"\d+\. ", first):
-        items = "".join(f"<li>{inline(re.sub(r'^\d+\. ', '', l))}</li>" for l in b)
-        body.append(f'<ol class="oa-ol">{items}</ol>')
+        if in_set:
+            items = ""
+            for l in b:
+                mm = re.match(r"\d+\. \*\*(.+?):\*\*\s*(.*)", l)
+                d = mm.group(2); d = d[:1].upper() + d[1:]
+                items += f"<li><b>{inline(mm.group(1))}</b><span>{inline(d)}</span></li>"
+            body.append(f'<ol class="oa-skills">{items}</ol></div>')
+            in_set = False
+        else:
+            items = "".join(f"<li>{inline(re.sub(r'^\d+\. ', '', l))}</li>" for l in b)
+            body.append(f'<ol class="oa-ol">{items}</ol>')
     elif first.startswith("- "):
-        items = "".join(f"<li>{inline(l[2:])}</li>" for l in b)
-        body.append(f'<ul class="oa-stack">{items}</ul>')
+        rows, total = "", 0
+        for l in b:
+            item, _, val = l[2:].rpartition(" | ")
+            if not item: item, val = l[2:], ""
+            if val.startswith("$"): total += int(val[1:].replace(",", ""))
+            rows += f'<li><span class="oa-item">{inline(item)}</span><span class="oa-val">{inline(val)}</span></li>'
+        body.append(f'<div class="oa-stackbox"><ul class="oa-stack">{rows}</ul>')
+        stack_total = total
+    elif first.startswith("Total value:"):
+        stated = int(re.sub(r"[^0-9]", "", first))
+        assert stated == stack_total, f"Total value {stated} != sum of items {stack_total}"
+        today = b[1].split(":", 1)[1].strip()
+        price, _, note = today.partition(",")
+        body.append(f'<div class="oa-total"><span>Total value</span><s>{inline(first.split(":",1)[1].strip())}</s></div>'
+                    f'<div class="oa-today"><span>Your price today</span><b>{inline(price)}</b><small>{inline(note.strip())}</small></div></div>')
     elif first.startswith("[ ") and first.endswith(" ]"):
         body.append(f'<p class="oa-cta"><a class="oa-btn" href="{CHECKOUT}">{inline(first[2:-2])}</a></p>')
     elif first.startswith("**[CONFIRM"):
@@ -104,6 +133,26 @@ extra_css = """
 .oa .oa-cta .oa-btn{width:auto;max-width:100%;padding:20px 36px;font-size:16px;box-shadow:0 16px 44px -14px rgba(123,107,255,.7)}
 .oa .oa-confirm{border:2px dashed #f5b942;border-radius:12px;padding:16px 18px;color:#f5d48a!important;background:rgba(245,185,66,.06)}
 .oa .oa-letter .oa-confirm-in{color:#f5d48a;background:rgba(245,185,66,.10);outline:1px dashed #f5b942;padding:0 4px;border-radius:4px}
+.oa .oa-banner{background:var(--grad);color:#fff;text-align:center;font-size:15px;padding:11px 0;line-height:1.45}
+.oa .oa-banner b{font-weight:700}
+.oa .oa-setbox{width:min(1072px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%);margin:32px 0;padding:30px 34px 22px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.oa .oa-setbox::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
+.oa .oa-letter .oa-setbox .oa-set-h{margin:0 0 12px;font-size:22px}
+.oa .oa-letter .oa-setbox > p{font-size:16.5px;margin-bottom:12px;max-width:52em}
+.oa .oa-skills{list-style:none;counter-reset:n;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.oa .oa-skills li{counter-increment:n;position:relative;padding:14px 0 14px 40px;border-top:1px solid var(--line);font-size:15px;line-height:1.55;color:var(--muted)}
+.oa .oa-skills li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:15px;font-family:Montserrat,sans-serif;font-weight:800;font-size:13px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.oa .oa-skills li b{display:block;color:var(--ink);font-weight:600;font-size:16px;margin-bottom:2px}
+.oa .oa-stackbox{margin:8px 0 28px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.oa .oa-stackbox .oa-stack{margin:0;padding:14px 28px;background:none;border:0;border-radius:0}
+.oa .oa-stack li{display:flex;justify-content:space-between;gap:16px}
+.oa .oa-stack .oa-val{font-family:Montserrat,sans-serif;font-weight:700;color:var(--ink);white-space:nowrap}
+.oa .oa-total,.oa .oa-today{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 28px;border-top:1px solid var(--line)}
+.oa .oa-total span,.oa .oa-today span{font-family:Montserrat,sans-serif;font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:.04em}
+.oa .oa-total s{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;color:var(--muted)}
+.oa .oa-today{background:rgba(123,107,255,.10)}
+.oa .oa-today b{font-family:Montserrat,sans-serif;font-weight:800;font-size:40px;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:auto}
+.oa .oa-today small{color:var(--muted);font-size:14px;white-space:nowrap}
 .oa .oa-sig{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px!important;color:var(--ink)!important;margin-top:-8px!important}
 .oa .oa-ps{font-size:17px!important}
 .oa .oa-close p{margin-bottom:0}
@@ -113,17 +162,23 @@ extra_css = """
   .oa .oa-letter p{font-size:17px}
   .oa .oa-bar a.oa-link{font-size:13px;padding:8px 12px}
   .oa .oa-cta .oa-btn{padding:18px 20px;font-size:14px}
+  .oa .oa-skills{grid-template-columns:1fr}
+  .oa .oa-setbox{padding:24px 20px 14px}
+  .oa .oa-banner{font-size:13.5px}
+  .oa .oa-stackbox .oa-stack,.oa .oa-total,.oa .oa-today{padding-left:18px;padding-right:18px}
+  .oa .oa-today{flex-wrap:wrap}
+  .oa .oa-today b{font-size:32px}
 }
 """
 
-title = "The Operator Advantage All Skills | 82 Claude skills for $297"
+title = "The Operator Advantage All Skills | 82 Claude skills"
 page = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<meta name="description" content="82 ready-to-use Claude skills that research, write and build your campaigns with you, plus every new skill released later, for one payment of $297.">
+<meta name="description" content="82 Claude skills that engineer your campaigns, write killer copy, sharpen your offers, build your funnels and create your courses, plus every new skill released later.">
 <link rel="icon" href="{LOGO_ICON}">
 <style>html,body{{margin:0;padding:0;background:#04040e}}</style>
 </head>
@@ -146,6 +201,8 @@ page = f'''<!DOCTYPE html>
       <a class="oa-link" href="{CHECKOUT}">Get all 82 skills</a>
     </div>
   </header>
+
+  <div class="oa-banner"><div class="oa-wrap">{banner}</div></div>
 
   <section class="oa-hero">
     <div class="oa-wrap">
