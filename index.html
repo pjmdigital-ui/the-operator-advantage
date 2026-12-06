@@ -18,6 +18,10 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap');
 
+/* GHL funnel wrappers: remove default section/row/column padding around this block */
+html,body{background:#04040e}
+.c-section:has(.oa),.c-row:has(.oa),.c-column:has(.oa){padding:0!important;margin:0!important}
+
 .oa{--bg:#04040e;--bg-2:#0a0920;--card:#0e0c26;--line:rgba(255,255,255,.10);--ink:#ffffff;--ink-2:#c9c7e0;--muted:#8e8bab;
   --violet:#a855f7;--cyan:#14c8ff;--grad:linear-gradient(90deg,#b44cff 0%,#7b6bff 50%,#14c8ff 100%);--ok:#4ade80;--err:#f87171;
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}

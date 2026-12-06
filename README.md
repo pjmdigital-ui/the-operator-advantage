@@ -21,14 +21,11 @@ Landing and signup page for **operatoradvantage.io**, presenting the parent bran
 4. Upload `assets/logo-icon.png` and `assets/logo-full.webp` to **Media Storage**, then replace the two `assets/...` image paths in the pasted code with their Media Storage URLs. The relative paths only work in the local preview.
 5. Connect the domain: **Settings → Domains**, add `operatoradvantage.io`, set the DNS records GHL gives you at your registrar, and point the funnel step to `/`.
 
-### Capturing signups: pick one
+### Capturing signups (built: native GHL form)
 
-**Option A: native GHL form (most reliable).** Build a form in **Sites → Forms** with First name, Email, and two checkbox fields (*The AI Operator*, *The Strategic Operator*). Then replace the `<form class="oa-form">…</form>` block with a GHL Form element, or embed it there. Use a workflow on *Form Submitted* to add tags such as `pub:ai-operator` and `pub:strategic-operator`.
+The page embeds the GHL form "The Operator Advantage - Signup" (First name, Email, a required "Send me" checkbox with both publications). Its styling is in `ghl/form.css`, pasted into the form's Custom CSS. Two published workflows tag contacts on submit: `pub:ai-operator` / `pub:strategic-operator`, plus `oa-subscriber`. All IDs are in `docs/asset-ids.md`.
 
-**Option B: the built-in form plus an Inbound Webhook.** Create a workflow with the **Inbound Webhook** trigger, copy its URL into `WEBHOOK_URL` in the page script, and submit one test so GHL maps the fields. The page sends `first_name`, `email`, `publications`, `ai_operator` (yes/no), `strategic_operator` (yes/no), `source` and `page` as form-encoded data. Add a *Create/Update Contact* action and tag by the yes/no fields.
-Option B is untested against a live webhook. Because the request is sent with `no-cors`, the page cannot see failures, so confirm the contact appears in GHL after a test signup.
-
-Either way, send a confirmation (double opt-in) email from the workflow. The success message on the page tells readers to check their inbox.
+No confirmation (double opt-in) email exists yet. The thank-you message tells readers to check their inbox, so one still needs writing and adding to the workflows.
 
 ## Still placeholders or open decisions (from the brand brief)
 
