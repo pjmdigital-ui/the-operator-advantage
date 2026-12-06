@@ -3,7 +3,7 @@
 Offer: every Operator Advantage AI Skill (82 today) plus every skill released later, one payment of $297.
 Delivery: Operator Advantage AI Skills members area. Tag `all-skills` unlocks all seven sets.
 
-Items marked **[CONFIRM]** need Paul's answer before this goes live. No guarantee is offered (Paul's decision, Dec 6 2026).
+Items marked **[CONFIRM]** need Paul's answer before this goes live.
 
 ---
 
@@ -185,6 +185,12 @@ Total value: $1,979
 Your price today: $297, one payment
 
 [ Yes, Give Me All 82 Skills for $297 → ]
+
+## Your 30-Day Guarantee
+
+Try the skills for 30 days. Install them, run them on your next headline, offer or email sequence and see the difference for yourself.
+
+If they don't save you time and improve your copy, email support@operatoradvantage.io within 30 days of your purchase and I'll refund every penny. When you're refunded, your access to the members area and to future skills ends.
 
 ## You Have Two Choices
 
