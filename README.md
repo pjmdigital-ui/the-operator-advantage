@@ -34,3 +34,9 @@ No confirmation (double opt-in) email exists yet. The thank-you message tells re
 - Brand name, publication names, tagline and authorship are still to be confirmed. Check operatoradvantage.io registration and the existing "Operator Advantage AI Newsletter" before launch.
 - The two publications are held back for now: no publication names on the page, no choice in the form.
 - Use of Todd's list: the brief's list-use and consent questions should be settled before anyone from it is added.
+
+## Skills sales page (`skills/`)
+
+`skills/index.html` is a sales page for the full Claude skills library (82 skills in 7 sets), in the same branding. It is generated: edit the skill list in `skills/catalog.py` or the page in `skills/build.py`, then run `python3 skills/build.py`. The block between `OA:BEGIN` and `OA:END` goes into a GHL Custom Code element, like the landing page.
+
+Still to decide before it can sell: the product name (the page says "The Operator Skills Library"), the price (`PRICE` in `build.py`, shown as $TBD), the checkout link (`CHECKOUT`, now `#checkout`), and whether to add a guarantee. The page is not built in GHL yet.
