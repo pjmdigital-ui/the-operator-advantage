@@ -1,99 +1,129 @@
-"""Builds skills/index.html (the skills sales page) from skills/catalog.py.
+"""Builds skills/index.html (the All Skills sales page) from skills/sales-letter.md.
 
 Run: python3 skills/build.py
+Edit the copy in sales-letter.md; edit layout and styles here.
 """
 import html, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ns = {}
-exec(open(os.path.join(HERE, "catalog.py")).read(), ns)
-SETS = ns["SETS"]
-TOTAL = sum(len(s[3]) for s in SETS)
+CHECKOUT = "#checkout"  # TODO: real checkout URL (it should add the `all-skills` tag)
+LOGO_ICON = "https://files.leadconnectorhq.com/file/6b15de389edb6365998ff2ac/oa-logo-icon.png"
+LOGO_FULL = "https://files.leadconnectorhq.com/file/6b15de38ca0ce3ac60b73f98/oa-logo-full.webp"
 
-# Placeholders still to be decided: price and checkout link.
-PRICE = "$TBD"
-CHECKOUT = "#checkout"
+md = open(os.path.join(HERE, "sales-letter.md")).read()
+parts = md.split("\n---\n")
+letter, footer = parts[1], parts[2]
+
+def inline(s):
+    s = html.escape(s, quote=False)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = s.replace("<b>[CONFIRM", '<b class="oa-confirm-in">[CONFIRM')
+    return s.replace(" → ", " → ").replace("&gt;", "&gt;")
+
+def blocks(text):
+    """Split into blocks of consecutive non-blank lines."""
+    out, cur = [], []
+    for line in text.strip().split("\n"):
+        if line.strip():
+            cur.append(line.rstrip())
+        elif cur:
+            out.append(cur); cur = []
+    if cur: out.append(cur)
+    return out
+
+hero, body = [], []
+seen_h1 = False
+in_hero = True
+for b in blocks(letter):
+    first = b[0]
+    if in_hero:
+        if first.startswith("**") and first.endswith("**") and not seen_h1:
+            hero.append(f'<div class="oa-eyebrow">{inline(first[2:-2])}</div>'); continue
+        if first.startswith("# "):
+            seen_h1 = True
+            hero.append(f'<h1>{inline(first[2:])}</h1>'); continue
+        if first.startswith("### ") and seen_h1:
+            hero.append(f'<p class="oa-lede">{inline(first[4:])}</p>'); in_hero = False; continue
+    if first.startswith("## "):
+        body.append(f'<h2>{inline(first[3:])}</h2>')
+    elif first.startswith("### "):
+        t = first[4:]
+        m = re.match(r"(.*?)\s*\((\d+ Skills)\)$", t)
+        body.append(f'<h3 class="oa-set-h"><span>{inline(m.group(1))}</span><small>{m.group(2)}</small></h3>' if m else f'<h3>{inline(t)}</h3>')
+    elif re.match(r"\d+\. ", first):
+        items = "".join(f"<li>{inline(re.sub(r'^\d+\. ', '', l))}</li>" for l in b)
+        body.append(f'<ol class="oa-ol">{items}</ol>')
+    elif first.startswith("- "):
+        items = "".join(f"<li>{inline(l[2:])}</li>" for l in b)
+        body.append(f'<ul class="oa-stack">{items}</ul>')
+    elif first.startswith("[ ") and first.endswith(" ]"):
+        body.append(f'<p class="oa-cta"><a class="oa-btn" href="{CHECKOUT}">{inline(first[2:-2])}</a></p>')
+    elif first.startswith("**[CONFIRM"):
+        body.append(f'<p class="oa-confirm">{inline(first[2:-2])}</p>')
+    elif first.startswith("From the desk of"):
+        body.append(f'<p class="oa-desk">{"<br>".join(inline(l) for l in b)}</p>')
+    elif first.startswith("**P.") or first.startswith("**P.P."):
+        body.append(f'<p class="oa-ps">{"<br>".join(inline(l) for l in b)}</p>')
+    elif first == "Paul Mascetta":
+        body.append(f'<p class="oa-sig">{inline(first)}</p>')
+    else:
+        body.append(f'<p>{"<br>".join(inline(l) for l in b)}</p>')
+
+foot = "<br>".join(inline(l) for b in blocks(footer) for l in b)
+foot = foot.replace("support@operatoradvantage.io", '<a href="mailto:support@operatoradvantage.io">support@operatoradvantage.io</a>')
 
 src = open(os.path.join(HERE, "..", "index.html")).read()
 _a = src.index("@import")
 css = src[_a:src.index("</style>", _a)]
 
-e = html.escape
-
-def set_card(i, key, name, blurb, items):
-    rows = "\n".join(
-        f'            <li><b>{e(t)}</b><span>{e(d)}</span></li>' for t, d in items)
-    return f'''      <article class="oa-set" id="set-{key}">
-        <div class="oa-meta"><span class="oa-cadence">{len(items)} skills</span><span>Set {i:02d}</span></div>
-        <h3>{e(name)}</h3>
-        <p>{e(blurb)}</p>
-        <details>
-          <summary>See all {len(items)} skills</summary>
-          <ul>
-{rows}
-          </ul>
-        </details>
-      </article>'''
-
-cards = "\n".join(set_card(i + 1, *s) for i, s in enumerate(SETS))
-chips = "".join(f'<li><b>{len(s[3])}</b> {e(s[1])}</li>' for s in SETS)
-
 extra_css = """
-/* skills sales page */
-.oa .oa-buy{position:relative;background:var(--card);border-radius:16px;padding:30px;box-shadow:0 20px 60px -20px rgba(120,80,255,.45)}
-.oa .oa-buy::before{content:"";position:absolute;inset:0;border-radius:16px;padding:1px;background:var(--grad);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
-.oa .oa-buy h2{font-size:22px;text-transform:uppercase;margin-bottom:4px}
-.oa .oa-buy .oa-sub{font-size:15px;color:var(--muted);margin-bottom:18px}
-.oa .oa-price{font-family:Montserrat,sans-serif;font-weight:800;font-size:44px;line-height:1;margin:6px 0 4px}
-.oa .oa-price small{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:.04em;margin-left:6px}
-.oa .oa-tick{list-style:none;margin:18px 0 22px;padding:0}
-.oa .oa-tick li{position:relative;padding:7px 0 7px 28px;font-size:15.5px;color:var(--ink-2);border-bottom:1px solid var(--line)}
-.oa .oa-tick li::before{content:"";position:absolute;left:2px;top:13px;width:12px;height:7px;border-left:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(-45deg)}
-.oa .oa-chips{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-.oa .oa-chips li{font-size:13.5px;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.02)}
-.oa .oa-chips b{color:var(--ink);font-weight:700;margin-right:4px}
-.oa .oa-sets{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:96px 0}
-.oa .oa-setgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
-.oa .oa-set{position:relative;border:1px solid var(--line);border-radius:16px;padding:30px;background:var(--card);overflow:hidden}
-.oa .oa-set::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
-.oa .oa-set h3{font-size:24px;text-transform:uppercase;margin-bottom:10px}
-.oa .oa-set > p{color:var(--ink-2);font-size:16px}
-.oa .oa-set details{margin-top:18px;border-top:1px solid var(--line)}
-.oa .oa-set summary{cursor:pointer;list-style:none;padding:14px 0 2px;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan)}
-.oa .oa-set summary::-webkit-details-marker{display:none}
-.oa .oa-set summary::after{content:" +";}
-.oa .oa-set details[open] summary::after{content:" −";}
-.oa .oa-set ul{list-style:none;margin:10px 0 0;padding:0}
-.oa .oa-set li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-.oa .oa-set li:last-child{border-bottom:0}
-.oa .oa-set li b{display:block;font-weight:600}
-.oa .oa-set li span{color:var(--muted)}
-.oa .oa-faq{padding:96px 0;border-top:1px solid var(--line)}
-.oa .oa-faq dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}
-.oa .oa-faq dt{font-family:Montserrat,sans-serif;font-weight:800;font-size:17px;text-transform:uppercase;margin-bottom:6px}
-.oa .oa-faq dd{margin:0;color:var(--ink-2);font-size:16px}
-.oa .oa-close .oa-price{margin:0 0 20px}
-.oa .oa-hero + .oa-standard{border-top:1px solid var(--line)}
+/* all-skills sales letter */
 .oa .oa-bar a.oa-link{white-space:nowrap}
+.oa .oa-hero{padding:80px 0 72px;text-align:center}
+.oa .oa-hero .oa-wrap{display:block;max-width:920px}
+.oa .oa-hero h1{font-size:clamp(30px,4.2vw,48px);line-height:1.12;margin:22px auto 22px}
+.oa .oa-hero .oa-lede{margin:0 auto;font-size:20px;max-width:36em}
+.oa .oa-hero .oa-eyebrow{justify-content:center}
+.oa .oa-letter{padding:72px 0 96px;border-top:1px solid var(--line)}
+.oa .oa-letter .oa-wrap{max-width:760px}
+.oa .oa-letter p{color:var(--ink-2);font-size:18px;line-height:1.7;margin:0 0 20px}
+.oa .oa-letter p b,.oa .oa-letter li b{color:var(--ink)}
+.oa .oa-letter h2{font-size:clamp(24px,3vw,32px);text-transform:uppercase;margin:56px 0 20px;padding-top:28px;border-top:1px solid var(--line)}
+.oa .oa-letter h3{font-size:20px;text-transform:uppercase;margin:44px 0 12px}
+.oa .oa-letter .oa-set-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:2px solid transparent;border-image:var(--grad) 1}
+.oa .oa-letter .oa-set-h small{font-family:Inter,sans-serif;font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--cyan);white-space:nowrap}
+.oa .oa-desk{font-size:15px!important;color:var(--muted)!important}
+.oa .oa-ol{list-style:none;counter-reset:n;margin:8px 0 24px;padding:0}
+.oa .oa-ol li{counter-increment:n;position:relative;padding:12px 0 12px 46px;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:16.5px;line-height:1.6}
+.oa .oa-ol li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:13px;font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.oa .oa-stack{list-style:none;margin:8px 0 28px;padding:26px 28px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.oa .oa-stack li{position:relative;padding:10px 0 10px 30px;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:16.5px}
+.oa .oa-stack li:last-child{border-bottom:0}
+.oa .oa-stack li::before{content:"";position:absolute;left:3px;top:17px;width:12px;height:7px;border-left:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(-45deg)}
+.oa .oa-cta{text-align:center;margin:36px 0 40px!important}
+.oa .oa-cta .oa-btn{width:auto;max-width:100%;padding:20px 36px;font-size:16px;box-shadow:0 16px 44px -14px rgba(123,107,255,.7)}
+.oa .oa-confirm{border:2px dashed #f5b942;border-radius:12px;padding:16px 18px;color:#f5d48a!important;background:rgba(245,185,66,.06)}
+.oa .oa-letter .oa-confirm-in{color:#f5d48a;background:rgba(245,185,66,.10);outline:1px dashed #f5b942;padding:0 4px;border-radius:4px}
+.oa .oa-sig{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px!important;color:var(--ink)!important;margin-top:-8px!important}
+.oa .oa-ps{font-size:17px!important}
+.oa .oa-close p{margin-bottom:0}
 @media (max-width:880px){
-  .oa .oa-setgrid,.oa .oa-faq dl{grid-template-columns:1fr}
-  .oa .oa-sets,.oa .oa-faq{padding:64px 0}
-  .oa .oa-set{padding:24px}
+  .oa .oa-hero{padding:52px 0 48px}
+  .oa .oa-letter{padding:48px 0 64px}
+  .oa .oa-letter p{font-size:17px}
   .oa .oa-bar a.oa-link{font-size:13px;padding:8px 12px}
+  .oa .oa-cta .oa-btn{padding:18px 20px;font-size:14px}
 }
 """
 
-LOGO_ICON = "https://files.leadconnectorhq.com/file/6b15de389edb6365998ff2ac/oa-logo-icon.png"
-LOGO_FULL = "https://files.leadconnectorhq.com/file/6b15de38ca0ce3ac60b73f98/oa-logo-full.webp"
-
+title = "The Operator Advantage All Skills | 82 Claude skills for $297"
 page = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Operator Skills Library | {TOTAL} Claude skills</title>
-<meta name="description" content="{TOTAL} Claude skills for marketing, copy, strategy and building: Todd Brown's E5 Method, persuasion, funnels, GoHighLevel and courses.">
+<title>{html.escape(title)}</title>
+<meta name="description" content="82 ready-to-use Claude skills that research, write and build your campaigns with you, plus every new skill released later, for one payment of $297.">
 <link rel="icon" href="{LOGO_ICON}">
 <style>html,body{{margin:0;padding:0;background:#04040e}}</style>
 </head>
@@ -101,8 +131,8 @@ page = f'''<!DOCTYPE html>
 
 <!-- ============================================================
      OA:BEGIN  — copy from here down to OA:END into a GoHighLevel
-     "Custom Code" / "Custom HTML" element. Generated by skills/build.py:
-     edit skills/catalog.py or build.py, not this file.
+     "Custom Code" / "Custom HTML" element. Generated by skills/build.py
+     from skills/sales-letter.md: edit those, not this file.
      ============================================================ -->
 <style>
 {css.rstrip()}
@@ -113,83 +143,26 @@ page = f'''<!DOCTYPE html>
   <header class="oa-bar">
     <div class="oa-wrap">
       <a class="oa-mark" href="#"><img src="{LOGO_ICON}" alt=""><span class="oa-word"><small>The</small>Operator <span class="oa-grad">Advantage</span></span></a>
-      <a class="oa-link" href="#oa-buy">Get the library</a>
+      <a class="oa-link" href="{CHECKOUT}">Get all 82 skills</a>
     </div>
   </header>
 
   <section class="oa-hero">
     <div class="oa-wrap">
-      <div>
-        <div class="oa-eyebrow">The Operator Skills Library</div>
-        <h1>{TOTAL} Claude skills. <span class="oa-grad">One library.</span></h1>
-        <p class="oa-lede">The skills behind our own marketing and build work: research, campaigns, copy, funnels, GoHighLevel and courses. Each one gives Claude a proven process to follow, so you get the same quality of work every time, not whatever the prompt happened to produce.</p>
-        <ul class="oa-chips">{chips}</ul>
-      </div>
-
-      <div class="oa-buy" id="oa-buy">
-        <h2>The complete library</h2>
-        <p class="oa-sub">All {TOTAL} skills in {len(SETS)} sets.</p>
-        <div class="oa-price">{PRICE}</div>
-        <ul class="oa-tick">
-          <li>Every skill in all {len(SETS)} sets</li>
-          <li>Download one skill or a whole set at once</li>
-          <li>Works in Claude and Claude Code</li>
-          <li>Use it for your own business and client work</li>
-        </ul>
-        <a class="oa-btn" href="{CHECKOUT}">Get all {TOTAL} skills</a>
-      </div>
+      {chr(10).join("      " + h for h in hero).strip()}
     </div>
   </section>
 
-  <section class="oa-standard">
+  <section class="oa-letter">
     <div class="oa-wrap">
-      <div class="oa-head">
-        <div class="oa-eyebrow">Why skills</div>
-        <h2>Stop re-explaining the job every time.</h2>
-        <p>A skill is a written process Claude loads when the task calls for it: the steps, the rules and the quality bar. You ask for the work; the skill makes sure it is done the right way.</p>
-      </div>
-      <div class="oa-three">
-        <div><div class="oa-n">01</div><h3>Built on real methods</h3><p>Todd Brown's E5 Method, the Weapons of Mass Persuasion framework and the processes we use on live campaigns.</p></div>
-        <div><div class="oa-n">02</div><h3>Consistent output</h3><p>The same steps and checks each time, so the work holds up whoever on your team runs it.</p></div>
-        <div><div class="oa-n">03</div><h3>Ready to use</h3><p>Add a skill to Claude or Claude Code and ask for the work. No prompt writing needed.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="oa-sets">
-    <div class="oa-wrap">
-      <div class="oa-head">
-        <div class="oa-eyebrow">What's inside</div>
-        <h2>{len(SETS)} sets. {TOTAL} skills.</h2>
-        <p>Open any set to see every skill in it.</p>
-      </div>
-      <div class="oa-setgrid">
-{cards}
-      </div>
-    </div>
-  </section>
-
-  <section class="oa-faq">
-    <div class="oa-wrap">
-      <div class="oa-head">
-        <div class="oa-eyebrow">Questions</div>
-        <h2>Before you buy</h2>
-      </div>
-      <dl>
-        <div><dt>What do I need?</dt><dd>A Claude account that can use skills, or Claude Code.</dd></div>
-        <div><dt>How do I get the skills?</dt><dd>After checkout you get access to the members area, where each skill and each set is a download.</dd></div>
-        <div><dt>Can I use them for clients?</dt><dd>Yes. The skills are licensed for your own business and your client work.</dd></div>
-        <div><dt>Do I need to know how to prompt?</dt><dd>No. You ask for the work in plain language; the skill supplies the process.</dd></div>
-      </dl>
+{chr(10).join("      " + x for x in body)}
     </div>
   </section>
 
   <section class="oa-close">
     <div class="oa-wrap">
       <img src="{LOGO_FULL}" alt="The Operator Advantage — Think strategically. Leverage technology. Execute relentlessly.">
-      <p>All {TOTAL} skills, every set, one purchase.</p>
-      <div class="oa-price">{PRICE}</div>
-      <a class="oa-btn" href="{CHECKOUT}">Get all {TOTAL} skills</a>
+      <p>{foot}</p>
     </div>
   </section>
 
@@ -213,4 +186,4 @@ page = f'''<!DOCTYPE html>
 </html>
 '''
 open(os.path.join(HERE, "index.html"), "w").write(page)
-print("wrote skills/index.html:", TOTAL, "skills,", len(SETS), "sets")
+print("wrote skills/index.html:", len(body), "blocks")
