@@ -9,7 +9,7 @@ Items marked **[CONFIRM]** need Paul's answer before this goes live.
 
 **FOR MARKETERS, COACHES, CONSULTANTS AND AGENCY OWNERS WHO USE CLAUDE**
 
-# Get 82 Ready-to-Use Claude Skills That Research, Write and Build Your Campaigns With You, Plus Every New Skill I Release, for One Payment of $297
+# Stop Prompting Claude From Scratch. Get 82 Skills That Run a Proven Process for Every Part of Your Marketing.
 
 ### Install them once. Ask Claude for a headline, an offer, an email sequence or a funnel diagnosis, and the right skill runs the proven process for you, step by step.
 
