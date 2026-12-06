@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Inter:wght@400;500;600&display=swap');
+html, body, #form-builder, #hl_form_builder_main, .hl_form-builder--main, .ghl-form-wrap, #_builder-form, .form-builder--wrap { background: transparent !important; }
+#_builder-form, .form-builder--wrap { border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
+#_builder-form, #_builder-form * { font-family: Inter, system-ui, sans-serif !important; }
+#_builder-form .field-label, #_builder-form label.label-alignment { color: #c9c7e0 !important; font-size: 14px !important; font-weight: 500 !important; }
+#_builder-form .form-control { background: #0a0920 !important; border: 1px solid rgba(255,255,255,.12) !important; color: #fff !important; border-radius: 10px !important; height: 48px !important; font-size: 16px !important; box-shadow: none !important; }
+#_builder-form .form-control:focus { border-color: #14c8ff !important; outline: none !important; }
+#_builder-form .form-control::placeholder { color: #8e8bab !important; }
+#_builder-form .standard-checkbox-container { padding: 10px 12px !important; border: 1px solid rgba(255,255,255,.12) !important; border-radius: 10px !important; background: #0a0920 !important; margin-bottom: 8px !important; }
+#_builder-form .standard-checkbox-container label { color: #fff !important; font-weight: 600 !important; font-size: 15px !important; }
+#_builder-form input[type=checkbox] { accent-color: #a855f7; }
+#_builder-form .button-element { width: 100% !important; background: linear-gradient(90deg,#b44cff 0%,#7b6bff 50%,#14c8ff 100%) !important; border: 0 !important; border-radius: 10px !important; padding: 15px 18px !important; color: #fff !important; }
+#_builder-form .button-element, #_builder-form .button-element * { font-family: Montserrat, Inter, sans-serif !important; font-weight: 700 !important; letter-spacing: .06em !important; text-transform: uppercase !important; font-size: 15px !important; }
+#_builder-form .button-element:hover { filter: brightness(1.12); }
+#_builder-form .heading-element, #_builder-form .heading-element a { color: #8e8bab !important; font-size: 12px !important; }
+#_builder-form .error, #_builder-form .text-danger { color: #f87171 !important; }
+#_builder-form .form-builder--item input.form-control.form-control.form-control { background: #0a0920 !important; background-color: #0a0920 !important; color: #fff !important; border: 1px solid rgba(255,255,255,.12) !important; }

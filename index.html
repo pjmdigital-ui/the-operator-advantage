@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Operator Advantage</title>
 <meta name="description" content="Two newsletters for entrepreneurs and operators: The AI Operator by Paul Mascetta and The Strategic Operator by Todd Brown.">
-<link rel="icon" href="assets/logo-icon.png">
+<link rel="icon" href="https://files.leadconnectorhq.com/file/6b15de389edb6365998ff2ac/oa-logo-icon.png">
 <style>html,body{margin:0;padding:0;background:#04040e}</style>
 </head>
 <body>
@@ -121,7 +121,7 @@
 <div class="oa">
   <header class="oa-bar">
     <div class="oa-wrap">
-      <a class="oa-mark" href="#"><img src="assets/logo-icon.png" alt=""><span class="oa-word"><small>The</small>Operator <span class="oa-grad">Advantage</span></span></a>
+      <a class="oa-mark" href="#"><img src="https://files.leadconnectorhq.com/file/6b15de389edb6365998ff2ac/oa-logo-icon.png" alt=""><span class="oa-word"><small>The</small>Operator <span class="oa-grad">Advantage</span></span></a>
       <a class="oa-link" href="#oa-subscribe">Subscribe</a>
     </div>
   </header>
@@ -134,27 +134,31 @@
         <p class="oa-lede">For entrepreneurs, founders and operators who want to make clearer decisions, put AI to practical use, and turn strategy into results. Written from real AI work and from the experience of running a nine-figure company.</p>
       </div>
 
-      <form class="oa-form" id="oa-subscribe" novalidate>
+      <div class="oa-form" id="oa-subscribe">
         <h2>Get the Advantage</h2>
         <p class="oa-sub">Free. Choose one publication or both.</p>
-
-        <label class="oa-field"><span>First name</span>
-          <input type="text" name="first_name" autocomplete="given-name" required></label>
-        <label class="oa-field"><span>Email</span>
-          <input type="email" name="email" autocomplete="email" required></label>
-
-        <fieldset>
-          <legend>Send me</legend>
-          <label class="oa-check"><input type="checkbox" name="publication" value="ai-operator" checked>
-            <span><b>The AI Operator</b><small>Paul Mascetta · practical AI, weekly</small></span></label>
-          <label class="oa-check"><input type="checkbox" name="publication" value="strategic-operator" checked>
-            <span><b>The Strategic Operator</b><small>Todd Brown · strategy and execution, twice a month</small></span></label>
-        </fieldset>
-
-        <button class="oa-btn" type="submit">Subscribe</button>
-        <p class="oa-msg" role="status" aria-live="polite"></p>
+        <iframe
+          src="https://api.marketingos.app/widget/form/VpzU9uEKaDrHo4vEBSkk"
+          style="width:100%;height:100%;min-height:400px;border:none;border-radius:8px;background:transparent"
+          id="inline-VpzU9uEKaDrHo4vEBSkk"
+          data-layout="{'id':'INLINE'}"
+          data-trigger-type="alwaysShow"
+          data-trigger-value=""
+          data-activation-type="alwaysActivated"
+          data-activation-value=""
+          data-deactivation-type="neverDeactivate"
+          data-deactivation-value=""
+          data-form-name="The Operator Advantage - Signup"
+          data-height="400"
+          data-layout-iframe-id="inline-VpzU9uEKaDrHo4vEBSkk"
+          data-form-id="VpzU9uEKaDrHo4vEBSkk"
+          data-cookie-consent="true"
+          data-cookie-consent-provider="auto"
+          title="The Operator Advantage - Signup"
+          allowtransparency="true"></iframe>
+        <script src="https://api.marketingos.app/js/form_embed.js"></script>
         <p class="oa-fine">By subscribing you agree to receive the publications you selected. Unsubscribe anytime with one click. See our <a href="/privacy">privacy policy</a>.</p>
-      </form>
+      </div>
     </div>
   </section>
 
@@ -210,7 +214,7 @@
 
   <section class="oa-close">
     <div class="oa-wrap">
-      <img src="assets/logo-full.webp" alt="The Operator Advantage — Think strategically. Leverage technology. Execute relentlessly.">
+      <img src="https://files.leadconnectorhq.com/file/6b15de38ca0ce3ac60b73f98/oa-logo-full.webp" alt="The Operator Advantage — Think strategically. Leverage technology. Execute relentlessly.">
       <p>Better thinking, useful technology, disciplined execution. Subscribe free and pick the publications you want.</p>
       <a class="oa-btn" href="#oa-subscribe">Subscribe free</a>
     </div>
@@ -226,50 +230,8 @@
 
 <script>
 (function () {
-  // Paste a GoHighLevel Workflow "Inbound Webhook" URL here to receive signups.
-  // Leave empty to use a native GHL form instead (see README).
-  var WEBHOOK_URL = '';
-
-  var root = document.querySelector('.oa');
-  if (!root) return;
-  var y = root.querySelector('.oa-year'); if (y) y.textContent = new Date().getFullYear();
-
-  var form = root.querySelector('#oa-subscribe');
-  var msg = form.querySelector('.oa-msg');
-  var btn = form.querySelector('button[type=submit]');
-
-  function say(text, kind) { msg.textContent = text; msg.className = 'oa-msg ' + (kind || ''); }
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var name = form.first_name.value.trim();
-    var email = form.email.value.trim();
-    var pubs = Array.prototype.map.call(form.querySelectorAll('input[name=publication]:checked'), function (i) { return i.value; });
-
-    if (!name) return say('Please enter your first name.', 'err'), form.first_name.focus();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return say('Please enter a valid email address.', 'err'), form.email.focus();
-    if (!pubs.length) return say('Choose at least one publication.', 'err');
-
-    if (!WEBHOOK_URL) return say('Preview only: no signup endpoint is connected yet.', 'err');
-
-    var body = new URLSearchParams({
-      first_name: name,
-      email: email,
-      publications: pubs.join(','),
-      ai_operator: pubs.indexOf('ai-operator') > -1 ? 'yes' : 'no',
-      strategic_operator: pubs.indexOf('strategic-operator') > -1 ? 'yes' : 'no',
-      source: 'operatoradvantage.io',
-      page: location.href
-    });
-
-    btn.disabled = true; say('Subscribing…');
-    // no-cors: the webhook needn't send CORS headers; the response is opaque, so a
-    // completed request is treated as success.
-    fetch(WEBHOOK_URL, { method: 'POST', mode: 'no-cors', body: body })
-      .then(function () { form.reset(); say("You're in. Check your inbox for a confirmation.", 'ok'); })
-      .catch(function () { say('Something went wrong. Please try again.', 'err'); })
-      .then(function () { btn.disabled = false; });
-  });
+  var y = document.querySelector('.oa .oa-year');
+  if (y) y.textContent = new Date().getFullYear();
 })();
 </script>
 <!-- ============================ OA:END ============================ -->
