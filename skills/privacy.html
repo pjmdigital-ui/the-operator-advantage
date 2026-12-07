@@ -26,6 +26,10 @@ html,body{background:#04040e}
   --violet:#a855f7;--cyan:#14c8ff;--grad:linear-gradient(90deg,#b44cff 0%,#7b6bff 50%,#14c8ff 100%);--ok:#4ade80;--err:#f87171;
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
 .oa *,.oa *::before,.oa *::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.oa{overflow-x:hidden}
+.oa .oa-wrap>*,.oa .oa-item{min-width:0}
+.oa h1,.oa h2,.oa h3,.oa p,.oa li{overflow-wrap:break-word}
 .oa h1,.oa h2,.oa h3{font-family:Montserrat,Inter,sans-serif;font-weight:800;line-height:1.1;margin:0;letter-spacing:-.015em}
 .oa p{margin:0}
 .oa a{color:inherit}
@@ -119,6 +123,7 @@ html,body{background:#04040e}
   .oa .oa-pubs,.oa .oa-standard,.oa .oa-close{padding:64px 0}
   .oa .oa-pub{padding:26px}
   .oa .oa-mark .oa-word{font-size:15px}
+  .oa .oa-hero h1{font-size:clamp(26px,8.4vw,38px)}
 }
 /* all-skills sales letter */
 .oa .oa-bar a.oa-link{white-space:nowrap}
