@@ -39,3 +39,19 @@ Form custom CSS is kept in `ghl/form.css`.
 | Funnel step | Privacy (path `/privacy`) | `858e21d7-8358-4a03-804c-66d844b6a35f` | Page `G8lKRknAqPbS2uvDU5u4`, in funnel "The Operator Advantage". Custom code element "Privacy Policy" holding the `skills/privacy.html` block. Live at https://operatoradvantage.io/privacy |
 | Email campaign (draft) | OA - Welcome email (test draft) | `6b161850ad8f2a3294e1c03a` | Welcome email for new signups, `emails/welcome.html`. Used only to send the test to pjmdigital@gmail.com (Dec 6). Approved by Paul and added to the signup workflow on Dec 6 |
 | Funnel step | Terms (path `/terms`) | `39822923-ab86-4304-b588-f936e3987ed5` | Page `TEHZst9bEzcEQEybPioq`, in funnel "The Operator Advantage". Custom code element "Terms of Use" holding the `skills/terms.html` block. Live at https://operatoradvantage.io/terms |
+
+## Members area: Skills Roadmap lessons (added Dec 7, 2026)
+
+Portal: https://members.operatoradvantage.io. Each set's Start Here ends with "Your Skills Roadmap": the set's roadmap infographic, the steps in order, tips, and the full seven-set roadmap. Both PNGs are also attached files. Source: `members/roadmap/` (`data.py` content, `gen.py` images, thumbnails and lesson HTML).
+
+| Set | Product | Roadmap lesson (post ID) |
+|---|---|---|
+| E5 | 1f1d1def-3d29-4c04-9686-7f12a0fa3323 | 0c79eb36-9ca1-4e47-be57-64059b9a3211 |
+| Copy | 45fd92a7-4216-4b7e-b6eb-d3da5a6a4a06 | 1a1b9c33-a852-4a58-96aa-fa1046f9be49 |
+| WOMP | 1bdc7d5e-0ad7-4042-9de9-e9c53f9618f6 | ec836fb0-15af-475a-b7d7-08e65e4814ac |
+| Strategy | 32a6966b-e8f1-4736-b910-7de0358394fe | 2caeab13-f378-4124-b433-ca3c895c5d6a |
+| Funnel | afcb8617-baa1-46c1-b260-25b49afc3933 | a72d6028-9935-41e8-9950-b10388e2f1a4 |
+| Builder | ea6b70cf-f023-4548-8c7a-500adc9448ef | a3a13deb-725f-4011-966f-d01315fa8416 |
+| Course | 07cf4ff1-4004-4627-a900-c2cb12fa10ce | 1ba5918b-57df-411d-a489-61cb926e45cf |
+
+The seven Start Here welcome lessons now point to the roadmap, and their support email was changed from the old support@meridiann.io to support@operatoradvantage.io.
