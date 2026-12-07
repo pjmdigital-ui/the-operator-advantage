@@ -191,7 +191,7 @@ Try the skills for 30 days. Install them, run them on your next headline, offer 
 
 If they don't save you time and improve your copy, email support@operatoradvantage.io within 30 days of your purchase and I'll refund every penny. When you're refunded, your access to the members area and to future skills ends.
 
-## Questions Buyers Ask
+## Frequently Asked Questions
 
 ### Is there training on how to use the skills together?
 
@@ -213,9 +213,45 @@ Because you're early. This is founding-member pricing. The members who join now 
 
 As the library grows, I expect to raise the price or move new members to a subscription. If you join now, that doesn't change your deal.
 
+### Do I need to be a copywriter, or know the E5 Method already?
+
+No. Each skill asks you the questions it needs first, then runs the process for you step by step. If you know Todd Brown's methods, you'll recognize them. If you don't, the skills teach you as you go.
+
+### Will the copy sound like AI wrote it?
+
+Not if you use the voice skills. Author Voice Capture turns your writing into a short style guide, so Claude writes the way you do. Client Voice Guardian does the same for clients and checks every fact before the copy goes out. Readability Simplifier keeps it clear and plain.
+
+### Does this work for my kind of business?
+
+If you sell with copy, yes. The skills write sales pages, VSLs, emails, ads, offers and funnels for courses, coaching, books, services and agencies. The Course Skills are for authors, coaches and experts who want to turn what they know into a course.
+
+### Do I need to be technical?
+
+No. Most of the skills work on claude.ai, and installing them takes a few minutes with the Start Here lesson. The Builder Skills are the exception: they're for people who build in GoHighLevel or use Claude Code.
+
+### Do the skills work with ChatGPT or other AI tools?
+
+No. They're built for Claude, and they use Claude's skills feature to run each process step by step.
+
 ### What do I need to use the skills?
 
 A paid Claude plan (Pro, Max, Team or Enterprise). The skills work in Claude Code and on claude.ai, and the Start Here lesson shows you how to add them to either one.
+
+### Can my team use them? Can I use them for client work?
+
+Yes. Your license covers your own business, so your team can use the skills inside it, and you can use them on work for your clients. You just can't share the skill files outside your business or resell them.
+
+### Who owns the copy I create?
+
+You do. Everything you write with the skills is yours to use however you like.
+
+### How fast do I get access?
+
+Right away. After checkout, you get your login to the members area by email, usually within a few minutes.
+
+### Is there somewhere to ask questions?
+
+Yes. Your purchase includes The Operator Advantage Community, where members share wins and ask questions. You can also email support@operatoradvantage.io anytime.
 
 ### Is this one payment or a subscription?
 
