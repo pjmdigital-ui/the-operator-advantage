@@ -13,6 +13,15 @@ LOGO_ICON = "https://files.leadconnectorhq.com/file/6b15de389edb6365998ff2ac/oa-
 LOGO_FULL = "https://files.leadconnectorhq.com/file/6b15de38ca0ce3ac60b73f98/oa-logo-full.webp"
 PHOTO = "https://files.leadconnectorhq.com/file/6b15fe10671301f3092dcc0d/paul-mascetta-headshot.jpg"
 
+TRUST = ('<span class="oa-trust">'
+  '<span class="oa-secure"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><rect x="1" y="6.5" width="11" height="8" rx="1.6" fill="currentColor"/><path d="M3.5 6.5V4.5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Secure checkout powered by Stripe</span>'
+  '<span class="oa-cards" aria-label="We accept Visa, Mastercard, American Express and Discover">'
+  '<svg viewBox="0 0 38 24" width="38" height="24"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d6d4e4"/><text x="19" y="16.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="900" font-style="italic" fill="#1a1f71">VISA</text></svg>'
+  '<svg viewBox="0 0 38 24" width="38" height="24"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d6d4e4"/><circle cx="15.5" cy="12" r="6.5" fill="#eb001b"/><circle cx="22.5" cy="12" r="6.5" fill="#f79e1b"/><path d="M19 6.5a6.5 6.5 0 0 1 0 11a6.5 6.5 0 0 1 0-11z" fill="#ff5f00"/></svg>'
+  '<svg viewBox="0 0 38 24" width="38" height="24"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#2e77bc" stroke="#2e77bc"/><text x="19" y="15.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="900" fill="#fff">AMEX</text></svg>'
+  '<svg viewBox="0 0 38 24" width="38" height="24"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d6d4e4"/><text x="17" y="15" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.4" font-weight="700" fill="#231f20">DISC<tspan fill="#f58220">O</tspan>VER</text></svg>'
+  '</span></span>')
+
 def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
@@ -96,7 +105,7 @@ def parse(name):
             body.append(f'<div class="oa-total"><span>Total value</span><s>{inline(first.split(":",1)[1].strip())}</s></div>'
                         f'<div class="oa-today"><span>Your price today</span><b>{inline(price)}</b><small>{inline(note.strip())}</small></div></div>')
         elif first.startswith("[ ") and first.endswith(" ]"):
-            body.append(f'<p class="oa-cta"><a class="oa-btn" href="{CHECKOUT}">{inline(first[2:-2])}</a></p>')
+            body.append(f'<p class="oa-cta"><a class="oa-btn" href="{CHECKOUT}">{inline(first[2:-2])}</a>{TRUST}</p>')
         elif first.startswith("**[CONFIRM"):
             body.append(f'<p class="oa-confirm">{inline(first[2:-2])}</p>')
         elif first.startswith("From the desk of"):
@@ -149,6 +158,10 @@ extra_css = """
 .oa .oa-stack li:last-child{border-bottom:0}
 .oa .oa-stack li::before{content:"";position:absolute;left:3px;top:17px;width:12px;height:7px;border-left:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(-45deg)}
 .oa .oa-cta{text-align:center;margin:36px 0 40px!important}
+.oa .oa-trust{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:16px}
+.oa .oa-secure{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--muted)}
+.oa .oa-cards{display:inline-flex;gap:6px}
+.oa .oa-cards svg{display:block}
 .oa .oa-cta .oa-btn{width:auto;max-width:100%;padding:20px 36px;font-size:16px;box-shadow:0 16px 40px -16px rgba(123,107,255,.65)}
 .oa .oa-confirm{border:2px dashed #f5b942;border-radius:12px;padding:16px 18px;color:#f5d48a!important;background:rgba(245,185,66,.06)}
 .oa .oa-letter .oa-confirm-in{color:#f5d48a;background:rgba(245,185,66,.10);outline:1px dashed #f5b942;padding:0 4px;border-radius:4px}
