@@ -14,6 +14,9 @@ Host: `app.marketingos.app` (MarketingOS white-label of GoHighLevel)
 | Page preview | Home | `En9MVNLEL1eaf3NBj2md` | https://api.marketingos.app/preview/En9MVNLEL1eaf3NBj2md |
 | Workflow | OA - Tag subscribers | `44fd6961-ea01-4b16-a2b9-28da1a2f17dd` | Published. Form submitted (OA Signup) → tag `oa-subscriber` |
 | Workflow | OA - Tag The Strategic Operator subscribers | `26d2ad06-90e2-463e-894d-387ffe1d364d` | **Draft** (its filter used the removed field). Kept for when the publications launch |
+| Funnel | The Operator Advantage - All Skills | `AbA21x48wzH4QYXHwKFw` | Sales page for all 82 skills. Not assigned to a domain yet |
+| Funnel step | All Skills (path `/all-skills`) | `5cfffaa0-e7b5-49b7-a8ff-907eb2e726a2` | One custom code element "All Skills Sales Page" holding the `skills/index.html` block. Not published |
+| Page preview | All Skills | `WTdRwYkPUzFGqlj8n9nO` | https://api.marketingos.app/preview/WTdRwYkPUzFGqlj8n9nO |
 | Funnel domain | operatoradvantage.io | `2nj4YZcaw3OQgjVXs6IE` | Connected (DNS at Namecheap: A @ 162.159.140.166, CNAME www → sites.ludicrous.cloud). `www` redirects to root |
 
 Form custom CSS is kept in `ghl/form.css`.

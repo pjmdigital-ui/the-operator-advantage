@@ -43,4 +43,4 @@ Before it goes live:
 - The set values in the value stack ($497, $397, $297, $297, $97, $197, $197; total $1,979) were proposed by Claude and need Paul's sign-off. The build checks that the stated total matches the sum.
 - 30-day money-back guarantee; a refund ends members-area access. The one remaining **[CONFIRM]** item (upgrade offer for E5 buyers) shows in amber on the page.
 - `CHECKOUT` in `build.py` is still `#checkout`. The real checkout must add the `all-skills` tag, and that tag must unlock all seven sets in the members area.
-- The page is not built in GHL yet.
+- Built in GHL as funnel "The Operator Advantage - All Skills" (step `/all-skills`, see `docs/asset-ids.md`); not published or on a domain yet. After changing the letter, rebuild and paste the new block into that page's code element.
