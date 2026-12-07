@@ -11,6 +11,7 @@ CHECKOUT = "https://buy.stripe.com/4gM9AU6X15Ua7DF6bM0ZW0d"  # Stripe payment li
 SUPPORT = "support@operatoradvantage.io"
 LOGO_ICON = "https://files.leadconnectorhq.com/file/6b15de389edb6365998ff2ac/oa-logo-icon.png"
 LOGO_FULL = "https://files.leadconnectorhq.com/file/6b15de38ca0ce3ac60b73f98/oa-logo-full.webp"
+PHOTO = "https://files.leadconnectorhq.com/file/6b15fe10671301f3092dcc0d/paul-mascetta-headshot.jpg"
 
 def inline(s):
     s = html.escape(s, quote=False)
@@ -99,11 +100,11 @@ def parse(name):
         elif first.startswith("**[CONFIRM"):
             body.append(f'<p class="oa-confirm">{inline(first[2:-2])}</p>')
         elif first.startswith("From the desk of"):
-            body.append(f'<p class="oa-desk">{"<br>".join(inline(l) for l in b)}</p>')
+            body.append(f'<div class="oa-desk"><img class="oa-photo" src="{PHOTO}" alt="Paul Mascetta" width="72" height="72"><p>{"<br>".join(inline(l) for l in b)}</p></div>')
         elif first.startswith("**P.") or first.startswith("**P.P."):
             body.append(f'<p class="oa-ps">{"<br>".join(inline(l) for l in b)}</p>')
         elif first == "Paul Mascetta":
-            body.append(f'<p class="oa-sig">{inline(first)}</p>')
+            body.append(f'<div class="oa-sig"><img class="oa-photo" src="{PHOTO}" alt="" width="64" height="64"><span>{inline(first)}</span></div>')
         else:
             body.append(f'<p>{"<br>".join(inline(l) for l in b)}</p>')
 
@@ -137,7 +138,9 @@ extra_css = """
 .oa .oa-letter h3{font-size:20px;text-transform:uppercase;margin:44px 0 12px}
 .oa .oa-letter .oa-set-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:2px solid transparent;border-image:var(--grad) 1}
 .oa .oa-letter .oa-set-h small{font-family:Inter,sans-serif;font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--cyan);white-space:nowrap}
-.oa .oa-desk{font-size:15px!important;color:var(--muted)!important}
+.oa .oa-desk{display:flex;align-items:center;gap:18px;margin:0 0 28px}
+.oa .oa-desk p{font-size:15px!important;color:var(--muted)!important;margin:0!important}
+.oa .oa-photo{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 5px #7b6bff}
 .oa .oa-ol{list-style:none;counter-reset:n;margin:8px 0 24px;padding:0}
 .oa .oa-ol li{counter-increment:n;position:relative;padding:12px 0 12px 46px;border-bottom:1px solid var(--line);color:var(--ink-2);font-size:16.5px;line-height:1.6}
 .oa .oa-ol li::before{content:counter(n,decimal-leading-zero);position:absolute;left:0;top:13px;font-family:Montserrat,sans-serif;font-weight:800;font-size:14px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -169,7 +172,9 @@ extra_css = """
 .oa .oa-today{background:rgba(123,107,255,.09)}
 .oa .oa-today b{font-family:Montserrat,sans-serif;font-weight:800;font-size:40px;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:auto}
 .oa .oa-today small{color:var(--muted);font-size:14px;white-space:nowrap}
-.oa .oa-sig{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px!important;color:var(--ink)!important;margin-top:-8px!important}
+.oa .oa-sig{display:flex;align-items:center;gap:16px;margin:4px 0 24px}
+.oa .oa-sig span{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;color:var(--ink)}
+.oa .oa-sig .oa-photo{width:64px;height:64px}
 .oa .oa-ps{font-size:17px!important}
 .oa .oa-close p{margin-bottom:0}
 @media (max-width:880px){

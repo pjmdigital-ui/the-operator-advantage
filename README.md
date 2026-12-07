@@ -43,8 +43,8 @@ No confirmation (double opt-in) email exists yet. The thank-you message tells re
 Edit the copy in the `.md` files (layout and styles in `skills/build.py`), then run `python3 skills/build.py`. The block between `OA:BEGIN` and `OA:END` of each page goes into that page's GHL Custom Code element.
 
 The buy buttons go to the Stripe payment link (`CHECKOUT` in `build.py`). Before taking orders:
-- In Stripe, set the payment link's after-payment redirect to the thank-you page's live URL.
+- Stripe's after-payment redirect is set to https://operatoradvantage.io/all-skills-thank-you.
 - Make the purchase add the `all-skills` tag in GHL (as the E5 checkout's Stripe webhook does for `e5-skills`), and make that tag unlock all seven sets in the members area. Until then buyers get no access.
 - The set values in the value stack ($497, $397, $297, $297, $97, $197, $197; total $1,979) were proposed by Claude and need Paul's sign-off. The build checks the stated total matches the sum.
 - 30-day guarantee; a refund ends members-area access, so whoever refunds must also remove the `all-skills` tag.
-- Both pages are built in GHL (funnel "The Operator Advantage - All Skills", see `docs/asset-ids.md`) but not published or on a domain yet.
+- Both pages are live: https://operatoradvantage.io/all-skills and https://operatoradvantage.io/all-skills-thank-you (funnel "The Operator Advantage - All Skills", see `docs/asset-ids.md`).

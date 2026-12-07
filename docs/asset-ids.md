@@ -7,6 +7,7 @@ Host: `app.marketingos.app` (MarketingOS white-label of GoHighLevel)
 | Location (sub-account) | Todd Brown Inc. (Lake Worth, FL) | `CyKZoa8GEIYfIBRhbf2S` | https://app.marketingos.app/v2/location/CyKZoa8GEIYfIBRhbf2S/dashboard |
 | Media file | oa-logo-icon.png | `6b15de389edb6365998ff2ac` | https://files.leadconnectorhq.com/file/6b15de389edb6365998ff2ac/oa-logo-icon.png |
 | Media file | oa-logo-full.webp | `6b15de38ca0ce3ac60b73f98` | https://files.leadconnectorhq.com/file/6b15de38ca0ce3ac60b73f98/oa-logo-full.webp |
+| Media file | paul-mascetta-headshot.jpg (Paul's photo, sales page byline and signatures) | `6b15fe10671301f3092dcc0d` | https://files.leadconnectorhq.com/file/6b15fe10671301f3092dcc0d/paul-mascetta-headshot.jpg |
 | Form | The Operator Advantage - Signup | `VpzU9uEKaDrHo4vEBSkk` | Builder: https://app.marketingos.app/v2/location/CyKZoa8GEIYfIBRhbf2S/form-builder-v2/VpzU9uEKaDrHo4vEBSkk · Live: https://api.marketingos.app/widget/form/VpzU9uEKaDrHo4vEBSkk |
 | Custom field (checkbox) | Send me (query key `oa_publications`) | `pGs8EcGvFKjO2wQMfNV6` | Removed from the form on Dec 6 (one list for now); the custom field itself still exists |
 | Funnel | The Operator Advantage | `CKMWvcWUoc5ERaUJxAPO` | Not yet assigned to a domain (see below) |
@@ -14,10 +15,10 @@ Host: `app.marketingos.app` (MarketingOS white-label of GoHighLevel)
 | Page preview | Home | `En9MVNLEL1eaf3NBj2md` | https://api.marketingos.app/preview/En9MVNLEL1eaf3NBj2md |
 | Workflow | OA - Tag subscribers | `44fd6961-ea01-4b16-a2b9-28da1a2f17dd` | Published. Form submitted (OA Signup) → tag `oa-subscriber` |
 | Workflow | OA - Tag The Strategic Operator subscribers | `26d2ad06-90e2-463e-894d-387ffe1d364d` | **Draft** (its filter used the removed field). Kept for when the publications launch |
-| Funnel | The Operator Advantage - All Skills | `AbA21x48wzH4QYXHwKFw` | Sales page for all 82 skills. Not assigned to a domain yet |
-| Funnel step | All Skills (path `/all-skills`) | `5cfffaa0-e7b5-49b7-a8ff-907eb2e726a2` | One custom code element "All Skills Sales Page" holding the `skills/index.html` block. Not published |
+| Funnel | The Operator Advantage - All Skills | `AbA21x48wzH4QYXHwKFw` | Sales page for all 82 skills. On operatoradvantage.io, published |
+| Funnel step | All Skills (path `/all-skills`) | `5cfffaa0-e7b5-49b7-a8ff-907eb2e726a2` | One custom code element "All Skills Sales Page" holding the `skills/index.html` block. Live at https://operatoradvantage.io/all-skills |
 | Page preview | All Skills | `WTdRwYkPUzFGqlj8n9nO` | https://api.marketingos.app/preview/WTdRwYkPUzFGqlj8n9nO |
-| Funnel step | Thank You (path `/all-skills-thank-you`) | `fbf8a84e-1b0a-4950-bd24-24b1ec794e3e` | One custom code element "All Skills Thank You" holding the `skills/thank-you.html` block. Not published. Set as the Stripe payment link's redirect once live |
+| Funnel step | Thank You (path `/all-skills-thank-you`) | `fbf8a84e-1b0a-4950-bd24-24b1ec794e3e` | One custom code element "All Skills Thank You" holding the `skills/thank-you.html` block. Live at https://operatoradvantage.io/all-skills-thank-you. Set by Paul as the Stripe payment link's after-payment redirect |
 | Page preview | Thank You | `WGdN7DiKqaEof9G5pU7e` | https://api.marketingos.app/preview/WGdN7DiKqaEof9G5pU7e |
 | Stripe payment link | All Skills, $297 | `4gM9AU6X15Ua7DF6bM0ZW0d` | https://buy.stripe.com/4gM9AU6X15Ua7DF6bM0ZW0d (both buy buttons and the header link) |
 | Funnel domain | operatoradvantage.io | `2nj4YZcaw3OQgjVXs6IE` | Connected (DNS at Namecheap: A @ 162.159.140.166, CNAME www → sites.ludicrous.cloud). `www` redirects to root |
