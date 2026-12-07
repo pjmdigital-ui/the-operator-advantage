@@ -17,6 +17,9 @@ Host: `app.marketingos.app` (MarketingOS white-label of GoHighLevel)
 | Funnel | The Operator Advantage - All Skills | `AbA21x48wzH4QYXHwKFw` | Sales page for all 82 skills. Not assigned to a domain yet |
 | Funnel step | All Skills (path `/all-skills`) | `5cfffaa0-e7b5-49b7-a8ff-907eb2e726a2` | One custom code element "All Skills Sales Page" holding the `skills/index.html` block. Not published |
 | Page preview | All Skills | `WTdRwYkPUzFGqlj8n9nO` | https://api.marketingos.app/preview/WTdRwYkPUzFGqlj8n9nO |
+| Funnel step | Thank You (path `/all-skills-thank-you`) | `fbf8a84e-1b0a-4950-bd24-24b1ec794e3e` | One custom code element "All Skills Thank You" holding the `skills/thank-you.html` block. Not published. Set as the Stripe payment link's redirect once live |
+| Page preview | Thank You | `WGdN7DiKqaEof9G5pU7e` | https://api.marketingos.app/preview/WGdN7DiKqaEof9G5pU7e |
+| Stripe payment link | All Skills, $297 | `4gM9AU6X15Ua7DF6bM0ZW0d` | https://buy.stripe.com/4gM9AU6X15Ua7DF6bM0ZW0d (both buy buttons and the header link) |
 | Funnel domain | operatoradvantage.io | `2nj4YZcaw3OQgjVXs6IE` | Connected (DNS at Namecheap: A @ 162.159.140.166, CNAME www → sites.ludicrous.cloud). `www` redirects to root |
 
 Form custom CSS is kept in `ghl/form.css`.
