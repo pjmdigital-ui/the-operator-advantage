@@ -25,6 +25,7 @@ TRUST = ('<span class="oa-trust">'
 def inline(s):
     s = html.escape(s, quote=False)
     s = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", s)
+    s = re.sub(r"\[([^\]]+)\]\((/[^)\s]*|https?://[^)\s]+)\)", r'<a href="\2">\1</a>', s)
     s = s.replace("<b>[CONFIRM", '<b class="oa-confirm-in">[CONFIRM')
     return s.replace(" → ", " → ").replace("&gt;", "&gt;")
 
@@ -292,3 +293,6 @@ render("thank-you.html", "You're in | The Operator Advantage All Skills",
 render("privacy.html", "Privacy Policy | The Operator Advantage",
        "How The Operator Advantage collects, uses and protects your information.",
        *parse("privacy.md"), '<a class="oa-link" href="/">Subscribe</a>')
+render("terms.html", "Terms of Use | The Operator Advantage",
+       "The terms for using The Operator Advantage site, newsletter and products.",
+       *parse("terms.md"), '<a class="oa-link" href="/">Subscribe</a>')

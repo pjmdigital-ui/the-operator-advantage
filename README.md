@@ -29,7 +29,7 @@ The workflow then sends the welcome email (`emails/welcome.html`). There is no d
 
 ## Still placeholders or open decisions (from the brand brief)
 
-- `/privacy` is live (from `skills/privacy.md`, built by `skills/build.py`). `/terms` still points to a page that does not exist.
+- `/privacy` is live (from `skills/privacy.md`, built by `skills/build.py`). `/terms` is live too (from `skills/terms.md`). Both are drafts for a lawyer to review.
 - Meridiann is intentionally not mentioned, since its relationship to the brand is unconfirmed.
 - Brand name, publication names, tagline and authorship are still to be confirmed. Check operatoradvantage.io registration and the existing "Operator Advantage AI Newsletter" before launch.
 - The two publications are held back for now: no publication names on the page, no choice in the form.
