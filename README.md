@@ -29,7 +29,7 @@ No confirmation (double opt-in) email exists yet. The thank-you message tells re
 
 ## Still placeholders or open decisions (from the brand brief)
 
-- `/privacy` and `/terms` links point to pages that don't exist yet.
+- `/privacy` is live (from `skills/privacy.md`, built by `skills/build.py`). `/terms` still points to a page that does not exist.
 - Meridiann is intentionally not mentioned, since its relationship to the brand is unconfirmed.
 - Brand name, publication names, tagline and authorship are still to be confirmed. Check operatoradvantage.io registration and the existing "Operator Advantage AI Newsletter" before launch.
 - The two publications are held back for now: no publication names on the page, no choice in the form.

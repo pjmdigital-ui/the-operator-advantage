@@ -36,3 +36,5 @@ Form custom CSS is kept in `ghl/form.css`.
 | Asset | Name | ID | URL / notes |
 |---|---|---|---|
 | Email campaign | OA - The AI Operator #1 (Dec 6) | `6b160c0bbd04d6228706d3e4` | Sent Dec 6, 2026 at 8:53 PM ET to smart list "All Openers" (6,492 contacts). Subject "[The Operator Advantage] 6 things AI is running in my business right now", preview "What I'm actually doing with AI in my business this week", from Paul Mascetta (Todd Brown's Partner) `<paul@marketingfunnelautomation.com>`. Tests checked in pjmdigital@gmail.com first. HTML: `emails/2026-12-06-ai-operator-issue-1.html` |
+| Funnel step | Privacy (path `/privacy`) | `858e21d7-8358-4a03-804c-66d844b6a35f` | Page `G8lKRknAqPbS2uvDU5u4`, in funnel "The Operator Advantage". Custom code element "Privacy Policy" holding the `skills/privacy.html` block. Live at https://operatoradvantage.io/privacy |
+| Email campaign (draft) | OA - Welcome email (test draft) | `6b161850ad8f2a3294e1c03a` | Welcome email for new signups, `emails/welcome.html`. Used only to send the test to pjmdigital@gmail.com (Dec 6). Not yet in the signup workflow, pending Paul's approval |

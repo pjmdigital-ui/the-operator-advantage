@@ -289,3 +289,6 @@ render("index.html", "The Operator Advantage All Skills | 82 Claude skills",
 render("thank-you.html", "You're in | The Operator Advantage All Skills",
        "How to get your Operator Advantage skills into Claude.",
        *parse("thank-you.md"), f'<a class="oa-link" href="mailto:{SUPPORT}">Get help</a>')
+render("privacy.html", "Privacy Policy | The Operator Advantage",
+       "How The Operator Advantage collects, uses and protects your information.",
+       *parse("privacy.md"), '<a class="oa-link" href="/">Subscribe</a>')
