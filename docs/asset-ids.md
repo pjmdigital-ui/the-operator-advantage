@@ -10,8 +10,8 @@ Host: `app.marketingos.app` (MarketingOS white-label of GoHighLevel)
 | Media file | paul-mascetta-headshot.jpg (Paul's photo, sales page byline and signatures) | `6b15fe10671301f3092dcc0d` | https://files.leadconnectorhq.com/file/6b15fe10671301f3092dcc0d/paul-mascetta-headshot.jpg |
 | Form | The Operator Advantage - Signup | `VpzU9uEKaDrHo4vEBSkk` | Builder: https://app.marketingos.app/v2/location/CyKZoa8GEIYfIBRhbf2S/form-builder-v2/VpzU9uEKaDrHo4vEBSkk · Live: https://api.marketingos.app/widget/form/VpzU9uEKaDrHo4vEBSkk |
 | Custom field (checkbox) | Send me (query key `oa_publications`) | `pGs8EcGvFKjO2wQMfNV6` | Removed from the form on Dec 6 (one list for now); the custom field itself still exists |
-| Funnel | The Operator Advantage | `CKMWvcWUoc5ERaUJxAPO` | Not yet assigned to a domain (see below) |
-| Funnel step | Home (path `/home`) | `6f051cb1-80db-44f4-8749-f560b3a4c9a3` | One custom code element "OA Landing Page" holding the `OA:BEGIN…OA:END` block. Page **not published** yet |
+| Funnel | The Operator Advantage | `CKMWvcWUoc5ERaUJxAPO` | On operatoradvantage.io |
+| Funnel step | Home (path `/home`) | `6f051cb1-80db-44f4-8749-f560b3a4c9a3` | One custom code element "OA Landing Page" holding the `OA:BEGIN…OA:END` block. Live at https://operatoradvantage.io/ (domain default page, set Dec 6) and https://operatoradvantage.io/home. Signups get tag `oa-subscriber` and are included in the weekly Sunday email |
 | Page preview | Home | `En9MVNLEL1eaf3NBj2md` | https://api.marketingos.app/preview/En9MVNLEL1eaf3NBj2md |
 | Workflow | OA - Tag subscribers | `44fd6961-ea01-4b16-a2b9-28da1a2f17dd` | Published. Form submitted (OA Signup) → tag `oa-subscriber` |
 | Workflow | OA - Tag The Strategic Operator subscribers | `26d2ad06-90e2-463e-894d-387ffe1d364d` | **Draft** (its filter used the removed field). Kept for when the publications launch |
@@ -21,7 +21,7 @@ Host: `app.marketingos.app` (MarketingOS white-label of GoHighLevel)
 | Funnel step | Thank You (path `/all-skills-thank-you`) | `fbf8a84e-1b0a-4950-bd24-24b1ec794e3e` | One custom code element "All Skills Thank You" holding the `skills/thank-you.html` block. Live at https://operatoradvantage.io/all-skills-thank-you. Set by Paul as the Stripe payment link's after-payment redirect |
 | Page preview | Thank You | `WGdN7DiKqaEof9G5pU7e` | https://api.marketingos.app/preview/WGdN7DiKqaEof9G5pU7e |
 | Stripe payment link | All Skills, $297 | `4gM9AU6X15Ua7DF6bM0ZW0d` | https://buy.stripe.com/4gM9AU6X15Ua7DF6bM0ZW0d (both buy buttons and the header link) |
-| Funnel domain | operatoradvantage.io | `2nj4YZcaw3OQgjVXs6IE` | Connected (DNS at Namecheap: A @ 162.159.140.166, CNAME www → sites.ludicrous.cloud). `www` redirects to root |
+| Funnel domain | operatoradvantage.io | `2nj4YZcaw3OQgjVXs6IE` | Connected (DNS at Namecheap: A @ 162.159.140.166, CNAME www → sites.ludicrous.cloud). `www` redirects to root. Default page: The Operator Advantage / Home (was E5 Mission Control / Sales Page, which had stopped serving) |
 
 Form custom CSS is kept in `ghl/form.css`.
 
