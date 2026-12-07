@@ -30,3 +30,9 @@ Form custom CSS is kept in `ghl/form.css`.
 - **Domain conflict:** the root of operatoradvantage.io already serves another page ("E5 Mission Control" sales page, default page `806514bb-266f-42ec-904b-0cb8cd2530ee`). Our funnel has not been assigned to the domain, so that page is untouched. Decide before switching.
 - `lc.operatoradvantage.io` (Email, verification pending) appears in the domain list. It was not set up as part of this build; left as is.
 - The tagging trigger has not been tested with a live submission (it would create a real contact).
+
+## Weekly list email (Sunday 8:30 PM ET)
+
+| Asset | Name | ID | URL / notes |
+|---|---|---|---|
+| Email campaign | OA - The AI Operator #1 (Dec 6) | `6b160c0bbd04d6228706d3e4` | Sent Dec 6, 2026 at 8:53 PM ET to smart list "All Openers" (6,492 contacts). Subject "[The Operator Advantage] 6 things AI is running in my business right now", preview "What I'm actually doing with AI in my business this week", from Paul Mascetta (Todd Brown's Partner) `<paul@marketingfunnelautomation.com>`. Tests checked in pjmdigital@gmail.com first. HTML: `emails/2026-12-06-ai-operator-issue-1.html` |
