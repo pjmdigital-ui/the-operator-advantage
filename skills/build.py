@@ -119,9 +119,9 @@ css = src[_a:src.index("</style>", _a)]
 extra_css = """
 /* all-skills sales letter */
 .oa .oa-bar a.oa-link{white-space:nowrap}
-.oa .oa-hero{padding:80px 0 72px;text-align:center}
+.oa .oa-hero{padding:40px 0 56px;text-align:center}
 .oa .oa-hero .oa-wrap{display:block;max-width:920px}
-.oa .oa-hero h1{font-size:clamp(30px,4.2vw,50px);line-height:1.12;margin:22px auto 22px;text-wrap:balance}
+.oa .oa-hero h1{font-size:clamp(30px,4.2vw,50px);line-height:1.12;margin:18px auto 20px;text-wrap:balance}
 .oa .oa-hero .oa-lede{text-wrap:balance}
 .oa .oa-hero .oa-lede{margin:0 auto;font-size:20px;max-width:36em}
 .oa .oa-hero .oa-eyebrow{justify-content:center}
@@ -173,7 +173,7 @@ extra_css = """
 .oa .oa-ps{font-size:17px!important}
 .oa .oa-close p{margin-bottom:0}
 @media (max-width:880px){
-  .oa .oa-hero{padding:52px 0 48px}
+  .oa .oa-hero{padding:28px 0 40px}
   .oa .oa-letter{padding:48px 0 64px}
   .oa .oa-letter p{font-size:17px}
   .oa .oa-bar a.oa-link{font-size:13px;padding:8px 12px}
