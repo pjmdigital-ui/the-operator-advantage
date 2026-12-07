@@ -44,7 +44,7 @@ Edit the copy in the `.md` files (layout and styles in `skills/build.py`), then 
 
 The buy buttons go to the Stripe payment link (`CHECKOUT` in `build.py`). Before taking orders:
 - Stripe's after-payment redirect is set to https://operatoradvantage.io/all-skills-thank-you.
-- Make the purchase add the `all-skills` tag in GHL (as the E5 checkout's Stripe webhook does for `e5-skills`), and make that tag unlock all seven sets in the members area. Until then buyers get no access.
+- Access: Paul set up a GHL workflow (separately) that grants members-area access on purchase. A test purchase on Dec 7 appeared to work.
 - The set values in the value stack ($497, $397, $297, $297, $97, $197, $197; total $1,979) were proposed by Claude and need Paul's sign-off. The build checks the stated total matches the sum.
-- 30-day guarantee; a refund ends members-area access, so whoever refunds must also remove the `all-skills` tag.
+- 30-day guarantee; a refund ends members-area access, so whoever refunds must also remove the access the purchase workflow granted.
 - Both pages are live: https://operatoradvantage.io/all-skills and https://operatoradvantage.io/all-skills-thank-you (funnel "The Operator Advantage - All Skills", see `docs/asset-ids.md`).
