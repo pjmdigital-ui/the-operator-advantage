@@ -178,7 +178,6 @@ You need a paid Claude plan (Pro, Max, Team or Enterprise) to use skills.
 - **The Builder Skills:** 7 skills for GoHighLevel and Claude Code | $197
 - **The Course Skills:** 6 skills to turn a book into a course and community | $197
 - **Every future skill** I add to the library | Included
-- **The Operator Advantage Community,** where members share wins and ask questions | Included
 
 Total value: $1,979
 Your price today: $297, one payment
@@ -251,7 +250,7 @@ Right away. After checkout, you get your login to the members area by email, usu
 
 ### Is there somewhere to ask questions?
 
-Yes. Your purchase includes The Operator Advantage Community, where members share wins and ask questions. You can also email support@operatoradvantage.io anytime.
+Yes. Email support@operatoradvantage.io anytime, and we'll help you get the most out of your skills.
 
 ### Is this one payment or a subscription?
 
