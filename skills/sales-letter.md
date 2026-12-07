@@ -3,7 +3,6 @@
 Offer: every Operator Advantage AI Skill (82 today) plus every skill released later, one payment of $297.
 Delivery: Operator Advantage AI Skills members area. Tag `all-skills` unlocks all seven sets.
 
-Items marked **[CONFIRM]** need Paul's answer before this goes live.
 
 ---
 
@@ -11,7 +10,7 @@ Items marked **[CONFIRM]** need Paul's answer before this goes live.
 
 **FOR MARKETERS, COACHES, CONSULTANTS AND AGENCY OWNERS WHO USE CLAUDE**
 
-# 82 Claude Skills That Engineer Your Campaigns, Write Killer Copy, Sharpen Your Offers, Build Your Funnels and Create Your Courses
+# Transform Claude Into Your Personal Marketing Strategist, Copywriter, Funnel Architect and Course Creator
 
 ### Install them once. Ask Claude for a headline, an offer, an email sequence or a funnel diagnosis, and the right skill runs the proven process for you, step by step.
 
@@ -207,8 +206,6 @@ To your success,
 Paul Mascetta
 
 **P.S.** Every new skill I release is included at no extra cost. Your $297 covers the whole library today and every skill I add to it.
-
-**P.P.S.** Already have the E5 Skills? **[CONFIRM: upgrade offer for current E5 Skills buyers.]**
 
 ---
 

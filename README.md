@@ -35,12 +35,16 @@ No confirmation (double opt-in) email exists yet. The thank-you message tells re
 - The two publications are held back for now: no publication names on the page, no choice in the form.
 - Use of Todd's list: the brief's list-use and consent questions should be settled before anyone from it is added.
 
-## All Skills sales page (`skills/`)
+## All Skills sales page and thank-you page (`skills/`)
 
-`skills/index.html` is the sales page for The Operator Advantage All Skills: all 82 skills plus future ones, one payment of $297. It is generated from Paul's sales letter in `skills/sales-letter.md`: edit the copy there (layout and styles in `skills/build.py`), then run `python3 skills/build.py`. The block between `OA:BEGIN` and `OA:END` goes into a GHL Custom Code element, like the landing page.
+- `skills/index.html`: the sales page for The Operator Advantage All Skills (82 skills plus future ones, one payment of $297), from Paul's letter in `skills/sales-letter.md`.
+- `skills/thank-you.html`: the page after checkout, with access instructions, from `skills/thank-you.md`.
 
-Before it goes live:
-- The set values in the value stack ($497, $397, $297, $297, $97, $197, $197; total $1,979) were proposed by Claude and need Paul's sign-off. The build checks that the stated total matches the sum.
-- 30-day money-back guarantee; a refund ends members-area access. The one remaining **[CONFIRM]** item (upgrade offer for E5 buyers) shows in amber on the page.
-- `CHECKOUT` in `build.py` is still `#checkout`. The real checkout must add the `all-skills` tag, and that tag must unlock all seven sets in the members area.
-- Built in GHL as funnel "The Operator Advantage - All Skills" (step `/all-skills`, see `docs/asset-ids.md`); not published or on a domain yet. After changing the letter, rebuild and paste the new block into that page's code element.
+Edit the copy in the `.md` files (layout and styles in `skills/build.py`), then run `python3 skills/build.py`. The block between `OA:BEGIN` and `OA:END` of each page goes into that page's GHL Custom Code element.
+
+The buy buttons go to the Stripe payment link (`CHECKOUT` in `build.py`). Before taking orders:
+- In Stripe, set the payment link's after-payment redirect to the thank-you page's live URL.
+- Make the purchase add the `all-skills` tag in GHL (as the E5 checkout's Stripe webhook does for `e5-skills`), and make that tag unlock all seven sets in the members area. Until then buyers get no access.
+- The set values in the value stack ($497, $397, $297, $297, $97, $197, $197; total $1,979) were proposed by Claude and need Paul's sign-off. The build checks the stated total matches the sum.
+- 30-day guarantee; a refund ends members-area access, so whoever refunds must also remove the `all-skills` tag.
+- Both pages are built in GHL (funnel "The Operator Advantage - All Skills", see `docs/asset-ids.md`) but not published or on a domain yet.

@@ -1,4 +1,5 @@
-"""Builds skills/index.html (the All Skills sales page) from skills/sales-letter.md.
+"""Builds the All Skills pages: skills/index.html (sales page, from sales-letter.md)
+and skills/thank-you.html (after checkout, from thank-you.md).
 
 Run: python3 skills/build.py
 Edit the copy in sales-letter.md; edit layout and styles here.
@@ -6,13 +7,10 @@ Edit the copy in sales-letter.md; edit layout and styles here.
 import html, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CHECKOUT = "#checkout"  # TODO: real checkout URL (it should add the `all-skills` tag)
+CHECKOUT = "https://buy.stripe.com/4gM9AU6X15Ua7DF6bM0ZW0d"  # Stripe payment link; must add the `all-skills` tag
+SUPPORT = "support@operatoradvantage.io"
 LOGO_ICON = "https://files.leadconnectorhq.com/file/6b15de389edb6365998ff2ac/oa-logo-icon.png"
 LOGO_FULL = "https://files.leadconnectorhq.com/file/6b15de38ca0ce3ac60b73f98/oa-logo-full.webp"
-
-md = open(os.path.join(HERE, "sales-letter.md")).read()
-parts = md.split("\n---\n")
-letter, footer = parts[1], parts[2]
 
 def inline(s):
     s = html.escape(s, quote=False)
@@ -31,75 +29,84 @@ def blocks(text):
     if cur: out.append(cur)
     return out
 
-hero, body, banner = [], [], ""
-seen_h1 = False
-in_set = False
-in_hero = True
-for b in blocks(letter):
-    first = b[0]
-    if first.startswith("> "):
-        banner = inline(first[2:]); continue
-    if in_hero:
-        if first.startswith("**") and first.endswith("**") and not seen_h1:
-            hero.append(f'<div class="oa-eyebrow">{inline(first[2:-2])}</div>'); continue
-        if first.startswith("# "):
-            seen_h1 = True
-            hero.append(f'<h1>{inline(first[2:])}</h1>'); continue
-        if first.startswith("### ") and seen_h1:
-            hero.append(f'<p class="oa-lede">{inline(first[4:])}</p>'); in_hero = False; continue
-    if first.startswith("## "):
-        body.append(f'<h2>{inline(first[3:])}</h2>')
-    elif first.startswith("### "):
-        t = first[4:]
-        m = re.match(r"(.*?)\s*\((\d+ Skills)\)$", t)
-        if m:
-            body.append(f'<div class="oa-setbox"><h3 class="oa-set-h"><span>{inline(m.group(1))}</span><small>{m.group(2)}</small></h3>')
-            in_set = True
-        else:
-            body.append(f'<h3>{inline(t)}</h3>')
-    elif re.match(r"\d+\. ", first):
-        if in_set:
-            items = ""
+def parse(name):
+    md = open(os.path.join(HERE, name)).read()
+    parts = md.split("\n---\n")
+    letter, footer = parts[1], parts[2]
+    hero, body, banner = [], [], ""
+    seen_h1 = False
+    in_set = False
+    in_hero = True
+    for b in blocks(letter):
+        first = b[0]
+        if first.startswith("> "):
+            banner = inline(first[2:]); continue
+        if in_hero:
+            if first.startswith("**") and first.endswith("**") and not seen_h1:
+                hero.append(f'<div class="oa-eyebrow">{inline(first[2:-2])}</div>'); continue
+            if first.startswith("# "):
+                seen_h1 = True
+                hero.append(f'<h1>{inline(first[2:])}</h1>'); continue
+            if first.startswith("### ") and seen_h1:
+                hero.append(f'<p class="oa-lede">{inline(first[4:])}</p>'); in_hero = False; continue
+        if first.startswith("## "):
+            body.append(f'<h2>{inline(first[3:])}</h2>')
+        elif first.startswith("### "):
+            t = first[4:]
+            m = re.match(r"(.*?)\s*\((\d+ Skills)\)$", t)
+            if m:
+                body.append(f'<div class="oa-setbox"><h3 class="oa-set-h"><span>{inline(m.group(1))}</span><small>{m.group(2)}</small></h3>')
+                in_set = True
+            else:
+                body.append(f'<h3>{inline(t)}</h3>')
+        elif re.match(r"\d+\. ", first):
+            if in_set:
+                items = ""
+                for l in b:
+                    mm = re.match(r"\d+\. \*\*(.+?):\*\*\s*(.*)", l)
+                    d = mm.group(2); d = d[:1].upper() + d[1:]
+                    items += f"<li><b>{inline(mm.group(1))}</b><span>{inline(d)}</span></li>"
+                body.append(f'<ol class="oa-skills">{items}</ol></div>')
+                in_set = False
+            else:
+                items = "".join(f"<li>{inline(re.sub(r'^\d+\. ', '', l))}</li>" for l in b)
+                body.append(f'<ol class="oa-ol">{items}</ol>')
+        elif first.startswith("- "):
+            rows, total = "", 0
             for l in b:
-                mm = re.match(r"\d+\. \*\*(.+?):\*\*\s*(.*)", l)
-                d = mm.group(2); d = d[:1].upper() + d[1:]
-                items += f"<li><b>{inline(mm.group(1))}</b><span>{inline(d)}</span></li>"
-            body.append(f'<ol class="oa-skills">{items}</ol></div>')
-            in_set = False
+                item, _, val = l[2:].rpartition(" | ")
+                if not item: item, val = l[2:], ""
+                if val.startswith("$"): total += int(val[1:].replace(",", ""))
+                rows += f'<li><span class="oa-item">{inline(item)}</span><span class="oa-val">{inline(val)}</span></li>'
+            if any(" | " in l for l in b):  # value stack: closed by the "Total value" block
+                body.append(f'<div class="oa-stackbox"><ul class="oa-stack">{rows}</ul>')
+                stack_total = total
+            else:
+                body.append(f'<div class="oa-stackbox"><ul class="oa-stack">{rows}</ul></div>')
+        elif first.startswith("Total value:"):
+            stated = int(re.sub(r"[^0-9]", "", first))
+            assert stated == stack_total, f"Total value {stated} != sum of items {stack_total}"
+            today = b[1].split(":", 1)[1].strip()
+            price, _, note = today.partition(",")
+            body.append(f'<div class="oa-total"><span>Total value</span><s>{inline(first.split(":",1)[1].strip())}</s></div>'
+                        f'<div class="oa-today"><span>Your price today</span><b>{inline(price)}</b><small>{inline(note.strip())}</small></div></div>')
+        elif first.startswith("[ ") and first.endswith(" ]"):
+            body.append(f'<p class="oa-cta"><a class="oa-btn" href="{CHECKOUT}">{inline(first[2:-2])}</a></p>')
+        elif first.startswith("**[CONFIRM"):
+            body.append(f'<p class="oa-confirm">{inline(first[2:-2])}</p>')
+        elif first.startswith("From the desk of"):
+            body.append(f'<p class="oa-desk">{"<br>".join(inline(l) for l in b)}</p>')
+        elif first.startswith("**P.") or first.startswith("**P.P."):
+            body.append(f'<p class="oa-ps">{"<br>".join(inline(l) for l in b)}</p>')
+        elif first == "Paul Mascetta":
+            body.append(f'<p class="oa-sig">{inline(first)}</p>')
         else:
-            items = "".join(f"<li>{inline(re.sub(r'^\d+\. ', '', l))}</li>" for l in b)
-            body.append(f'<ol class="oa-ol">{items}</ol>')
-    elif first.startswith("- "):
-        rows, total = "", 0
-        for l in b:
-            item, _, val = l[2:].rpartition(" | ")
-            if not item: item, val = l[2:], ""
-            if val.startswith("$"): total += int(val[1:].replace(",", ""))
-            rows += f'<li><span class="oa-item">{inline(item)}</span><span class="oa-val">{inline(val)}</span></li>'
-        body.append(f'<div class="oa-stackbox"><ul class="oa-stack">{rows}</ul>')
-        stack_total = total
-    elif first.startswith("Total value:"):
-        stated = int(re.sub(r"[^0-9]", "", first))
-        assert stated == stack_total, f"Total value {stated} != sum of items {stack_total}"
-        today = b[1].split(":", 1)[1].strip()
-        price, _, note = today.partition(",")
-        body.append(f'<div class="oa-total"><span>Total value</span><s>{inline(first.split(":",1)[1].strip())}</s></div>'
-                    f'<div class="oa-today"><span>Your price today</span><b>{inline(price)}</b><small>{inline(note.strip())}</small></div></div>')
-    elif first.startswith("[ ") and first.endswith(" ]"):
-        body.append(f'<p class="oa-cta"><a class="oa-btn" href="{CHECKOUT}">{inline(first[2:-2])}</a></p>')
-    elif first.startswith("**[CONFIRM"):
-        body.append(f'<p class="oa-confirm">{inline(first[2:-2])}</p>')
-    elif first.startswith("From the desk of"):
-        body.append(f'<p class="oa-desk">{"<br>".join(inline(l) for l in b)}</p>')
-    elif first.startswith("**P.") or first.startswith("**P.P."):
-        body.append(f'<p class="oa-ps">{"<br>".join(inline(l) for l in b)}</p>')
-    elif first == "Paul Mascetta":
-        body.append(f'<p class="oa-sig">{inline(first)}</p>')
-    else:
-        body.append(f'<p>{"<br>".join(inline(l) for l in b)}</p>')
+            body.append(f'<p>{"<br>".join(inline(l) for l in b)}</p>')
 
-foot = "<br>".join(inline(l) for b in blocks(footer) for l in b)
-foot = foot.replace("support@operatoradvantage.io", '<a href="mailto:support@operatoradvantage.io">support@operatoradvantage.io</a>')
+    foot = "<br>".join(inline(l) for b in blocks(footer) for l in b)
+    foot = foot.replace("support@operatoradvantage.io", '<a href="mailto:support@operatoradvantage.io">support@operatoradvantage.io</a>')
+    return banner, hero, body, foot
+
 
 src = open(os.path.join(HERE, "..", "index.html")).read()
 _a = src.index("@import")
@@ -110,10 +117,14 @@ extra_css = """
 .oa .oa-bar a.oa-link{white-space:nowrap}
 .oa .oa-hero{padding:80px 0 72px;text-align:center}
 .oa .oa-hero .oa-wrap{display:block;max-width:920px}
-.oa .oa-hero h1{font-size:clamp(30px,4.2vw,48px);line-height:1.12;margin:22px auto 22px}
+.oa .oa-hero h1{font-size:clamp(30px,4.2vw,50px);line-height:1.12;margin:22px auto 22px;text-wrap:balance}
+.oa .oa-hero .oa-lede{text-wrap:balance}
 .oa .oa-hero .oa-lede{margin:0 auto;font-size:20px;max-width:36em}
 .oa .oa-hero .oa-eyebrow{justify-content:center}
-.oa .oa-letter{padding:72px 0 96px;border-top:1px solid var(--line)}
+.oa .oa-letter{padding:72px 0 96px;background:#ffffff;
+  --ink:#0b0a1f;--ink-2:#33314a;--muted:#5e5b78;--line:rgba(11,10,31,.12);--card:#f6f5fc;--cyan:#0a84b8;color:var(--ink)}
+.oa .oa-letter .oa-btn{color:#fff}
+.oa .oa-letter .oa-wrap > h2:first-child{border-top:0;margin-top:0;padding-top:0}
 .oa .oa-letter .oa-wrap{max-width:760px}
 .oa .oa-letter p{color:var(--ink-2);font-size:18px;line-height:1.7;margin:0 0 20px}
 .oa .oa-letter p b,.oa .oa-letter li b{color:var(--ink)}
@@ -130,12 +141,12 @@ extra_css = """
 .oa .oa-stack li:last-child{border-bottom:0}
 .oa .oa-stack li::before{content:"";position:absolute;left:3px;top:17px;width:12px;height:7px;border-left:2px solid var(--cyan);border-bottom:2px solid var(--cyan);transform:rotate(-45deg)}
 .oa .oa-cta{text-align:center;margin:36px 0 40px!important}
-.oa .oa-cta .oa-btn{width:auto;max-width:100%;padding:20px 36px;font-size:16px;box-shadow:0 16px 44px -14px rgba(123,107,255,.7)}
+.oa .oa-cta .oa-btn{width:auto;max-width:100%;padding:20px 36px;font-size:16px;box-shadow:0 16px 40px -16px rgba(123,107,255,.65)}
 .oa .oa-confirm{border:2px dashed #f5b942;border-radius:12px;padding:16px 18px;color:#f5d48a!important;background:rgba(245,185,66,.06)}
 .oa .oa-letter .oa-confirm-in{color:#f5d48a;background:rgba(245,185,66,.10);outline:1px dashed #f5b942;padding:0 4px;border-radius:4px}
 .oa .oa-banner{background:var(--grad);color:#fff;text-align:center;font-size:15px;padding:11px 0;line-height:1.45}
 .oa .oa-banner b{font-weight:700}
-.oa .oa-setbox{width:min(1072px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%);margin:32px 0;padding:30px 34px 22px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.oa .oa-setbox{width:min(1072px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%);margin:32px 0;padding:30px 34px 22px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(11,10,31,.25)}
 .oa .oa-setbox::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad)}
 .oa .oa-letter .oa-setbox .oa-set-h{margin:0 0 12px;font-size:22px}
 .oa .oa-letter .oa-setbox > p{font-size:16.5px;margin-bottom:12px;max-width:52em}
@@ -150,7 +161,7 @@ extra_css = """
 .oa .oa-total,.oa .oa-today{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:16px 28px;border-top:1px solid var(--line)}
 .oa .oa-total span,.oa .oa-today span{font-family:Montserrat,sans-serif;font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:.04em}
 .oa .oa-total s{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px;color:var(--muted)}
-.oa .oa-today{background:rgba(123,107,255,.10)}
+.oa .oa-today{background:rgba(123,107,255,.09)}
 .oa .oa-today b{font-family:Montserrat,sans-serif;font-weight:800;font-size:40px;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:auto}
 .oa .oa-today small{color:var(--muted);font-size:14px;white-space:nowrap}
 .oa .oa-sig{font-family:Montserrat,sans-serif;font-weight:800;font-size:22px!important;color:var(--ink)!important;margin-top:-8px!important}
@@ -163,6 +174,7 @@ extra_css = """
   .oa .oa-bar a.oa-link{font-size:13px;padding:8px 12px}
   .oa .oa-cta .oa-btn{padding:18px 20px;font-size:14px}
   .oa .oa-skills{grid-template-columns:1fr}
+  .oa .oa-hero .oa-eyebrow::before{display:none}
   .oa .oa-setbox{padding:24px 20px 14px}
   .oa .oa-banner{font-size:13.5px}
   .oa .oa-stackbox .oa-stack,.oa .oa-total,.oa .oa-today{padding-left:18px;padding-right:18px}
@@ -171,14 +183,14 @@ extra_css = """
 }
 """
 
-title = "The Operator Advantage All Skills | 82 Claude skills"
-page = f'''<!DOCTYPE html>
+def render(out, title, desc, banner, hero, body, foot, top_link):
+    page = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
-<meta name="description" content="82 Claude skills that engineer your campaigns, write killer copy, sharpen your offers, build your funnels and create your courses, plus every new skill released later.">
+<meta name="description" content="{html.escape(desc)}">
 <link rel="icon" href="{LOGO_ICON}">
 <style>html,body{{margin:0;padding:0;background:#04040e}}</style>
 </head>
@@ -187,7 +199,7 @@ page = f'''<!DOCTYPE html>
 <!-- ============================================================
      OA:BEGIN  — copy from here down to OA:END into a GoHighLevel
      "Custom Code" / "Custom HTML" element. Generated by skills/build.py
-     from skills/sales-letter.md: edit those, not this file.
+     from a .md file in skills/: edit those, not this file.
      ============================================================ -->
 <style>
 {css.rstrip()}
@@ -198,11 +210,11 @@ page = f'''<!DOCTYPE html>
   <header class="oa-bar">
     <div class="oa-wrap">
       <a class="oa-mark" href="#"><img src="{LOGO_ICON}" alt=""><span class="oa-word"><small>The</small>Operator <span class="oa-grad">Advantage</span></span></a>
-      <a class="oa-link" href="{CHECKOUT}">Get all 82 skills</a>
+      {top_link}
     </div>
   </header>
 
-  <div class="oa-banner"><div class="oa-wrap">{banner}</div></div>
+  {f'<div class="oa-banner"><div class="oa-wrap">{banner}</div></div>' if banner else ''}
 
   <section class="oa-hero">
     <div class="oa-wrap">
@@ -242,5 +254,13 @@ page = f'''<!DOCTYPE html>
 </body>
 </html>
 '''
-open(os.path.join(HERE, "index.html"), "w").write(page)
-print("wrote skills/index.html:", len(body), "blocks")
+    open(os.path.join(HERE, out), "w").write(page)
+    print("wrote skills/" + out + ":", len(body), "blocks")
+
+
+render("index.html", "The Operator Advantage All Skills | 82 Claude skills",
+       "Transform Claude into your personal marketing strategist, copywriter, funnel architect and course creator: 82 Claude skills, plus every new skill released later.",
+       *parse("sales-letter.md"), f'<a class="oa-link" href="{CHECKOUT}">Get all 82 skills</a>')
+render("thank-you.html", "You're in | The Operator Advantage All Skills",
+       "How to get your Operator Advantage skills into Claude.",
+       *parse("thank-you.md"), f'<a class="oa-link" href="mailto:{SUPPORT}">Get help</a>')
