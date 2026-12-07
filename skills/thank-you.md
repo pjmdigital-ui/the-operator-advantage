@@ -21,7 +21,7 @@ You need a paid Claude plan (Pro, Max, Team or Enterprise) to use skills.
 
 ## Where to Start
 
-Not sure which skill to try first? Pick the one that matches what you're working on this week:
+Not sure which skill to try first? The Skills Roadmap lesson in Start Here shows you which skills to use, and in what order, for a full campaign and for everyday jobs. Or pick the one that matches what you're working on this week:
 
 - **Writing a sales page or VSL:** start with the E5 Method skill. It walks you through research, promise, mechanism, offer and headlines in order.
 - **Need copy today:** try Hook Genius, Headline Genius or Order Bump.

@@ -191,6 +191,40 @@ Try the skills for 30 days. Install them, run them on your next headline, offer 
 
 If they don't save you time and improve your copy, email support@operatoradvantage.io within 30 days of your purchase and I'll refund every penny. When you're refunded, your access to the members area and to future skills ends.
 
+## Questions Buyers Ask
+
+### Is there training on how to use the skills together?
+
+Yes. The Start Here section of the members area has a Skills Roadmap lesson. It shows you which skills to run, and in what order, for a full campaign, plus short recipes for everyday jobs like fixing a page that isn't converting, launching a flash sale or turning a book into a course.
+
+Two skills also do the sequencing for you. The E5 Method skill runs the whole campaign foundation in order (research, promise, mechanism, argument, offer, big idea and headlines). The Campaign Creation Sequence Coach walks you through Todd Brown's 10-step process and tells you when each step is ready.
+
+### 82 skills feels like a lot. Where do I start?
+
+You don't need all 82 on day one. Pick the job in front of you this week, and the roadmap tells you which two or three skills to use. You ask Claude in plain words, and it picks the right skill. Every lesson also gives you a starter prompt you can use word for word.
+
+### When you improve a skill, will I know?
+
+Yes. Updated skill files go into the members area, and you'll get an email telling you what changed and how to download the new version. New skills work the same way.
+
+### Why do I get every future skill at no extra cost?
+
+Because you're early. This is founding-member pricing. The members who join now are the ones helping me shape the library, so they get every new skill I add, with no subscription, for as long as I offer the library.
+
+As the library grows, I expect to raise the price or move new members to a subscription. If you join now, that doesn't change your deal.
+
+### What do I need to use the skills?
+
+A paid Claude plan (Pro, Max, Team or Enterprise). The skills work in Claude Code and on claude.ai, and the Start Here lesson shows you how to add them to either one.
+
+### Is this one payment or a subscription?
+
+One payment of $297. There's no subscription and nothing more to buy.
+
+### What if they're not for me?
+
+You're covered by the 30-day guarantee. If the skills don't save you time and improve your copy, email support@operatoradvantage.io within 30 days of your purchase for a full refund.
+
 ## You Have Two Choices
 
 You can keep prompting Claude from scratch, rewriting its first drafts and rebuilding your process every time you start a new campaign.
