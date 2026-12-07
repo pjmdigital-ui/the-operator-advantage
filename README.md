@@ -25,7 +25,7 @@ Landing and signup page for **operatoradvantage.io**, presenting the parent bran
 
 For now the page presents one list and does not mention the two publications. The page embeds the GHL form "The Operator Advantage - Signup" (First name, Email). Its styling is in `ghl/form.css`, pasted into the form's Custom CSS. The published workflow "OA - Tag subscribers" tags every submission `oa-subscriber`. All IDs are in `docs/asset-ids.md`.
 
-No confirmation (double opt-in) email exists yet. The thank-you message tells readers to check their inbox, so one still needs writing and adding to the workflow.
+The workflow then sends the welcome email (`emails/welcome.html`). There is no double opt-in.
 
 ## Still placeholders or open decisions (from the brand brief)
 

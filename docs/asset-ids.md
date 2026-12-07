@@ -13,7 +13,7 @@ Host: `app.marketingos.app` (MarketingOS white-label of GoHighLevel)
 | Funnel | The Operator Advantage | `CKMWvcWUoc5ERaUJxAPO` | On operatoradvantage.io |
 | Funnel step | Home (path `/home`) | `6f051cb1-80db-44f4-8749-f560b3a4c9a3` | One custom code element "OA Landing Page" holding the `OA:BEGIN…OA:END` block. Live at https://operatoradvantage.io/ (domain default page, set Dec 6) and https://operatoradvantage.io/home. Signups get tag `oa-subscriber` and are included in the weekly Sunday email |
 | Page preview | Home | `En9MVNLEL1eaf3NBj2md` | https://api.marketingos.app/preview/En9MVNLEL1eaf3NBj2md |
-| Workflow | OA - Tag subscribers | `44fd6961-ea01-4b16-a2b9-28da1a2f17dd` | Published. Form submitted (OA Signup) → tag `oa-subscriber` |
+| Workflow | OA - Tag subscribers | `44fd6961-ea01-4b16-a2b9-28da1a2f17dd` | Published. Form submitted (OA Signup) → tag `oa-subscriber` → "Welcome email" (`emails/welcome.html`, added Dec 6 after Paul approved the test) |
 | Workflow | OA - Tag The Strategic Operator subscribers | `26d2ad06-90e2-463e-894d-387ffe1d364d` | **Draft** (its filter used the removed field). Kept for when the publications launch |
 | Funnel | The Operator Advantage - All Skills | `AbA21x48wzH4QYXHwKFw` | Sales page for all 82 skills. On operatoradvantage.io, published |
 | Funnel step | All Skills (path `/all-skills`) | `5cfffaa0-e7b5-49b7-a8ff-907eb2e726a2` | One custom code element "All Skills Sales Page" holding the `skills/index.html` block. Live at https://operatoradvantage.io/all-skills |
@@ -37,4 +37,4 @@ Form custom CSS is kept in `ghl/form.css`.
 |---|---|---|---|
 | Email campaign | OA - The AI Operator #1 (Dec 6) | `6b160c0bbd04d6228706d3e4` | Sent Dec 6, 2026 at 8:53 PM ET to smart list "All Openers" (6,492 contacts). Subject "[The Operator Advantage] 6 things AI is running in my business right now", preview "What I'm actually doing with AI in my business this week", from Paul Mascetta (Todd Brown's Partner) `<paul@marketingfunnelautomation.com>`. Tests checked in pjmdigital@gmail.com first. HTML: `emails/2026-12-06-ai-operator-issue-1.html` |
 | Funnel step | Privacy (path `/privacy`) | `858e21d7-8358-4a03-804c-66d844b6a35f` | Page `G8lKRknAqPbS2uvDU5u4`, in funnel "The Operator Advantage". Custom code element "Privacy Policy" holding the `skills/privacy.html` block. Live at https://operatoradvantage.io/privacy |
-| Email campaign (draft) | OA - Welcome email (test draft) | `6b161850ad8f2a3294e1c03a` | Welcome email for new signups, `emails/welcome.html`. Used only to send the test to pjmdigital@gmail.com (Dec 6). Not yet in the signup workflow, pending Paul's approval |
+| Email campaign (draft) | OA - Welcome email (test draft) | `6b161850ad8f2a3294e1c03a` | Welcome email for new signups, `emails/welcome.html`. Used only to send the test to pjmdigital@gmail.com (Dec 6). Approved by Paul and added to the signup workflow on Dec 6 |
