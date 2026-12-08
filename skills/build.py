@@ -1,4 +1,5 @@
-"""Builds the All Skills pages: skills/index.html (sales page, from sales-letter.md)
+"""Builds the sales pages (All Skills: index.html, E5: e5.html), their thank-you pages, privacy and terms.
+All Skills pages: skills/index.html (sales page, from sales-letter.md)
 and skills/thank-you.html (after checkout, from thank-you.md).
 
 Run: python3 skills/build.py
@@ -8,6 +9,7 @@ import html, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHECKOUT = "https://buy.stripe.com/4gM9AU6X15Ua7DF6bM0ZW0d"  # Stripe payment link; must add the `all-skills` tag
+E5_CHECKOUT = "#e5-checkout-pending"  # $97 Stripe payment link for the E5 Skills; must add the `e5-skills` tag
 SUPPORT = "support@operatoradvantage.io"
 LOGO_ICON = "https://files.leadconnectorhq.com/file/6b15de389edb6365998ff2ac/oa-logo-icon.png"
 LOGO_FULL = "https://files.leadconnectorhq.com/file/6b15de38ca0ce3ac60b73f98/oa-logo-full.webp"
@@ -40,7 +42,8 @@ def blocks(text):
     if cur: out.append(cur)
     return out
 
-def parse(name):
+def parse(name, checkout=None):
+    checkout = checkout or CHECKOUT
     md = open(os.path.join(HERE, name)).read()
     parts = md.split("\n---\n")
     letter, footer = parts[1], parts[2]
@@ -50,7 +53,9 @@ def parse(name):
     seen_h1 = False
     in_set = False
     in_hero = True
-    for b in blocks(letter):
+    bl = blocks(letter)
+    skill_re = r"\d+\. \*\*(.+?):\*\*\s*(.*)"
+    for i, b in enumerate(bl):
         first = b[0]
         if first.startswith("> "):
             banner = inline(first[2:]); continue
@@ -72,6 +77,11 @@ def parse(name):
                 val_html = f'<em class="oa-setval">{val} value</em>' if val else ''
                 body.append(f'<div class="oa-setbox"><h3 class="oa-set-h"><span>{inline(m.group(1))}</span><small>{m.group(2)}{val_html}</small></h3>')
                 in_set = True
+            elif i + 1 < len(bl) and all(re.match(skill_re, l) for l in bl[i + 1]):
+                # a plain "### Stage" heading over a list of "N. **Skill:** ..." becomes a set box too
+                n = len(bl[i + 1])
+                body.append(f'<div class="oa-setbox"><h3 class="oa-set-h"><span>{inline(t)}</span><small>{n} Skill{"s" if n > 1 else ""}</small></h3>')
+                in_set = True
             else:
                 body.append(f'<h3>{inline(t)}</h3>')
         elif re.match(r"\d+\. ", first):
@@ -81,7 +91,9 @@ def parse(name):
                     mm = re.match(r"\d+\. \*\*(.+?):\*\*\s*(.*)", l)
                     d = mm.group(2); d = d[:1].upper() + d[1:]
                     items += f"<li><b>{inline(mm.group(1))}</b><span>{inline(d)}</span></li>"
-                body.append(f'<ol class="oa-skills">{items}</ol></div>')
+                start = int(re.match(r"(\d+)\.", first).group(1))
+                reset = f' style="counter-reset:n {start - 1}"' if start > 1 else ''
+                body.append(f'<ol class="oa-skills"{reset}>{items}</ol></div>')
                 in_set = False
             else:
                 items = "".join(f"<li>{inline(re.sub(r'^\d+\. ', '', l))}</li>" for l in b)
@@ -106,7 +118,7 @@ def parse(name):
             body.append(f'<div class="oa-total"><span>Total value</span><s>{inline(first.split(":",1)[1].strip())}</s></div>'
                         f'<div class="oa-today"><span>Your price today</span><b>{inline(price)}</b><small>{inline(note.strip())}</small></div></div>')
         elif first.startswith("[ ") and first.endswith(" ]"):
-            body.append(f'<p class="oa-cta"><a class="oa-btn" href="{CHECKOUT}">{inline(first[2:-2])}</a>{TRUST}</p>')
+            body.append(f'<p class="oa-cta"><a class="oa-btn" href="{checkout}">{inline(first[2:-2])}</a>{TRUST}</p>')
         elif first.startswith("**[CONFIRM"):
             body.append(f'<p class="oa-confirm">{inline(first[2:-2])}</p>')
         elif first.startswith("From the desk of"):
@@ -290,6 +302,12 @@ render("index.html", "The Operator Advantage All Skills | 82 Claude skills",
 render("thank-you.html", "You're in | The Operator Advantage All Skills",
        "How to get your Operator Advantage skills into Claude.",
        *parse("thank-you.md"), f'<a class="oa-link" href="mailto:{SUPPORT}">Get help</a>')
+render("e5.html", "The Operator Advantage E5 Skills | 17 Claude skills for $97",
+       "The 17 Claude skills that build your whole E5 campaign with you, from research to scale, for one payment of $97.",
+       *parse("e5-sales-letter.md", E5_CHECKOUT), f'<a class="oa-link" href="{E5_CHECKOUT}">Get the E5 skills</a>')
+render("e5-thank-you.html", "You're in | The Operator Advantage E5 Skills",
+       "How to get your E5 skills into Claude.",
+       *parse("e5-thank-you.md"), f'<a class="oa-link" href="mailto:{SUPPORT}">Get help</a>')
 render("privacy.html", "Privacy Policy | The Operator Advantage",
        "How The Operator Advantage collects, uses and protects your information.",
        *parse("privacy.md"), '<a class="oa-link" href="/">Subscribe</a>')
