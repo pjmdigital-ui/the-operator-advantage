@@ -7,7 +7,7 @@ Delivery: Operator Advantage AI Skills members area. Tag `e5-skills` unlocks the
 
 **FOR MARKETERS, COACHES, CONSULTANTS AND AGENCY OWNERS WHO USE CLAUDE**
 
-# Get the 17 Claude Skills That Build Your Whole E5 Campaign With You, From Research to Scale, for One Payment of $97
+# Have Claude Engineer & Scale Your Next Home Run Marketing Campaign
 
 ### Install them once. Ask Claude for your promise, your mechanism, your offer or your headlines, and the right skill walks the E5 Method with you, step by step.
 
