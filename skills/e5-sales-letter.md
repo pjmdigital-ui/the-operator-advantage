@@ -9,14 +9,14 @@ Delivery: Operator Advantage AI Skills members area. Tag `e5-skills` unlocks the
 
 # Have Claude Engineer & Scale Your Next Home Run Marketing Campaign
 
-### Install them once. Ask Claude for your promise, your mechanism, your offer or your headlines, and the right skill walks the E5 Method with you, step by step.
+### Install the 17 E5 Skills once. Ask Claude for your promise, your mechanism, your offer or your headlines, and the right skill walks the E5 Method with you, step by step.
 
 From the desk of Paul Mascetta
 Staten Island, New York
 
 Dear friend,
 
-You know a campaign works when every piece rests on the same foundation: one clear promise, a mechanism that explains why it works, an argument that answers every doubt and an offer people say yes to.
+Every campaign that works rests on the same foundation: one clear promise, a mechanism that explains why it works, an argument that answers every doubt and an offer people say yes to.
 
 Building that foundation by hand takes days. Asking Claude to do it gives you fast copy with no foundation underneath, and you spend hours pushing it back on track.
 
