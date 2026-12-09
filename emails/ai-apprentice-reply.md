@@ -32,7 +32,7 @@ That's 17 skills in all, from research to scale.
 
 They also work better than the GPTs. A skill is a set of instructions Claude loads on its own. Ask "find my unique mechanism" or "write my lead," and Claude picks the right skill and walks the E5 Method with you, step by step. You don't have to switch between GPTs or copy and paste between them.
 
-All 17 skills are one payment of $97, and every improvement I make to them is included:
+The E5 Skills will sell for $197. But because you bought AI Apprentice, you get 50% off, so all 17 skills are yours for one payment of $97. Every improvement I make to them is included:
 → https://operatoradvantage.io/e5-skills
 
 You'll need a paid Claude plan (Pro, Max, Team or Enterprise) to use skills.
