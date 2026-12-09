@@ -105,7 +105,8 @@ def parse(name, checkout=None):
                 if not item: item, val = l[2:], ""
                 if val.startswith("$"): total += int(val[1:].replace(",", ""))
                 rows += f'<li><span class="oa-item">{inline(item)}</span><span class="oa-val">{inline(val)}</span></li>'
-            if any(" | " in l for l in b):  # value stack: closed by the "Total value" block
+            nxt = bl[i+1][0] if i+1 < len(bl) else ""
+            if any(" | " in l for l in b) or nxt.startswith("Regular price:"):  # stack box: closed by the "Total value" or "Regular price" block
                 body.append(f'<div class="oa-stackbox"><ul class="oa-stack">{rows}</ul>')
                 stack_total = total
             else:
@@ -116,6 +117,12 @@ def parse(name, checkout=None):
             today = b[1].split(":", 1)[1].strip()
             price, _, note = today.partition(",")
             body.append(f'<div class="oa-total"><span>Total value</span><s>{inline(first.split(":",1)[1].strip())}</s></div>'
+                        f'<div class="oa-today"><span>Your price today</span><b>{inline(price)}</b><small>{inline(note.strip())}</small></div></div>')
+        elif first.startswith("Regular price:"):
+            regular = first.split(":", 1)[1].strip()
+            today = b[1].split(":", 1)[1].strip()
+            price, _, note = today.partition(",")
+            body.append(f'<div class="oa-total"><span>Regular price</span><s>{inline(regular)}</s></div>'
                         f'<div class="oa-today"><span>Your price today</span><b>{inline(price)}</b><small>{inline(note.strip())}</small></div></div>')
         elif first.startswith("[ ") and first.endswith(" ]"):
             body.append(f'<p class="oa-cta"><a class="oa-btn" href="{checkout}">{inline(first[2:-2])}</a>{TRUST}</p>')

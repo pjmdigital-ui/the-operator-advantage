@@ -1,6 +1,6 @@
 # The Operator Advantage E5 Skills: Sales Letter
 
-Offer: the 17 Operator Advantage E5 Skills, one payment of $97.
+Offer: the 17 Operator Advantage E5 Skills, regular price $197, introductory price $97 (one payment).
 Delivery: Operator Advantage AI Skills members area. Tag `e5-skills` unlocks the E5 set.
 
 ---
@@ -86,7 +86,8 @@ You need a paid Claude plan (Pro, Max, Team or Enterprise) to use skills.
 - **Every improvement** to these 17 skills, delivered in the members area
 - **Every new E5 skill** I add to the set, at no extra cost
 
-All 17 skills are yours for one payment of **$97**.
+Regular price: $197
+Your price today: $97, one payment, introductory price
 
 [ Yes, Give Me the 17 E5 Skills for $97 → ]
 
@@ -104,7 +105,7 @@ To your success,
 
 Paul Mascetta
 
-**P.S.** For one payment of $97 you get all 17 E5 skills, from research to scale, plus every improvement I make to them and every new E5 skill I add.
+**P.S.** The E5 Skills will sell for $197. Right now, one payment of $97 gets you all 17, from research to scale, plus every improvement I make to them and every new E5 skill I add.
 
 ---
 
