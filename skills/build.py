@@ -9,7 +9,7 @@ import html, os, re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHECKOUT = "https://buy.stripe.com/4gM9AU6X15Ua7DF6bM0ZW0d"  # Stripe payment link; must add the `all-skills` tag
-E5_CHECKOUT = "#e5-checkout-pending"  # $97 Stripe payment link for the E5 Skills; must add the `e5-skills` tag
+E5_CHECKOUT = "https://buy.stripe.com/cNi3cw1CH2HYgab1Vw0ZW0e"  # $97 Stripe payment link for the E5 Skills; must add the `e5-skills` tag
 SUPPORT = "support@operatoradvantage.io"
 LOGO_ICON = "https://files.leadconnectorhq.com/file/6b15de389edb6365998ff2ac/oa-logo-icon.png"
 LOGO_FULL = "https://files.leadconnectorhq.com/file/6b15de38ca0ce3ac60b73f98/oa-logo-full.webp"

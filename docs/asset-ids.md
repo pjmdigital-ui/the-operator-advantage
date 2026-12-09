@@ -64,7 +64,7 @@ $97 for the 17 E5 skills only. Copy from Paul: `skills/e5-sales-letter.md`; than
 |---|---|---|---|
 | Funnel step | E5 Skills (path `/e5-skills`) | `af9990b9-0991-4eed-ae81-7b755ad32230` | In funnel "The Operator Advantage - All Skills". Page `CA8tCpHvnWqfYD6gS2bM`, custom code element "E5 Skills Sales Page". Live at https://operatoradvantage.io/e5-skills |
 | Funnel step | E5 Thank You (path `/e5-skills-thank-you`) | `33b699da-2866-4f76-bade-9600ce984604` | Page `L2e0eI4yt9gXG1wlgl3i`, custom code element "E5 Skills Thank You". Live at https://operatoradvantage.io/e5-skills-thank-you |
-| Stripe payment link | E5 Skills, $97 | **pending (Paul)** | Set `E5_CHECKOUT` in `skills/build.py`, rebuild, republish the E5 step. Its after-payment redirect must be https://operatoradvantage.io/e5-skills-thank-you, and the Stripe webhook must add the tag `e5-skills` (not `all-skills`) |
+| Stripe payment link | E5 Skills, $97 ("E5 Skills Package") | `cNi3cw1CH2HYgab1Vw0ZW0e` | https://buy.stripe.com/cNi3cw1CH2HYgab1Vw0ZW0e (both buy buttons and the header link; live Dec 9, 2026, checkout verified at $97.00). Its after-payment redirect must be https://operatoradvantage.io/e5-skills-thank-you, and the Stripe webhook must add the tag `e5-skills` (not `all-skills`) |
 | Workflow | E5 Skills: Grant Library Access | `4cc5843a-e49f-4105-90a2-79f3707bb1fe` | Published. Tag `e5-skills` added → Course grant offer "E5 Claude Skills Library" |
 | Membership offer | E5 Claude Skills Library | `0bad4a15-36e8-4698-8862-1f7192911f95` | Checked Dec 8: contains only the product "Operator Advantage E5 Skills" (`1f1d1def-3d29-4c04-9686-7f12a0fa3323`) |
 
