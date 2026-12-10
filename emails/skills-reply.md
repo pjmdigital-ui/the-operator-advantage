@@ -2,8 +2,8 @@
 
 Use: a reply to people who write in asking about the E5 skills, the old AI Apprentice GPTs or the skills library.
 Offers:
-- E5 Skills, 17 skills, $97 (regular $197): https://operatoradvantage.io/e5-skills
-- All Skills, 82 skills plus every future skill, $297: https://operatoradvantage.io/all-skills
+- E5 Skills, 17 skills, $97, 50% off $197 for Todd's customers: https://operatoradvantage.io/e5-skills
+- All Skills, 82 skills plus every future skill, $297 discounted price for Todd's customers: https://operatoradvantage.io/all-skills
 
 ---
 
@@ -14,7 +14,7 @@ Offers:
 
 Hi [First name],
 
-Thanks for asking about the skills. Here's how the original E5 tools compare with what's available now, so you can pick what fits.
+Thanks for asking about the skills. Here's how the original E5 tools compare with what's available now, so you can pick what fits. And because you're one of Todd's customers, you get both at a discount.
 
 **The original E5 tools (AI Apprentice)**
 
@@ -38,7 +38,7 @@ And you get the three stages the GPTs never had:
 
 They're also easier to use than the GPTs. A skill is a set of instructions Claude loads on its own. Ask "find my unique mechanism" or "write my lead," and Claude picks the right skill and walks you through the process step by step. You don't switch between GPTs or copy and paste between them.
 
-The E5 Skills will sell for $197. Right now all 17 are yours for one payment of $97, and every improvement I make to them is included:
+The E5 Skills will sell for $197. But because you're one of Todd's customers, you get 50% off, so all 17 are yours for one payment of $97. Every improvement I make to them is included:
 → https://operatoradvantage.io/e5-skills
 
 **The full library (82 skills)**
@@ -53,7 +53,7 @@ If you want more than the E5 Method, the full library has every skill I've built
 - **Builder Skills (7):** GoHighLevel setups, email sends and working with Claude Code
 - **Course Skills (6):** turn what you know into a book, a course and a community
 
-You also get every new skill I add to the library, at no extra cost. It's one payment of $297, with no subscription:
+You also get every new skill I add to the library, at no extra cost. As one of Todd's customers, you get the whole library for one payment of $297, with no subscription:
 → https://operatoradvantage.io/all-skills
 
 **Which one is right for you?**
