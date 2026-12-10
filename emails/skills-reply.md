@@ -20,7 +20,7 @@ Thanks for asking about the skills. Here's how the original E5 tools compare wit
 
 AI Apprentice gave you a set of custom GPTs built on the E5 Method. They covered the first two stages, Examine and Engineer, and helped you build a campaign: your research, promise, mechanism, offer, big idea and headlines.
 
-Those GPTs are no longer available. AI Apprentice was retired along with the other Todd Brown trainings, and OpenAI is retiring custom GPTs on December 11.
+Those GPTs are no longer available. Todd Brown's entire business has been sunsetted, and all of his trainings, including AI Apprentice, were retired with it. On top of that, OpenAI is retiring custom GPTs on December 11.
 
 OpenAI is replacing custom GPTs with plugins, but plugins can't be shared the way GPTs could. There's no public link. A plugin starts private, and it can only be shared with other members of the same ChatGPT Business or Enterprise workspace. So I can't give you a ChatGPT version of these tools anymore.
 
