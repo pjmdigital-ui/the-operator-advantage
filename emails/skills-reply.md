@@ -22,6 +22,8 @@ AI Apprentice gave you a set of custom GPTs built on the E5 Method. They covered
 
 Those GPTs are no longer available. AI Apprentice was retired along with the other Todd Brown trainings, and OpenAI is retiring custom GPTs on December 11.
 
+OpenAI is replacing custom GPTs with plugins, but plugins can't be shared the way GPTs could. There's no public link. A plugin starts private, and it can only be shared with other members of the same ChatGPT Business or Enterprise workspace. So I can't give you a ChatGPT version of these tools anymore.
+
 **The E5 Skills today (17 skills)**
 
 I rebuilt the E5 tools for Claude as skills, and they now cover all five stages of the E5 Method, from research to scale.
