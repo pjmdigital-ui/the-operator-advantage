@@ -7,6 +7,18 @@ description: Build, test and schedule the weekly "The Operator Advantage | The A
 
 Paul sends one issue a week to the Todd Brown list. He supplies the copy. Your job is to put it in the house format, build it in GoHighLevel, test it, and schedule it once he says go.
 
+## Rules (from Paul, every issue)
+
+1. Send only from the Todd Brown list location in GoHighLevel (Todd Brown Inc., location ID in `docs/asset-ids.md`), to the same list as last week's issue ("All Openers" unless Paul says otherwise).
+2. Use the house format below: Code editor, 18px text, bold numbered steps, links on words, no bare URLs.
+3. Paste Paul's copy word for word.
+4. Sender name: **Paul Mascetta (Todd Brown's Partner)**. Sender email: **paul@marketingfunnelautomation.com**. GoHighLevel tends to switch these back to Todd Brown / support@, so check them right before every test and right before scheduling.
+5. Subject and preview text exactly as Paul gives them. Subjects start with "[The Operator Advantage]".
+6. Send a test first to **paulmascetta@gmail.com** and **pjmdigital@gmail.com**. Confirm the pjmdigital copy arrived and looks right.
+7. Wait for Paul's go before scheduling.
+8. Schedule for **Sunday at 8:30 PM Eastern** unless Paul names another time. **Never send after 10:45 PM Eastern.**
+9. Record the campaign in `docs/asset-ids.md` and push.
+
 ## The house format (required)
 
 Paul compared a plain-editor build with Issue #1 and said Issue #1 was better: bigger, easier-to-read text, bold steps, and links on words instead of bare URLs. Every issue follows that format:
