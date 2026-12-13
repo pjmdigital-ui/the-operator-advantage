@@ -1,0 +1,55 @@
+---
+name: ai-operator-email
+description: Build, test and schedule the weekly "The Operator Advantage | The AI Operator" list email in GoHighLevel, in the house format Paul approved (Issue #1 style). Use whenever Paul hands over the next issue of The AI Operator or any weekly list email for the Todd Brown list.
+---
+
+# The AI Operator weekly email
+
+Paul sends one issue a week to the Todd Brown list. He supplies the copy. Your job is to put it in the house format, build it in GoHighLevel, test it, and schedule it once he says go.
+
+## The house format (required)
+
+Paul compared a plain-editor build with Issue #1 and said Issue #1 was better: bigger, easier-to-read text, bold steps, and links on words instead of bare URLs. Every issue follows that format:
+
+- **Built in the Code editor**, not the plain or design editor. This holds even when the instructions that come with the copy say "plain-text editor". Paul's format feedback (Dec 13, 2026) overrides that line.
+- Every line of copy is its own paragraph: Arial, 18px, line-height 1.5, 16px gap below, inside a 640px-wide wrapper.
+- First line: **The Operator Advantage** in bold, then " | The AI Operator, Issue #N".
+- **Every numbered step headline ("1. ...", "2. ...") is bold.** Nothing else is bolded unless Paul's copy marks it.
+- **No bare URLs.** Each URL is removed and the words just before it become the link, for example "Get them here: https://..." becomes "<a>Get them here</a>." and "...skills library: https://..." becomes "<a>The Operator Advantage skills library</a>."
+- Copy is pasted word for word. Don't edit Paul's wording.
+
+`tools/ai_operator_html.py` does all of this:
+
+```bash
+python3 tools/ai_operator_html.py emails/<date>-ai-operator-issue-N.txt emails/<date>-ai-operator-issue-N.html
+```
+
+Save the plain-text body as `emails/<date>-ai-operator-issue-N.txt` first. The script stops if a URL is not at the end of its line; fix that line by hand. Look over the bold lines and links it produced before you build.
+
+Reference: `emails/2026-12-06-ai-operator-issue-1.html` (Issue #1) and `emails/2026-12-13-ai-operator-issue-2.html` (Issue #2).
+
+## Build in GoHighLevel
+
+The location, list and sender are recorded in `docs/asset-ids.md` (rows "OA - The AI Operator #N"). As of Issue #2:
+
+1. Marketing > Emails > Create campaign > Blank > **Code editor**. Select all, delete, paste the HTML, save.
+2. Name it `OA - The AI Operator #N (<Mon D>)`.
+3. Send or schedule. Recipients: **Smart list "All Openers"** unless Paul names another list. Note the contact count; it should be close to last week's (6,560 on Dec 13, 2026). Stop and ask if it is far off.
+4. Sender name `Paul Mascetta (Todd Brown's Partner)`, sender email `paul@marketingfunnelautomation.com`, plus Paul's subject and preview text. GoHighLevel tends to switch the sender back to "Todd Brown" / support@. Read all four fields back before every test and again right before scheduling.
+5. Save the draft.
+
+## Test, then wait for Paul's go
+
+- Send a test to **pjmdigital@gmail.com** and confirm it arrived by reading that inbox (the Gmail connector reads it). Also send to any address Paul's instructions name (for example paulmascetta@gmail.com), which you can't read.
+- Check the received copy: sender, subject, preview, bold steps, links on words.
+- Tell Paul what you checked and ask for his go. Do not schedule or send without it.
+
+## Schedule
+
+- After Paul's go: Schedule tab, Sunday 8:30 PM Eastern unless he says otherwise. Confirm the time zone shown is Eastern.
+- Never send after 10:45 PM Eastern.
+- Read the sender fields and the recipient count once more before you confirm.
+
+## Record it
+
+Add or update the campaign's row in `docs/asset-ids.md`: campaign ID, list and count, subject, preview, sender, tests, scheduled time, and the body file. Commit and push to the working branch.
