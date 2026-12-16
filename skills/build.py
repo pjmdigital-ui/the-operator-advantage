@@ -316,8 +316,8 @@ render("e5.html", "The Operator Advantage E5 Skills | 17 Claude skills for $97",
 render("e5-thank-you.html", "You're in | The Operator Advantage E5 Skills",
        "How to get your E5 skills into Claude.",
        *parse("e5-thank-you.md"), f'<a class="oa-link" href="mailto:{SUPPORT}">Get help</a>')
-render("content-engine.html", "The Operator Advantage Content Engine Skills | 12 Claude skills for $97",
-       "12 Claude skills that run your YouTube content engine: topic research, edits with zooms and B-roll, Shorts, carousels, Substack, Medium and blog posts, for one payment of $97.",
+render("content-engine.html", "The Operator Advantage Content Engine Skills | 13 Claude skills for $97",
+       "13 Claude skills that run your YouTube content engine: topic research, edits with zooms and B-roll, Shorts, carousels, Substack, Medium and blog posts, for one payment of $97.",
        *parse("content-engine-sales-letter.md", CE_CHECKOUT), f'<a class="oa-link" href="{CE_CHECKOUT}">Get the skills</a>')
 render("content-engine-thank-you.html", "You're in | The Operator Advantage Content Engine Skills",
        "How to get your Content Engine skills into Claude.",
