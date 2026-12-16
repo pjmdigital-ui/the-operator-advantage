@@ -10,6 +10,7 @@ import html, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 CHECKOUT = "https://buy.stripe.com/4gM9AU6X15Ua7DF6bM0ZW0d"  # Stripe payment link; must add the `all-skills` tag
 E5_CHECKOUT = "https://buy.stripe.com/cNi3cw1CH2HYgab1Vw0ZW0e"  # $97 Stripe payment link for the E5 Skills; must add the `e5-skills` tag
+CE_CHECKOUT = "#checkout-link-coming"  # TODO: $97 Stripe payment link for the Content Engine Skills; must add the `content-skills` tag
 SUPPORT = "support@operatoradvantage.io"
 LOGO_ICON = "https://files.leadconnectorhq.com/file/6b15de389edb6365998ff2ac/oa-logo-icon.png"
 LOGO_FULL = "https://files.leadconnectorhq.com/file/6b15de38ca0ce3ac60b73f98/oa-logo-full.webp"
@@ -315,6 +316,12 @@ render("e5.html", "The Operator Advantage E5 Skills | 17 Claude skills for $97",
 render("e5-thank-you.html", "You're in | The Operator Advantage E5 Skills",
        "How to get your E5 skills into Claude.",
        *parse("e5-thank-you.md"), f'<a class="oa-link" href="mailto:{SUPPORT}">Get help</a>')
+render("content-engine.html", "The Operator Advantage Content Engine Skills | 12 Claude skills for $97",
+       "12 Claude skills that run your YouTube content engine: topic research, edits with zooms and B-roll, Shorts, carousels, Substack, Medium and blog posts, for one payment of $97.",
+       *parse("content-engine-sales-letter.md", CE_CHECKOUT), f'<a class="oa-link" href="{CE_CHECKOUT}">Get the skills</a>')
+render("content-engine-thank-you.html", "You're in | The Operator Advantage Content Engine Skills",
+       "How to get your Content Engine skills into Claude.",
+       *parse("content-engine-thank-you.md"), f'<a class="oa-link" href="mailto:{SUPPORT}">Get help</a>')
 render("privacy.html", "Privacy Policy | The Operator Advantage",
        "How The Operator Advantage collects, uses and protects your information.",
        *parse("privacy.md"), '<a class="oa-link" href="/">Subscribe</a>')
