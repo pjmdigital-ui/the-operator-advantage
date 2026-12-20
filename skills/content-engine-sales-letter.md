@@ -5,11 +5,11 @@ Delivery: Operator Advantage AI Skills members area. Tag `content-skills` unlock
 
 ---
 
-**FOR CREATORS, COACHES, EXPERTS AND AGENCIES WHO RUN A YOUTUBE CHANNEL**
+**TURN CLAUDE INTO YOUR CONTENT TEAM**
 
-# Have Claude Run Your Whole Content Engine, From One Long-Form Video a Week
+# These 13 Skills Make You Omnipresent on YouTube, Instagram, TikTok, Substack, Medium and Your Blog, With Almost No Extra Work
 
-### Install the 13 Content Engine Skills once. Claude plans your videos from what people search for, edits them with zooms and B-roll, cuts the Shorts, makes the carousels and writes your Substack, Medium and blog posts.
+### Built for creators, coaches, experts and agencies who run a YouTube channel. Install the skills once. Claude plans your videos from what people search for, edits them with zooms and B-roll, cuts the Shorts, makes the carousels and writes your Substack, Medium and blog posts.
 
 From the desk of Paul Mascetta
 Staten Island, New York
