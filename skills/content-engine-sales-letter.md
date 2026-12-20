@@ -22,13 +22,17 @@ Doing all of that by hand takes a team. Doing it with Claude and no plan gives y
 
 These 13 skills hold the system I use to run my own YouTube channel every day: the research steps, the edit settings, the posting rules, the writing rules and the checks that run before anything goes out. You ask Claude in plain words, and it follows the system every time.
 
-## One Video In, a Week of Content Out
+## How the Engine Works
 
-The engine starts with one idea: every long-form video is planned so each point can stand on its own.
+Every week starts with one video, and you pick how it gets made.
 
-You film one video of 12 to 15 short points. Claude edits it with punch-in zooms and B-roll, packages it for YouTube and schedules it. Then every point becomes its own Short, and the same topics feed your carousels, your Substack, your Medium stories and your blog.
+**On camera:** Claude plans a video of 12 to 15 short points from what people search for and gives you cue cards. You film it, and Claude edits it with punch-in zooms and B-roll.
 
-You record. Claude does the rest, and you approve each piece before it goes public.
+**Faceless:** you don't film at all. Claude writes the script in your voice, turns it into a voiceover with your ElevenLabs voice and lays in B-roll timed to every line.
+
+Either way, Claude packages the video for YouTube and schedules it. Then every point becomes its own Short, and the same topics feed your carousels, your Substack, your Medium stories and your blog.
+
+You approve each piece before it goes public. Claude does the rest.
 
 ## What's Inside: All 13 Content Engine Skills
 
@@ -99,7 +103,7 @@ Your price: $97, one payment
 
 ## You Have Two Choices
 
-You can keep posting when you find the time, or hire a team to turn each video into a week of content.
+You can keep posting when you find the time, or hire a team to do it for you.
 
 Or you can install the 13 Content Engine Skills and let Claude run the engine with you: research, edit, Shorts, carousels and articles, on the same system, every week.
 
