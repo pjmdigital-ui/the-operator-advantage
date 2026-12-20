@@ -65,7 +65,8 @@ def parse(name, checkout=None):
                 hero.append(f'<div class="oa-eyebrow">{inline(first[2:-2])}</div>'); continue
             if first.startswith("# "):
                 seen_h1 = True
-                hero.append(f'<h1>{inline(first[2:])}</h1>'); continue
+                long_h1 = ' class="oa-long"' if len(first) > 112 else ''  # very long headlines get a smaller size
+                hero.append(f'<h1{long_h1}>{inline(first[2:])}</h1>'); continue
             if first.startswith("### ") and seen_h1:
                 hero.append(f'<p class="oa-lede">{inline(first[4:])}</p>'); in_hero = False; continue
         if first.startswith("## "):
@@ -153,6 +154,7 @@ extra_css = """
 .oa .oa-hero{padding:40px 0 56px;text-align:center}
 .oa .oa-hero .oa-wrap{display:block;max-width:920px}
 .oa .oa-hero h1{font-size:clamp(30px,4.2vw,50px);line-height:1.12;margin:18px auto 20px;text-wrap:balance}
+.oa .oa-hero h1.oa-long{font-size:clamp(22px,3.4vw,42px);line-height:1.15}
 .oa .oa-hero .oa-lede{text-wrap:balance}
 .oa .oa-hero .oa-lede{margin:0 auto;font-size:20px;max-width:36em}
 .oa .oa-hero .oa-eyebrow{justify-content:center}
