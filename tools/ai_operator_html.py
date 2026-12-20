@@ -10,6 +10,7 @@ Format rules (see .claude/skills/ai-operator-email/SKILL.md):
 - A URL must end its line. It is removed and the phrase just before it (after the
   last ". ", "? ", "! " or ": ") becomes the link, ending with a period:
   "Get them here: URL" -> "<a>Get them here</a>."
+- Markdown links "[words](URL)" anywhere in a line keep those words as the link.
 """
 import html, re, sys
 
@@ -19,7 +20,20 @@ URL = r'(https?://\S+?)([.,)]?)$'
 def link(href, text):
     return f'<a href="{href}">{text}</a>'
 
+MD = r'\[([^\]]+)\]\((https?://[^)\s]+)\)'
+
 def convert(line):
+    # Markdown links "[words](url)" keep Paul's own link words.
+    if re.search(MD, line):
+        parts, last = [], 0
+        for mm in re.finditer(MD, line):
+            parts.append(html.escape(line[last:mm.start()], quote=False))
+            parts.append(link(mm.group(2), html.escape(mm.group(1), quote=False)))
+            last = mm.end()
+        rest = line[last:]
+        if re.search(r'https?://', rest):
+            raise SystemExit(f'URL must end the line, fix by hand: {line}')
+        return ''.join(parts) + html.escape(rest, quote=False)
     m = re.search(r'\s*(https?://\S+?)([.,)]?)$', line)
     if not m:
         if re.search(r'https?://', line):
