@@ -71,3 +71,16 @@ $97 for the 17 E5 skills only. Copy from Paul: `skills/e5-sales-letter.md`; than
 | Membership offer | E5 Claude Skills Library | `0bad4a15-36e8-4698-8862-1f7192911f95` | Checked Dec 8: contains only the product "Operator Advantage E5 Skills" (`1f1d1def-3d29-4c04-9686-7f12a0fa3323`) |
 
 For comparison, All Skills: tag `all-skills` → workflow "All Skills: Grant Library Access" (`2432e128-c6bf-4c6d-ab96-09b0764761b4`) → offer "Operator Advantage All Skills" (`ad4dc92c-f714-4c94-ab62-06fa7ee9056b`, all seven products). Buyers' contacts are created by the Stripe webhook integration (contact shows "Created by: INTEGRATION"), which adds the tag.
+
+## Content Engine Skills, sold on their own (added Dec 20, 2026)
+
+$97 for the 13 Content Engine skills. Copy: `skills/content-engine-sales-letter.md`; thank-you copy: `skills/content-engine-thank-you.md`. Both built by `skills/build.py` (`content-engine.html`, `content-engine-thank-you.html`). Skills live in `meridiann-skills` under `sets/content/`.
+
+| Type | Name | ID | Notes |
+|---|---|---|---|
+| Funnel step | Content Engine Skills (path `/content-engine`) | `20a9b7c0-26fb-4548-bb10-60e7fa0a4368` | In funnel "The Operator Advantage - All Skills" (`AbA21x48wzH4QYXHwKFw`), cloned from the E5 step. Page `1DoRYklvrYiwyAorOk5z`, custom code element "Content Engine Skills Sales Page". Published and checked live Dec 20 at https://operatoradvantage.io/content-engine. Buy buttons still point to `#checkout-link-coming` until the Stripe link exists |
+| Funnel step | Content Engine Thank You (path `/content-engine-thank-you`) | `93fc8303-15aa-484c-8d33-862e639cb4af` | Page `YR34PwZdD2DZLgdzjSd5`, custom code element "Content Engine Thank You". Published and checked live Dec 20 at https://operatoradvantage.io/content-engine-thank-you |
+| Membership product | Operator Advantage Content Engine Skills | `06437d6b-44c5-4b65-ac64-aa98f5a3541e` | Start Here (Welcome, Install) plus 13 lessons with zips, thumbnails and starter prompts. Also added to the All Skills offer |
+| Membership offer | Operator Advantage Content Engine Skills (free) | `4779bae9-3db6-4dd0-8102-6becdeeeaa02` | Published |
+| Workflow | Content Engine Skills: Grant Library Access | `401ab78f-e751-4cff-97f6-f109a12ad4f0` | Published. Tag `content-skills` added → Course grant offer above |
+| Stripe payment link | Content Engine Skills, $97 | not yet | Its after-payment redirect must be https://operatoradvantage.io/content-engine-thank-you, and the Stripe webhook must add the tag `content-skills` |
