@@ -16,7 +16,7 @@ Host: `app.marketingos.app` (MarketingOS white-label of GoHighLevel)
 | Workflow | OA - Tag subscribers | `44fd6961-ea01-4b16-a2b9-28da1a2f17dd` | Published. Form submitted (OA Signup) → tag `oa-subscriber` → "Welcome email" (`emails/welcome.html`, added Dec 6 after Paul approved the test) |
 | Workflow | OA - Tag The Strategic Operator subscribers | `26d2ad06-90e2-463e-894d-387ffe1d364d` | **Draft** (its filter used the removed field). Kept for when the publications launch |
 | Funnel | The Operator Advantage - All Skills | `AbA21x48wzH4QYXHwKFw` | Sales page for all 82 skills. On operatoradvantage.io, published |
-| Funnel step | All Skills (path `/all-skills`) | `5cfffaa0-e7b5-49b7-a8ff-907eb2e726a2` | One custom code element "All Skills Sales Page" holding the `skills/index.html` block. Live at https://operatoradvantage.io/all-skills |
+| Funnel step | All Skills (path `/all-skills`) | `5cfffaa0-e7b5-49b7-a8ff-907eb2e726a2` | One custom code element "All Skills Sales Page" holding the `skills/index.html` block. Live at https://operatoradvantage.io/all-skills. Dec 21: mobile hero made smaller (headline 26px, eyebrow 11px, lede 18px), re-pasted, published and checked live at iPhone size |
 | Page preview | All Skills | `WTdRwYkPUzFGqlj8n9nO` | https://api.marketingos.app/preview/WTdRwYkPUzFGqlj8n9nO |
 | Funnel step | Thank You (path `/all-skills-thank-you`) | `fbf8a84e-1b0a-4950-bd24-24b1ec794e3e` | One custom code element "All Skills Thank You" holding the `skills/thank-you.html` block. Live at https://operatoradvantage.io/all-skills-thank-you. Set by Paul as the Stripe payment link's after-payment redirect |
 | Page preview | Thank You | `WGdN7DiKqaEof9G5pU7e` | https://api.marketingos.app/preview/WGdN7DiKqaEof9G5pU7e |
