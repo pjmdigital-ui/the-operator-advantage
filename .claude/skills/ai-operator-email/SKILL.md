@@ -9,7 +9,7 @@ Paul sends one issue a week to the Todd Brown list. He supplies the copy. Your j
 
 ## Rules (from Paul, every issue)
 
-1. Send only from the Todd Brown list location in GoHighLevel (Todd Brown Inc., location ID in `docs/asset-ids.md`), to the same list as last week's issue ("All Openers" unless Paul says otherwise).
+1. Send only from the Todd Brown list location in GoHighLevel (Todd Brown Inc., location ID in `docs/asset-ids.md`), to everyone: Build segments, Smart list "All Openers" **OR** Tag "oa-subscriber", so new operatoradvantage.io signups who haven't opened an email yet still get it (Paul, Dec 20, 2026: "I want everyone to receive the email").
 2. Use the house format below: Code editor, 18px text, bold numbered steps, links on words, no bare URLs.
 3. Paste Paul's copy word for word.
 4. Sender name: **Paul Mascetta (Todd Brown's Partner)**. Sender email: **paul@marketingfunnelautomation.com**. GoHighLevel tends to switch these back to Todd Brown / support@, so check them right before every test and right before scheduling.
@@ -46,7 +46,7 @@ The location, list and sender are recorded in `docs/asset-ids.md` (rows "OA - Th
 
 1. Marketing > Emails > Create campaign > Blank > **Code editor**. Select all, delete, paste the HTML, save.
 2. Name it `OA - The AI Operator #N (<Mon D>)`.
-3. Send or schedule. Recipients: **Smart list "All Openers"** unless Paul names another list. Note the contact count; it should be close to last week's (6,560 on Dec 13, 2026). Stop and ask if it is far off.
+3. Send or schedule. Recipients: **Build segments**: row 1 Smart List is "All Openers", click **OR**, row 2 Tag is "oa-subscriber". Set Advanced Conditions to "Yes, include them". Check the OR is really an OR: switch to AND and the count drops to a handful (5 on Dec 20, 2026), switch back to OR and it must be at least the All Openers count (6,597 on Dec 20, 2026). Stop and ask if it is far off.
 4. Sender name `Paul Mascetta (Todd Brown's Partner)`, sender email `paul@marketingfunnelautomation.com`, plus Paul's subject and preview text. GoHighLevel tends to switch the sender back to "Todd Brown" / support@. Read all four fields back before every test and again right before scheduling.
 5. Save the draft.
 
