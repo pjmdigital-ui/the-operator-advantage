@@ -11,11 +11,15 @@ Format rules (see .claude/skills/ai-operator-email/SKILL.md):
   last ". ", "? ", "! " or ": ") becomes the link, ending with a period:
   "Get them here: URL" -> "<a>Get them here</a>."
 - Markdown links "[words](URL)" anywhere in a line keep those words as the link.
+- Last line added automatically: "Missed an issue? Read every past issue here." linking to
+  the archive (skipped if the copy already links to it).
 """
 import html, re, sys
 
 P = '<p style="font-family:Arial,sans-serif;font-size:18px;line-height:1.5;margin:0 0 16px 0;">'
 URL = r'(https?://\S+?)([.,)]?)$'
+ARCHIVE = 'https://operatoradvantage.io/ai-operator'
+ARCHIVE_LINE = f'Missed an issue? <a href="{ARCHIVE}">Read every past issue here</a>.'
 
 def link(href, text):
     return f'<a href="{href}">{text}</a>'
@@ -58,6 +62,8 @@ def main(src, dst):
         elif re.match(r'^\d+\.\s', l):
             c = f'<strong>{c}</strong>'
         out.append(P + c + '</p>')
+    if not any(ARCHIVE + '"' in o for o in out):
+        out.append(P + ARCHIVE_LINE + '</p>')
     open(dst, 'w', encoding='utf-8').write('<div style="max-width:640px;">' + '\n'.join(out) + '</div>')
 
 if __name__ == '__main__':

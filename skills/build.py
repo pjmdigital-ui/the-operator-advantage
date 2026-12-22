@@ -355,6 +355,8 @@ def issue_paras(fname):
     paras = [re.sub(r"\s+", " ", x).strip() for x in paras[1:]]
     out = []
     for x in paras:
+        if "operatoradvantage.io/ai-operator\"" in x:  # email-only archive footer
+            continue
         x = x.replace("<strong>", "<b>").replace("</strong>", "</b>")
         out.append(f"<p>{x}</p>")
     return out
@@ -413,3 +415,19 @@ for n, date, subj, fname in ISSUES:
            "", hero_for(f"THE AI OPERATOR · ISSUE #{n} · {date.upper()}", html.escape(subj),
                         "From The Operator Advantage newsletter, by Paul Mascetta."),
            body, ARCHIVE_FOOT, SUBSCRIBE)
+
+# The "catch up" email new subscribers get 2 days after signup (workflow
+# "OA - Back issues drip"). Rebuilt from ISSUES; paste it into the workflow's
+# "Archive email" step whenever an issue is added. The workflow editor rewrites
+# <p> styles, so the font sits on spans and blank <p><br></p> lines make the gaps.
+_S = '<span style="font-family:Arial,sans-serif;font-size:18px;">'
+_paras = ['<strong>The Operator Advantage</strong> | Catch up on past issues',
+          "Hey, it's Paul.",
+          "Since you just joined, you missed the first few issues of The AI Operator.",
+          "No problem. Every one of them is on the website, so you can read them whenever you like.",
+          '<a href="https://operatoradvantage.io/ai-operator">Read every past issue here</a>',
+          "Here's what's waiting for you:"]
+_paras += [f"<strong>Issue #{n}:</strong> {subj}" for n, date, subj, fname in ISSUES]
+_paras += ["New issues land every Sunday, and each one gets added to the archive.", "Talk soon,<br>Paul"]
+with open(os.path.join(HERE, "..", "emails", "drip-archive.html"), "w") as fh:
+    fh.write('<div style="max-width:640px;">' + '<p><br></p>'.join(f'<p>{_S}{x}</span></p>' for x in _paras) + '</div>\n')
