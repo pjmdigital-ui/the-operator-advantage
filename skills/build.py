@@ -334,3 +334,82 @@ render("privacy.html", "Privacy Policy | The Operator Advantage",
 render("terms.html", "Terms of Use | The Operator Advantage",
        "The terms for using The Operator Advantage site, newsletter and products.",
        *parse("terms.md"), '<a class="oa-link" href="/">Subscribe</a>')
+
+
+# ---------------------------------------------------------------- AI Operator archive
+# Index at /ai-operator, one page per issue at /ai-operator-<n>, built from the sent
+# email HTML in emails/. Add a new issue by adding a line to ISSUES.
+ISSUES = [  # (number, date, subject without the [The Operator Advantage] prefix, email file)
+    (1, "December 6, 2026", "6 things AI is running in my business right now", "2026-12-06-ai-operator-issue-1.html"),
+    (2, "December 13, 2026", "The upsell that didn't take more time", "2026-12-13-ai-operator-issue-2.html"),
+    (3, "December 20, 2026", "Four AI moves from this week (steal these)", "2026-12-20-ai-operator-issue-3.html"),
+]
+SUBSCRIBE = '<a class="oa-link" href="/">Subscribe free</a>'
+ARCHIVE_FOOT = ("Every Sunday, I show you what I'm actually doing with AI in my business, "
+                "so you can steal what works.")
+
+def issue_paras(fname):
+    """The issue's paragraphs, minus the email-only first line, styles stripped."""
+    src = open(os.path.join(HERE, "..", "emails", fname)).read()
+    paras = re.findall(r"<p[^>]*>(.*?)</p>", src, re.S)
+    paras = [re.sub(r"\s+", " ", x).strip() for x in paras[1:]]
+    out = []
+    for x in paras:
+        x = x.replace("<strong>", "<b>").replace("</strong>", "</b>")
+        out.append(f"<p>{x}</p>")
+    return out
+
+def headlines(fname):
+    src = open(os.path.join(HERE, "..", "emails", fname)).read()
+    return [re.sub(r"^\d+\.\s*", "", h) for h in re.findall(r"<strong>(\d+\.[^<]*)</strong>", src)]
+
+def subscribe_box(lead):
+    return ('<div class="oa-subbox">'
+            f'<h3>{lead}</h3>'
+            '<p>Every Sunday, one email: what I\'m actually doing with AI in my business, '
+            'the exact prompts, and what I\'d steal. Free.</p>'
+            '<p class="oa-cta"><a class="oa-btn" href="/">Get the next issue free</a></p></div>')
+
+archive_css = """
+.oa .oa-issues{list-style:none;margin:0;padding:0}
+.oa .oa-issues > li{margin:0 0 22px;padding:26px 28px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.oa .oa-issues small{display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);margin:0 0 8px}
+.oa .oa-issues h2{border:0!important;margin:0 0 12px!important;padding:0!important;font-size:clamp(20px,2.4vw,26px)!important;text-transform:none!important}
+.oa .oa-issues h2 a{text-decoration:none;color:var(--ink)}
+.oa .oa-issues ul{margin:0 0 14px;padding-left:20px;color:var(--ink-2);font-size:16.5px;line-height:1.55}
+.oa .oa-issues ul li{margin:0 0 6px}
+.oa .oa-issues .oa-read{font-weight:700;color:var(--cyan);text-decoration:none}
+.oa .oa-subbox{margin:48px 0 0;padding:30px 28px 8px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center}
+.oa .oa-subbox h3{margin:0 0 10px!important;text-transform:none!important;font-size:24px!important}
+.oa .oa-issue-nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:36px 0 0;padding-top:20px;border-top:1px solid var(--line);font-weight:600}
+.oa .oa-issue-nav a{color:var(--cyan);text-decoration:none}
+.oa .oa-letter a{color:var(--cyan)}
+"""
+extra_css = extra_css + archive_css
+
+def hero_for(eyebrow, h1, lede):
+    return [f'<div class="oa-eyebrow">{eyebrow}</div>', f'<h1>{h1}</h1>', f'<p class="oa-lede">{lede}</p>']
+
+items = []
+for n, date, subj, fname in sorted(ISSUES, reverse=True):
+    bullets = "".join(f"<li>{h}</li>" for h in headlines(fname))
+    items.append(f'<li><small>Issue #{n} · {date}</small><h2><a href="/ai-operator-{n}">{html.escape(subj)}</a></h2>'
+                 f'<ul>{bullets}</ul><a class="oa-read" href="/ai-operator-{n}">Read issue #{n} →</a></li>')
+render("ai-operator.html", "The AI Operator archive | The Operator Advantage",
+       "Every issue of The AI Operator: what Paul Mascetta is actually doing with AI in his business each week, with the prompts to steal it.",
+       "", hero_for("THE AI OPERATOR ARCHIVE", "Every Issue of The AI Operator",
+                    "What I'm actually doing with AI in my business each week, with the prompts, so you can steal what works."),
+       [f'<ul class="oa-issues">{"".join(items)}</ul>', subscribe_box("Get the next issue in your inbox")],
+       ARCHIVE_FOOT, SUBSCRIBE)
+
+nums = [i[0] for i in ISSUES]
+for n, date, subj, fname in ISSUES:
+    prev = f'<a href="/ai-operator-{n-1}">← Issue #{n-1}</a>' if n - 1 in nums else '<span></span>'
+    nxt = f'<a href="/ai-operator-{n+1}">Issue #{n+1} →</a>' if n + 1 in nums else '<a href="/ai-operator">All issues →</a>'
+    body = issue_paras(fname) + [subscribe_box("Want next Sunday's issue?"),
+           f'<div class="oa-issue-nav">{prev}<a href="/ai-operator">All issues</a>{nxt}</div>']
+    render(f"ai-operator-{n}.html", f"{subj} | The AI Operator #{n}",
+           f"The AI Operator, Issue #{n} ({date}): " + "; ".join(headlines(fname))[:150],
+           "", hero_for(f"THE AI OPERATOR · ISSUE #{n} · {date.upper()}", html.escape(subj),
+                        "From The Operator Advantage newsletter, by Paul Mascetta."),
+           body, ARCHIVE_FOOT, SUBSCRIBE)
