@@ -42,6 +42,10 @@ Form custom CSS is kept in `ghl/form.css`.
 | Email campaign (draft, superseded) | OA - The AI Operator #2 (Dec 13), plain-editor version | `6b1ecce735d591a12ca1c363` | First build in the plain editor. Paul preferred the Issue #1 format, so it was rebuilt as `6b1ecea735d591a12ca1e728`. Do not send this one |
 | Email campaign (draft) | OA - Welcome email (test draft) | `6b161850ad8f2a3294e1c03a` | Welcome email for new signups, `emails/welcome.html`. Used only to send the test to pjmdigital@gmail.com (Dec 6). Approved by Paul and added to the signup workflow on Dec 6 |
 | Funnel step | Terms (path `/terms`) | `39822923-ab86-4304-b588-f936e3987ed5` | Page `TEHZst9bEzcEQEybPioq`, in funnel "The Operator Advantage". Custom code element "Terms of Use" holding the `skills/terms.html` block. Live at https://operatoradvantage.io/terms |
+| Funnel step | AI Operator Archive (path `/ai-operator`) | `369f1f39-3f48-477a-b192-6f5eea653322` | Page `1hsh1ocdiKYK34wT8L5P`, in funnel "The Operator Advantage", cloned from Privacy. Custom code block from `skills/ai-operator.html` (built by `skills/build.py`, ISSUES list). Live at https://operatoradvantage.io/ai-operator, checked Dec 22 |
+| Funnel step | AI Operator Issue 1 (path `/ai-operator-1`) | `43104eef-40f2-4fe1-af99-6054c3890ba4` | Page `6UuYmAYQ9XmI5D7KAvfA`, `skills/ai-operator-1.html`. Live, checked Dec 22 |
+| Funnel step | AI Operator Issue 2 (path `/ai-operator-2`) | `b2f80742-d3bb-45bb-adb4-f4d63ca300ef` | Page `JmZthfMZvsnLTYNx96oy`, `skills/ai-operator-2.html`. Live, checked Dec 22 |
+| Funnel step | AI Operator Issue 3 (path `/ai-operator-3`) | `9a873ac9-7302-43b9-8194-28fc379d50d1` | Page `XaKDmTWbVaC2TOzpVkQ9`, `skills/ai-operator-3.html`. Live, checked Dec 22 |
 
 ## Members area: Skills Roadmap lessons (added Dec 7, 2026)
 
