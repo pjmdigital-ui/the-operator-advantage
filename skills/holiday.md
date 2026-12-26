@@ -6,9 +6,9 @@ Delivery: Operator Advantage AI Skills members area. Bonus access tag `holiday-b
 
 ---
 
-> **Holiday bonuses end Sunday, January 4 at 11:59 PM Eastern.** Already a buyer? You get them too.
+> **Limited-time offer: the holiday bonuses end Sunday, January 4 at 11:59 PM Eastern.** Already a buyer? You get them too.
 
-**THE OPERATOR ADVANTAGE HOLIDAY BONUS EVENT**
+**LIMITED-TIME OFFER: THE OPERATOR ADVANTAGE HOLIDAY BONUS EVENT**
 
 # Get Any Skill Package Before January 4 and I'll Add Four Brand-New Skill Sets, Free
 
@@ -21,11 +21,13 @@ Dear friend,
 
 The skills have really resonated with this list, so for the holidays I built four new skill sets, and I'm giving them away with every package.
 
-No discount codes, and no price changes. Pick the package you want, and the four new sets land in your members area next to it.
+No discount codes, and no price changes. Pick the package you want, and the four new sets land in your members area next to it. This is a limited-time offer, and it ends January 4.
 
-If you already bought, you don't have to do anything. The bonus sets are being added to your account, and I'll email you when they're there.
+If you already bought, you don't have to do anything. The bonus sets are already in your members area.
 
 ## Pick Your Package
+
+For a limited time, every package below comes with all four bonus sets.
 
 ### All Skills: Every Operator Advantage Skill, $297
 
@@ -45,7 +47,7 @@ The 13 skills that run your YouTube content engine: topic research, edits with z
 
 [ Get the Content Engine Skills Plus the Four Bonus Sets for $97 → ](https://buy.stripe.com/5kQ3cweptciy8HJ0Rs0ZW0f)
 
-## Your Holiday Bonuses: Four New Skill Sets
+## Your Limited-Time Holiday Bonuses: Four New Skill Sets
 
 ### Offer to Live in a Day (7 Skills)
 
@@ -96,9 +98,9 @@ Todd Brown's 21 pieces of sales-producing content, built into skills, so you nev
 
 ## Already Bought? You Get the Bonuses Too
 
-If you bought any Operator Advantage skill package before today, all four bonus sets are being added to your members area. Sign in the way you always do. I'll email you when they're ready.
+If you bought any Operator Advantage skill package before today, all four bonus sets are already in your members area. Sign in the way you always do.
 
-## When the Bonuses Go Away
+## This Is a Limited-Time Offer
 
 The holiday bonuses end Sunday, January 4 at 11:59 PM Eastern. After that, the E5 and Content Engine packages go back to their regular contents. All Skills keeps the four new sets for good, because All Skills always gets every new skill I release.
 
@@ -108,7 +110,7 @@ To your success,
 
 Paul Mascetta
 
-**P.S.** The prices don't change, so the only thing the deadline changes is the four bonus sets. Pick your package before Sunday night, January 4, and they're yours.
+**P.S.** This is a limited-time offer. The prices don't change, so the only thing the deadline changes is the four bonus sets. Pick your package before Sunday night, January 4, and they're yours.
 
 ---
 
