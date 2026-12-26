@@ -106,7 +106,7 @@ Members-area emails (Memberships > Client Portal > Settings > Email Settings > C
 - Issue #3 resend results (checked Dec 22): sent Dec 21, 2026 8:32 PM ET to 3,391 non-openers; 269 opened (7.9%), 6 clicked, 1 reply, 2 unsubscribed, 1 hard bounce, 0 spam. Original by then: 6,283 delivered, 3,017 opened, 192 clicked, 12 unsubscribed.
 - "What happened to Todd Brown?" results (checked Dec 22), date: delivered / opened / hard bounced. Warm-up: Nov 12: 1/1/0; Nov 13: 48/31/2; Nov 14: 101/67/1; Nov 15: 250/173/4; Nov 16: 501/300/12; Nov 17: 997/570/29; Nov 18: 994/597/28; Nov 19: 710/408/24. Unengaged batches: Nov 20: 983/173/34; Nov 21: 995/231/28; Nov 22: 1,014/290/24; Nov 23 AM: 1,060/280/32; Nov 23 PM: 1,518/291/67; Nov 24: 1,167/268/29. Total 10,339 delivered, 3,680 opened (36%), 314 hard bounces (3.0%), 41 unsubscribed, 2 spam. No send after Nov 24, so the Nov 25 tags (b6, b7, b8) were likely never sent.
 
-## Holiday Bonus Event (Dec 26, 2026 to Jan 4, 2027)
+## Holiday Bonus Event (Dec 26, 2026 to Thu Jan 1, 2027, 11:59 PM ET; earlier Jan 4 date was wrong)
 
 | Type | Name | ID | Notes |
 |---|---|---|---|
@@ -126,9 +126,10 @@ Each membership grant to an existing member sends the "Your Operator Advantage s
 
 Dec 26, 2026, 3:07 PM ET: tag `holiday-bonus-2026` was added to every buyer (24 All Skills owners plus the 1 E5-only buyer) from outside this session; the Holiday Bonuses workflow granted The Holiday Bonus Pack and each got an unlock email. 3:22 PM ET, at Paul's go: this session added `all-skills-update-2026-12` to the 23 other All Skills owners (Paul's contact was the test), granting Your December Skills Update (adds Content Engine) and a second unlock email. Launch email test re-sent to pjmdigital at 3:24 PM ET and arrived.
 
-Holiday promo email rule (Paul, Dec 26): early emails indirect (no offer pitch); direct offer emails only on the last three days (Jan 2, 3, 4). The direct launch campaign `6b30166c9c85c42dd4e4e6de` was **paused** Dec 26 3:47 PM ET before it sent; its copy is kept for the final three days.
+Holiday promo email rule (Paul, Dec 26): early emails indirect (no offer pitch); direct offer emails only on the last three days (Dec 30, 31, Jan 1). Page says "limited time only" with no date until Dec 30. The direct launch campaign `6b30166c9c85c42dd4e4e6de` was **paused** Dec 26 3:47 PM ET before it sent; its copy is kept for the final three days.
 
 | Email campaign | Holiday indirect #1 (rejected draft, do not send) "How I'm waking up a cold list" | `6b30288c18e8961eb7172b16` | Paul rejected it Dec 26: wrong direction and no link |
 | Email campaign | Holiday indirect #1 "Something special for the holidays" | `6b302b939c85c42dd4e74342` | Paul's wording: something special, all my Claude skills plus four unreleased sets, "Get the full scoop here" linking to /holiday. Preview "All my Claude skills, plus four sets I've never shared with anyone." Body `emails/2026-12-26-holiday-indirect-1.html`. Tests arrived Dec 26 (pjmdigital, plus paulmascetta at Paul's ask). Paul approved; scheduled Dec 26, 2026, 8:30 PM US/Eastern to All Openers OR `oa-subscriber` (6,612). Listed as "Untitled campaign name" |
 
 Holiday page Dec 26: "limited-time offer" added to the top bar and eyebrow and through the page (packages intro, bonuses heading, closing section, P.S.); buyer lines now say the bonus sets are already in members areas. Republished.
+Holiday page Dec 26 (later): every deadline date removed at Paul's instruction; page says "limited time only". Add the Jan 1 deadline on Dec 30. The paused direct email still says January 4 and must be rewritten before use. Remove the E5/Content Engine triggers from workflow `8325dfd6` after Jan 1, 11:59 PM ET.

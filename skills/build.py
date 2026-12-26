@@ -332,7 +332,7 @@ render("content-engine-thank-you.html", "You're in | The Operator Advantage Cont
        "How to get your Content Engine skills into Claude.",
        *parse("content-engine-thank-you.md"), f'<a class="oa-link" href="mailto:{SUPPORT}">Get help</a>')
 render("holiday.html", "Holiday Bonus Event | The Operator Advantage Skills",
-       "Get any Operator Advantage skill package at its regular price before January 4 and get four new skill sets free: Offer to Live in a Day, List Revival, Client Support and The Conversion Continuum.",
+       "Get any Operator Advantage skill package at its regular price for a limited time and get four new skill sets free: Offer to Live in a Day, List Revival, Client Support and The Conversion Continuum.",
        *parse("holiday.md"), f'<a class="oa-link" href="{CHECKOUT}">Get All Skills</a>')
 render("privacy.html", "Privacy Policy | The Operator Advantage",
        "How The Operator Advantage collects, uses and protects your information.",

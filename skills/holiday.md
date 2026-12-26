@@ -1,18 +1,18 @@
 # Holiday Bonus Event: Sales Letter
 
 Offer: every regular package at its regular price (All Skills $297, E5 Skills $97, Content Engine Skills $97). All Skills includes the four new sets permanently. E5 and Content Engine buyers before the deadline, and every past buyer of any package, also get them.
-Deadline: Sunday, January 4, 2027 at 11:59 PM Eastern. After that this page redirects to the All Skills page. All Skills keeps the four sets; E5 and Content Engine go back to no bonuses.
+Deadline: Thursday, January 1, 2027 at 11:59 PM Eastern (NOT shown on the page or in emails until the last three days; until then say "limited time only"). After that this page redirects to the All Skills page. All Skills keeps the four sets; E5 and Content Engine go back to no bonuses.
 Delivery: Operator Advantage AI Skills members area. Bonus access tag `holiday-bonus-2026`.
 
 ---
 
-> **Limited-time offer: the holiday bonuses end Sunday, January 4 at 11:59 PM Eastern.** Already a buyer? You get them too.
+> **Limited time only: four new skill sets free with any package.** Already a buyer? You get them too.
 
-**LIMITED-TIME OFFER: THE OPERATOR ADVANTAGE HOLIDAY BONUS EVENT**
+**LIMITED TIME ONLY: THE OPERATOR ADVANTAGE HOLIDAY BONUS EVENT**
 
-# Get Any Skill Package Before January 4 and I'll Add Four Brand-New Skill Sets, Free
+# Get Any Skill Package Now and I'll Add Four Brand-New Skill Sets, Free
 
-### Same prices as always. Every package bought before the deadline comes with Offer to Live in a Day, List Revival, Client Support and The Conversion Continuum. If you already own a package, they're yours too.
+### Same prices as always. For a limited time, every package comes with Offer to Live in a Day, List Revival, Client Support and The Conversion Continuum. If you already own a package, they're yours too.
 
 From the desk of Paul Mascetta
 Staten Island, New York
@@ -21,7 +21,7 @@ Dear friend,
 
 The skills have really resonated with this list, so for the holidays I built four new skill sets, and I'm giving them away with every package.
 
-No discount codes, and no price changes. Pick the package you want, and the four new sets land in your members area next to it. This is a limited-time offer, and it ends January 4.
+No discount codes, and no price changes. Pick the package you want, and the four new sets land in your members area next to it. This is a limited-time offer.
 
 If you already bought, you don't have to do anything. The bonus sets are already in your members area.
 
@@ -102,7 +102,7 @@ If you bought any Operator Advantage skill package before today, all four bonus 
 
 ## This Is a Limited-Time Offer
 
-The holiday bonuses end Sunday, January 4 at 11:59 PM Eastern. After that, the E5 and Content Engine packages go back to their regular contents. All Skills keeps the four new sets for good, because All Skills always gets every new skill I release.
+The holiday bonuses are here for a limited time only. When they end, the E5 and Content Engine packages go back to their regular contents. All Skills keeps the four new sets for good, because All Skills always gets every new skill I release.
 
 Anything you get before then is yours to keep. The bonus sets stay in your members area.
 
@@ -110,7 +110,7 @@ To your success,
 
 Paul Mascetta
 
-**P.S.** This is a limited-time offer. The prices don't change, so the only thing the deadline changes is the four bonus sets. Pick your package before Sunday night, January 4, and they're yours.
+**P.S.** This is a limited-time offer. The prices don't change, so the only thing that goes away is the four bonus sets. Pick your package while they're still here, and they're yours.
 
 ---
 
