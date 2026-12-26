@@ -81,9 +81,18 @@ Answer customer emails fast, in your voice, with replies ready to copy, paste an
 5. **Upset Customer Reply:** writes a calm, non-defensive reply that acknowledges the problem, fixes it and says what happens next.
 6. **Support Reply Library:** turns your past replies into a library of approved answers to your most common questions.
 
-### The Conversion Continuum
+### The Conversion Continuum (8 Skills)
 
-**[CONFIRM: skill list goes here once the Conversion Continuum set is built from Todd's material]**
+Todd Brown's 21 pieces of sales-producing content, built into skills, so you never run out of things to say on day four of a campaign. Used with Todd's permission.
+
+1. **Continuum Campaign Planner:** picks which of the 21 conversion chunks fit your offer and maps each one to a day and a format on a 10 to 14 day campaign calendar.
+2. **Emotional Chunks:** writes your Failure to Success story, your Discovery story and a Day in the Life story from your real experiences, so prospects believe the result is possible.
+3. **Educational Chunks:** writes teaching emails and videos that give real value and hold back the full how, so readers want your offer to get the whole result.
+4. **Comparative Chunks:** positions your method against the common approaches in your market with a fair comparison, not attacks on competitors.
+5. **Authority Chunks:** writes industry secrets, how-to-spot-bad-advice pieces and why-now pieces that make you the expert, using only real facts.
+6. **Clarification Chunks:** writes What It's Not, FAQ and objection pieces that clear the doubts that stop people from buying.
+7. **Proof Chunks:** turns your real customer results into case studies and writes common-mistakes pieces, without ever inventing a testimonial.
+8. **Urgency Chunks:** writes your closing pieces: an honest reframe of your offer's biggest drawback and a final what-you'll-miss message tied to a real deadline.
 
 ## Already Bought? You Get the Bonuses Too
 
