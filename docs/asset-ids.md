@@ -128,4 +128,5 @@ Dec 26, 2026, 3:07 PM ET: tag `holiday-bonus-2026` was added to every buyer (24 
 
 Holiday promo email rule (Paul, Dec 26): early emails indirect (no offer pitch); direct offer emails only on the last three days (Jan 2, 3, 4). The direct launch campaign `6b30166c9c85c42dd4e4e6de` was **paused** Dec 26 3:47 PM ET before it sent; its copy is kept for the final three days.
 
-| Email campaign | Holiday indirect #1 "How I'm waking up a cold list" | `6b30288c18e8961eb7172b16` | Preview "The ramp I used, and the batch that bounced 22%." Body `emails/2026-12-26-holiday-indirect-1.html`. Test arrived in pjmdigital Dec 26 3:51 PM ET. Not scheduled: waiting for Paul's go |
+| Email campaign | Holiday indirect #1 (rejected draft, do not send) "How I'm waking up a cold list" | `6b30288c18e8961eb7172b16` | Paul rejected it Dec 26: wrong direction and no link |
+| Email campaign | Holiday indirect #1 "Something special for the holidays" | `6b302b939c85c42dd4e74342` | Paul's wording: something special, all my Claude skills plus four unreleased sets, "Get the full scoop here" linking to /holiday. Preview "All my Claude skills, plus four sets I've never shared with anyone." Body `emails/2026-12-26-holiday-indirect-1.html`. Test arrived in pjmdigital Dec 26 4:04 PM ET. Not scheduled: waiting for Paul's go |
