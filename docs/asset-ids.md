@@ -125,3 +125,7 @@ Members-area emails (Memberships > Client Portal > Settings > Email Settings > C
 Each membership grant to an existing member sends the "Your Operator Advantage skills are unlocked" email, which names the offer ("<offer title> is now unlocked").
 
 Dec 26, 2026, 3:07 PM ET: tag `holiday-bonus-2026` was added to every buyer (24 All Skills owners plus the 1 E5-only buyer) from outside this session; the Holiday Bonuses workflow granted The Holiday Bonus Pack and each got an unlock email. 3:22 PM ET, at Paul's go: this session added `all-skills-update-2026-12` to the 23 other All Skills owners (Paul's contact was the test), granting Your December Skills Update (adds Content Engine) and a second unlock email. Launch email test re-sent to pjmdigital at 3:24 PM ET and arrived.
+
+Holiday promo email rule (Paul, Dec 26): early emails indirect (no offer pitch); direct offer emails only on the last three days (Jan 2, 3, 4). The direct launch campaign `6b30166c9c85c42dd4e4e6de` was **paused** Dec 26 3:47 PM ET before it sent; its copy is kept for the final three days.
+
+| Email campaign | Holiday indirect #1 "How I'm waking up a cold list" | `6b30288c18e8961eb7172b16` | Preview "The ramp I used, and the batch that bounced 22%." Body `emails/2026-12-26-holiday-indirect-1.html`. Test arrived in pjmdigital Dec 26 3:51 PM ET. Not scheduled: waiting for Paul's go |

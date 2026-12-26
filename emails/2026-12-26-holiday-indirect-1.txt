@@ -1,0 +1,19 @@
+The Operator Advantage | How I'm waking up a cold list
+Hey, it's Paul.
+When Todd handed me his list, a big part of it hadn't heard from anyone in a long time.
+If you email a cold list all at once, the inbox providers notice. Bounces and spam complaints pile up, and your emails start landing in spam for everyone, including your best readers.
+So I woke it up slowly, with AI watching the numbers.
+Here's what we did.
+1. Start tiny and ramp up.
+We sent to 1 person, then 50, 100, 250 and 500, then 1,000 a day. About 9,600 sends over two weeks.
+2. Read the results before every batch.
+After each batch, AI read the bounces and opens and told me whether to grow the next batch or hold it.
+3. Stop when the bounces jump.
+One batch bounced about 22%. That's a stop sign. Instead of pushing on, we paused that group so the addresses get checked before anyone mails them again.
+4. Move the people who open into your regular email.
+4,112 of those contacts have opened something. They now get this weekly email like everyone else.
+Steal this. Here's how to have AI do it for you.
+Give it your list export and your sending numbers, and ask it to build a batch schedule that starts at 50 a day, checks the bounce rate after every batch, and tells you when to stop.
+I spent part of the holidays turning this whole process into a set of Claude skills. More on that soon.
+Talk soon,
+Paul
