@@ -1,7 +1,7 @@
 # Holiday Bonus Event: Sales Letter
 
-Offer: every regular package at its regular price (All Skills $297, E5 Skills $97, Content Engine Skills $97). Anyone who buys before the deadline, and everyone who already bought, gets the four holiday bonus skill sets.
-Deadline: Sunday, January 4, 2027 at 11:59 PM Eastern. After that this page redirects to the All Skills page and the regular pages stay as they are.
+Offer: every regular package at its regular price (All Skills $297, E5 Skills $97, Content Engine Skills $97). All Skills includes the four new sets permanently. E5 and Content Engine buyers before the deadline, and every past buyer of any package, also get them.
+Deadline: Sunday, January 4, 2027 at 11:59 PM Eastern. After that this page redirects to the All Skills page. All Skills keeps the four sets; E5 and Content Engine go back to no bonuses.
 Delivery: Operator Advantage AI Skills members area. Bonus access tag `holiday-bonus-2026`.
 
 ---
@@ -100,7 +100,7 @@ If you bought any Operator Advantage skill package before today, all four bonus 
 
 ## When the Bonuses Go Away
 
-The holiday bonuses end Sunday, January 4 at 11:59 PM Eastern. After that, the packages stay at the same prices without the bonuses.
+The holiday bonuses end Sunday, January 4 at 11:59 PM Eastern. After that, the E5 and Content Engine packages go back to their regular contents. All Skills keeps the four new sets for good, because All Skills always gets every new skill I release.
 
 Anything you get before then is yours to keep. The bonus sets stay in your members area.
 
