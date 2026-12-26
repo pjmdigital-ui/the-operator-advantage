@@ -1,0 +1,107 @@
+# Holiday Bonus Event: Sales Letter
+
+Offer: every regular package at its regular price (All Skills $297, E5 Skills $97, Content Engine Skills $97). Anyone who buys before the deadline, and everyone who already bought, gets the four holiday bonus skill sets.
+Deadline: Sunday, January 4, 2027 at 11:59 PM Eastern. After that this page redirects to the All Skills page and the regular pages stay as they are.
+Delivery: Operator Advantage AI Skills members area. Bonus access tag `holiday-bonus-2026`.
+
+---
+
+> **Holiday bonuses end Sunday, January 4 at 11:59 PM Eastern.** Already a buyer? You get them too.
+
+**THE OPERATOR ADVANTAGE HOLIDAY BONUS EVENT**
+
+# Get Any Skill Package Before January 4 and I'll Add Four Brand-New Skill Sets, Free
+
+### Same prices as always. Every package bought before the deadline comes with Offer to Live in a Day, List Revival, Client Support and The Conversion Continuum. If you already own a package, they're yours too.
+
+From the desk of Paul Mascetta
+Staten Island, New York
+
+Dear friend,
+
+The skills have really resonated with this list, so for the holidays I built four new skill sets, and I'm giving them away with every package.
+
+No discount codes, and no price changes. Pick the package you want, and the four new sets land in your members area next to it.
+
+If you already bought, you don't have to do anything. The bonus sets are being added to your account, and I'll email you when they're there.
+
+## Pick Your Package
+
+### All Skills: Every Operator Advantage Skill, $297
+
+Every skill set I've built for marketing, copy, offers, funnels, courses, building in GoHighLevel and running a content engine, plus every new skill I release, for one payment.
+
+[ Get All Skills Plus the Four Bonus Sets for $297 → ](https://buy.stripe.com/4gM9AU6X15Ua7DF6bM0ZW0d)
+
+### E5 Skills, $97
+
+The 17 skills that build your whole E5 campaign with you, from research to scale, following Todd Brown's E5 Method.
+
+[ Get the E5 Skills Plus the Four Bonus Sets for $97 → ](https://buy.stripe.com/cNi3cw1CH2HYgab1Vw0ZW0e)
+
+### Content Engine Skills, $97
+
+The 13 skills that run your YouTube content engine: topic research, edits with zooms and B-roll, Shorts, carousels, Substack, Medium and blog posts.
+
+[ Get the Content Engine Skills Plus the Four Bonus Sets for $97 → ](https://buy.stripe.com/5kQ3cweptciy8HJ0Rs0ZW0f)
+
+## Your Holiday Bonuses: Four New Skill Sets
+
+### Offer to Live in a Day (7 Skills)
+
+Take an offer from idea to live, paid and delivered automatically in one day, with GoHighLevel and Stripe. It's the same process I used to launch the skill packages.
+
+1. **One-Day Launch Planner:** turns your offer idea into a one-day plan with the price, deliverables, the build order and a checklist that has a test for every step.
+2. **Membership Library Setup:** builds your GoHighLevel members area with a Start Here section, a lesson and download for every item, and a roadmap lesson that tells buyers which item to use first.
+3. **Launch Sales Page:** writes and builds a mobile-first sales page with a headline sized for phones, a full value stack and buy buttons that all go to the same checkout.
+4. **Checkout-to-Access Wiring:** connects your Stripe payment link to GoHighLevel so every buyer lands on your thank-you page, gets access from one workflow and receives exactly one login email, then proves it with a real test purchase.
+5. **Launch Thank-You Page:** writes and builds the page buyers see after paying, with clear access steps and where to start, every line matched to the product they bought.
+6. **Launch Emails:** writes your announcement, reminder, last-day and buyer welcome emails, keeps buyers out of the sales emails, and has you check a test of each in your own inbox first.
+7. **Launch-Day QA:** checks your whole launch before the first email goes out and gives you a go or no-go report.
+
+### List Revival (6 Skills)
+
+Start emailing an old, cold or inherited list again without wrecking your sender reputation, and turn the people who respond into regular readers and buyers.
+
+1. **List Health Audit:** sorts your list by when people last opened or clicked and where they came from, and tells you who gets mailed first, who waits and who never gets mailed.
+2. **Address Verification Plan:** tells you when to run your list through a verification service and what to remove, so bounces stay low.
+3. **Warm-Up Batch Scheduler:** builds a day-by-day sending plan that starts small with your most engaged contacts and grows only while bounces, complaints and unsubscribes stay under your limits.
+4. **Reintroduction Email Writer:** writes a story-led email that reminds people who you are and why they're hearing from you now, plus a follow-up with a new subject line for people who didn't open.
+5. **Warm-Up Results Reader:** reads each batch's results and gives you one clear next step: send a bigger batch, hold, pause and verify, or resend to non-openers.
+6. **Engaged Reader Handoff:** moves everyone who responded into your regular weekly email and retires the people who never respond.
+
+### Client Support (6 Skills)
+
+Answer customer emails fast, in your voice, with replies ready to copy, paste and send.
+
+1. **Support Reply Writer:** paste in any customer email and get a short, warm reply in your voice that answers what they actually need.
+2. **Access Problem Fixer:** works out why a buyer can't get in, walks you through the fix so they get exactly one access email, and writes the reply.
+3. **Refund and Duplicate Purchase Replies:** handles refunds, double charges and duplicate purchases using your own refund policy word for word.
+4. **Bounced Email Triage:** explains why an email bounced or never arrived, shows you how to fix it and resend once, and writes the note to the customer.
+5. **Upset Customer Reply:** writes a calm, non-defensive reply that acknowledges the problem, fixes it and says what happens next.
+6. **Support Reply Library:** turns your past replies into a library of approved answers to your most common questions.
+
+### The Conversion Continuum
+
+**[CONFIRM: skill list goes here once the Conversion Continuum set is built from Todd's material]**
+
+## Already Bought? You Get the Bonuses Too
+
+If you bought any Operator Advantage skill package before today, all four bonus sets are being added to your members area. Sign in the way you always do. I'll email you when they're ready.
+
+## When the Bonuses Go Away
+
+The holiday bonuses end Sunday, January 4 at 11:59 PM Eastern. After that, the packages stay at the same prices without the bonuses.
+
+Anything you get before then is yours to keep. The bonus sets stay in your members area.
+
+To your success,
+
+Paul Mascetta
+
+**P.S.** The prices don't change, so the only thing the deadline changes is the four bonus sets. Pick your package before Sunday night, January 4, and they're yours.
+
+---
+
+Questions? Email support@operatoradvantage.io
+The charge shows as PJM Digital Media Corp. on your statement.

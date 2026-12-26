@@ -126,6 +126,9 @@ def parse(name, checkout=None):
             price, _, note = today.partition(",")
             body.append(f'<div class="oa-total"><span>Regular price</span><s>{inline(regular)}</s></div>'
                         f'<div class="oa-today"><span>Your price today</span><b>{inline(price)}</b><small>{inline(note.strip())}</small></div></div>')
+        elif re.match(r"^\[ .+ \]\((https?://\S+)\)$", first):  # button with its own checkout link
+            mm = re.match(r"^\[ (.+) \]\((https?://\S+)\)$", first)
+            body.append(f'<p class="oa-cta"><a class="oa-btn" href="{mm.group(2)}">{inline(mm.group(1))}</a>{TRUST}</p>')
         elif first.startswith("[ ") and first.endswith(" ]"):
             body.append(f'<p class="oa-cta"><a class="oa-btn" href="{checkout}">{inline(first[2:-2])}</a>{TRUST}</p>')
         elif first.startswith("**[CONFIRM"):
@@ -328,6 +331,9 @@ render("content-engine.html", "The Operator Advantage Content Engine Skills | 13
 render("content-engine-thank-you.html", "You're in | The Operator Advantage Content Engine Skills",
        "How to get your Content Engine skills into Claude.",
        *parse("content-engine-thank-you.md"), f'<a class="oa-link" href="mailto:{SUPPORT}">Get help</a>')
+render("holiday.html", "Holiday Bonus Event | The Operator Advantage Skills",
+       "Get any Operator Advantage skill package at its regular price before January 4 and get four new skill sets free: Offer to Live in a Day, List Revival, Client Support and The Conversion Continuum.",
+       *parse("holiday.md"), f'<a class="oa-link" href="{CHECKOUT}">Get All Skills</a>')
 render("privacy.html", "Privacy Policy | The Operator Advantage",
        "How The Operator Advantage collects, uses and protects your information.",
        *parse("privacy.md"), '<a class="oa-link" href="/">Subscribe</a>')
