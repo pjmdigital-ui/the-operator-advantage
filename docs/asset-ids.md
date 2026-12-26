@@ -105,3 +105,21 @@ Members-area emails (Memberships > Client Portal > Settings > Email Settings > C
 - Warm contacts per November send tag (Dec 20 count): warmup d1-d7 = 26, 63, 161, 322, 636, 655, 479 (2,342); unengaged b1-b8 = 553, 535, 532, 542, 558, 531, 526, 2,728 (6,505). Total 8,847, so about 5,600 Warm contacts are in no November batch. b8 (2,728) is larger than any single November campaign (max 1,000 recipients), so part of it may never have been sent.
 - Issue #3 resend results (checked Dec 22): sent Dec 21, 2026 8:32 PM ET to 3,391 non-openers; 269 opened (7.9%), 6 clicked, 1 reply, 2 unsubscribed, 1 hard bounce, 0 spam. Original by then: 6,283 delivered, 3,017 opened, 192 clicked, 12 unsubscribed.
 - "What happened to Todd Brown?" results (checked Dec 22), date: delivered / opened / hard bounced. Warm-up: Nov 12: 1/1/0; Nov 13: 48/31/2; Nov 14: 101/67/1; Nov 15: 250/173/4; Nov 16: 501/300/12; Nov 17: 997/570/29; Nov 18: 994/597/28; Nov 19: 710/408/24. Unengaged batches: Nov 20: 983/173/34; Nov 21: 995/231/28; Nov 22: 1,014/290/24; Nov 23 AM: 1,060/280/32; Nov 23 PM: 1,518/291/67; Nov 24: 1,167/268/29. Total 10,339 delivered, 3,680 opened (36%), 314 hard bounces (3.0%), 41 unsubscribed, 2 spam. No send after Nov 24, so the Nov 25 tags (b6, b7, b8) were likely never sent.
+
+## Holiday Bonus Event (Dec 26, 2026 to Jan 4, 2027)
+
+| Type | Name | ID | Notes |
+|---|---|---|---|
+| Funnel step | Holiday Bonus Event, `/holiday` | `ec11bba2-e824-4dc4-9567-917b3416681a` | Funnel "The Operator Advantage". Page `tzytlJFyKbO1cypWuzFm`. Published Dec 26; SEO title set. Source `skills/holiday.md`. After Jan 4: redirect to the All Skills page |
+| Product | Offer to Live in a Day Skills | `c31545aa-4706-419f-a94f-b62cd04398cb` | Tag `launch-skills`, workflow `d02c81f0-06f5-43bd-89e4-df33fd6b65a8` |
+| Product | List Revival Skills | `61266ffa-a164-435f-8f7a-bbe74ac8d9b3` | Tag `list-revival-skills`, workflow `e6b93609-30d9-4560-b7ae-d60fdbc8733f` |
+| Product | Client Support Skills | `8391553e-96e1-4e13-a11b-43442aa8b82d` | Tag `support-skills`, workflow `575241ca-8829-4ba2-899d-180267b22558` |
+| Product | Conversion Continuum Skills | `c9e24b50-6365-481e-9a1e-bf382fe35f46` | Tag `continuum-skills`, workflow `32a81315-7a7c-4cb5-925a-0763fd1db683`. Method by Todd Brown, used with permission |
+| Offer | The Holiday Bonus Pack | `e97d922b-b5b7-4582-b8a6-2a8e53db331e` | The four new products |
+| Workflow | Holiday Bonuses 2026: Grant Library Access | `8325dfd6-99e8-4449-9eb8-c86b90ccd6c1` | Published. Triggers: tag `holiday-bonus-2026`, tag `e5-skills` ("E5 buyer"), tag `content-skills` ("Content Engine buyer") → grant The Holiday Bonus Pack. **After Jan 4 11:59 PM ET: delete the E5 buyer and Content Engine buyer triggers** |
+| Offer | Operator Advantage All Skills | `ad4dc92c-f714-4c94-ab62-06fa7ee9056b` | Now holds all 12 products (the four new sets join permanently, Paul Dec 26). Adding products to an offer does NOT give them to people who already hold it |
+| Offer | Your December Skills Update | `c625635e-3cf2-43fe-9266-5dde354db200` | Four new sets + Content Engine, for All Skills owners who bought before those were in All Skills |
+| Workflow | All Skills December 2026 Update: Grant Access | `09f0075e-39ef-422a-ad6a-67152091bd5f` | Published. Tag `all-skills-update-2026-12` → grant Your December Skills Update. Tested on Paul's contact Dec 26: unlock email arrived, library showed all 12 sets |
+| Email campaign | Holiday launch | `6b30166c9c85c42dd4e4e6de` | Subject "[The Operator Advantage] Four new Claude skill sets, free for the holidays". Preview "Same prices. Buy any skill package before January 4 and get four new skill sets free." Sender Paul Mascetta (Todd Brown's Partner) / paul@marketingfunnelautomation.com. Body `emails/2026-12-26-holiday-launch.html`. Test arrived in pjmdigital Dec 26. Not scheduled: waiting for Paul's go |
+
+Each membership grant to an existing member sends the "Your Operator Advantage skills are unlocked" email, which names the offer ("<offer title> is now unlocked").
