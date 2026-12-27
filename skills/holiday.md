@@ -19,7 +19,7 @@ Staten Island, New York
 
 Dear friend,
 
-The skills have really resonated with this list, so for the holidays I built four new skill sets, and I'm giving them away with every package.
+The skills have really resonated with you, so for the holidays I built four new skill sets, and I'm giving them away with every package.
 
 No discount codes, and no price changes. Pick the package you want, and the four new sets land in your members area next to it. This is a limited-time offer.
 
