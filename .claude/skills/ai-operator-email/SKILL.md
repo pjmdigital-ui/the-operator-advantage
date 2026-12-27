@@ -48,7 +48,7 @@ The location, list and sender are recorded in `docs/asset-ids.md` (rows "OA - Th
 
 1. Marketing > Emails > Create campaign > Blank > **Code editor**. Select all, delete, paste the HTML, save.
 2. Name it `OA - The AI Operator #N (<Mon D>)`.
-3. Send or schedule. Recipients: **Build segments**: row 1 Smart List is "All Openers", click **OR**, row 2 Tag is "oa-subscriber". Set Advanced Conditions to "Yes, include them". Check the OR is really an OR: switch to AND and the count drops to a handful (5 on Dec 20, 2026), switch back to OR and it must be at least the All Openers count (6,597 on Dec 20, 2026). Stop and ask if it is far off.
+3. Send or schedule. Recipients: **Build segments**: row 1 Smart List is "All Openers", click **OR**, row 2 Tag is "oa-subscriber". Click **Add more** for row 3: Tag **Is Not** "all-skills", joined with **AND** (Paul, Dec 27, 2026: don't mail All Skills buyers). The count must drop by the number of all-skills contacts (27 on Dec 27, 2026). Set Advanced Conditions to "Yes, include them". Check the OR is really an OR: switch to AND and the count drops to a handful (5 on Dec 20, 2026), switch back to OR and it must be at least the All Openers count (6,597 on Dec 20, 2026). Stop and ask if it is far off.
 4. Sender name `Paul Mascetta (Todd Brown's Partner)`, sender email `paul@marketingfunnelautomation.com`, plus Paul's subject and preview text. GoHighLevel tends to switch the sender back to "Todd Brown" / support@. Read all four fields back before every test and again right before scheduling.
 5. Save the draft.
 
