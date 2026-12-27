@@ -137,3 +137,6 @@ Holiday page Dec 26 (later): every deadline date removed at Paul's instruction; 
 | Email campaign | Holiday teaser #2 "In case you missed it" | `6b3128448449addca0c8caa0` | Preview "Every Claude skill I've built, plus four sets I've never shared." Link /holiday, no date. Body `emails/2026-12-27-holiday-teaser-2.html`. Test arrived in pjmdigital Dec 27 10:02 AM ET. Not scheduled: waiting for Paul's go |
 
 Holiday send schedule (Paul, Dec 27): 8:30 AM and 8:30 PM US/Eastern every day until Jan 1. The Dec 27 8:30 AM send was missed.
+
+| Email campaign | Holiday teaser #2 sent | `6b3128448449addca0c8caa0` | Sent now at Paul's go, Dec 27 10:19 AM ET, to All Openers OR `oa-subscriber` (6,613). |
+| Email campaign | OA - The AI Operator #4 (Dec 27) | `6b312d32ef708b28cf46fd2f` | Subject (option 1 of Paul's 3) "[The Operator Advantage] Four AI moves from this week (+ our holiday bonus)". Preview "Four things I worked on with AI this week, the exact prompts to steal them, and four free bonus skill sets for the holidays." Body `emails/2026-12-27-ai-operator-issue-4.html`. Tests to pjmdigital (arrived 10:23 AM ET) and paulmascetta. Not scheduled: waiting for Paul's go. Archive update (ISSUES line, /ai-operator-4 page, index, issue 3 next link, drip archive email) after the send. |
