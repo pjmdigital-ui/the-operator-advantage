@@ -133,3 +133,7 @@ Holiday promo email rule (Paul, Dec 26): early emails indirect (no offer pitch);
 
 Holiday page Dec 26: "limited-time offer" added to the top bar and eyebrow and through the page (packages intro, bonuses heading, closing section, P.S.); buyer lines now say the bonus sets are already in members areas. Republished.
 Holiday page Dec 26 (later): every deadline date removed at Paul's instruction; page says "limited time only". Add the Jan 1 deadline on Dec 30. The paused direct email still says January 4 and must be rewritten before use. Remove the E5/Content Engine triggers from workflow `8325dfd6` after Jan 1, 11:59 PM ET.
+
+| Email campaign | Holiday teaser #2 "In case you missed it" | `6b3128448449addca0c8caa0` | Preview "Every Claude skill I've built, plus four sets I've never shared." Link /holiday, no date. Body `emails/2026-12-27-holiday-teaser-2.html`. Test arrived in pjmdigital Dec 27 10:02 AM ET. Not scheduled: waiting for Paul's go |
+
+Holiday send schedule (Paul, Dec 27): 8:30 AM and 8:30 PM US/Eastern every day until Jan 1. The Dec 27 8:30 AM send was missed.
