@@ -61,6 +61,7 @@ The location, list and sender are recorded in `docs/asset-ids.md` (rows "OA - Th
 ## Schedule
 
 - After Paul's go: Schedule tab, Sunday 8:30 PM Eastern unless he says otherwise. Confirm the time zone shown is Eastern.
+- The AM/PM box defaults to the current half of the day. Scheduling in the morning leaves it on AM: open it (right of the time) and pick PM, then read it back before clicking Schedule.
 - Never send after 10:45 PM Eastern.
 - Read the sender fields and the recipient count once more before you confirm.
 
