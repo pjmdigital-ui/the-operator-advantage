@@ -19,7 +19,19 @@ Staten Island, New York
 
 Dear friend,
 
-The skills have really resonated with you, so for the holidays I built four new skill sets, and I'm giving them away with every package.
+2026 was the year I gained the most leverage in my business.
+
+We acquired customers, optimized our offers and ran multiple online businesses almost completely autonomously. The secret behind all of it was Claude skills.
+
+And in 2027, the businesses that succeed will be the ones using them more and more.
+
+Here's how it happened. Every time I caught myself explaining the same job to Claude twice, whether it was researching a market, writing a sales page, building a funnel in GoHighLevel or turning one video into a week of content, I turned that job into a skill. Now Claude follows the same tested process every time, and the work gets done without me standing over it.
+
+Those skills became The Operator Advantage library, and they've really resonated with you.
+
+This year also gave me four more jobs worth turning into skills: getting a new offer live fast, waking up cold email contacts without wrecking your sender reputation, answering customer support emails, and keeping a campaign going well past day three with Todd Brown's Conversion Continuum. I've never shared these with anyone before.
+
+So for the holidays, I'm giving all four sets away with every package.
 
 No discount codes, and no price changes. Pick the package you want, and the four new sets land in your members area next to it. This is a limited-time offer.
 
