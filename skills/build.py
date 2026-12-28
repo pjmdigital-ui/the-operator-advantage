@@ -349,6 +349,7 @@ ISSUES = [  # (number, date, subject without the [The Operator Advantage] prefix
     (1, "December 6, 2026", "6 things AI is running in my business right now", "2026-12-06-ai-operator-issue-1.html"),
     (2, "December 13, 2026", "The upsell that didn't take more time", "2026-12-13-ai-operator-issue-2.html"),
     (3, "December 20, 2026", "Four AI moves from this week (steal these)", "2026-12-20-ai-operator-issue-3.html"),
+    (4, "December 27, 2026", "Four AI moves from this week (+ our holiday bonus)", "2026-12-27-ai-operator-issue-4.html"),
 ]
 SUBSCRIBE = '<a class="oa-link" href="/">Subscribe free</a>'
 ARCHIVE_FOOT = ("Every Sunday, I show you what I'm actually doing with AI in my business, "

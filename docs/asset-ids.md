@@ -47,6 +47,7 @@ Form custom CSS is kept in `ghl/form.css`.
 | Funnel step | AI Operator Issue 1 (path `/ai-operator-1`) | `43104eef-40f2-4fe1-af99-6054c3890ba4` | Page `6UuYmAYQ9XmI5D7KAvfA`, `skills/ai-operator-1.html`. Live, checked Dec 22 |
 | Funnel step | AI Operator Issue 2 (path `/ai-operator-2`) | `b2f80742-d3bb-45bb-adb4-f4d63ca300ef` | Page `JmZthfMZvsnLTYNx96oy`, `skills/ai-operator-2.html`. Live, checked Dec 22 |
 | Funnel step | AI Operator Issue 3 (path `/ai-operator-3`) | `9a873ac9-7302-43b9-8194-28fc379d50d1` | Page `XaKDmTWbVaC2TOzpVkQ9`, `skills/ai-operator-3.html`. Live, checked Dec 22 |
+| Funnel step | AI Operator Issue 4 (path `/ai-operator-4`) | `d627f95b-fd36-4fad-b590-cd13df3248d9` | Page `vDkaQQqfdXU4AfXc88hZ`, `skills/ai-operator-4.html`. Cloned from Issue 3, published Dec 27; SEO title set. Index and Issue 3 pages republished with the Issue #4 entry and link. Checked in GHL preview (live site blocks this container) |
 
 ## Members area: Skills Roadmap lessons (added Dec 7, 2026)
 
@@ -142,3 +143,5 @@ Holiday send schedule (Paul, Dec 27): 8:30 AM and 8:30 PM US/Eastern every day u
 | Email campaign | OA - The AI Operator #4 (Dec 27) | `6b312d32ef708b28cf46fd2f` | Subject (option 1 of Paul's 3) "[The Operator Advantage] Four AI moves from this week (+ our holiday bonus)". Preview "Four things I worked on with AI this week, the exact prompts to steal them, and four free bonus skill sets for the holidays." Body `emails/2026-12-27-ai-operator-issue-4.html`. Tests to pjmdigital (arrived 10:23 and 10:33 AM ET) and paulmascetta. Scheduled at Paul's go for Dec 27, 2026, 8:30 PM US/Eastern (shows Dec 28 01:30 UTC) to All Openers OR `oa-subscriber` (6,613). Archive update (ISSUES line, /ai-operator-4 page, index, issue 3 next link, drip archive email) after the send. |
 
 Dec 27: Paul asked to exclude All Skills buyers from mailings. Issue #4 (`6b312d32ef708b28cf46fd2f`) now goes to (All Openers OR `oa-subscriber`) AND Tag Is Not `all-skills`: 6,586 contacts (27 all-skills contacts removed), still Dec 27 8:30 PM ET. Teaser #2 had already sent to the old segment. Use the same three rows for every later send.
+
+Issue #4 sent Dec 27, 8:35 PM ET (shows Dec 28 01:35 UTC). Archive updated Dec 27: /ai-operator-4 page, index, Issue 3 next link, and the "OA - Back issues drip" Archive email (lists Issue #4; workflow still published; test arrived in pjmdigital).
