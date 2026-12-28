@@ -146,4 +146,6 @@ Dec 27: Paul asked to exclude All Skills buyers from mailings. Issue #4 (`6b312d
 
 Issue #4 sent Dec 27, 8:35 PM ET (shows Dec 28 01:35 UTC). Archive updated Dec 27: /ai-operator-4 page, index, Issue 3 next link, and the "OA - Back issues drip" Archive email (lists Issue #4; workflow still published; test arrived in pjmdigital).
 
-| Email campaign | Holiday teaser #3 "The four I kept to myself" | `6b32942ede3c2cf3f8895c38` | Preview "A quick look at the four skill sets I've never shared." Link /holiday, no date. Body `emails/2026-12-28-holiday-teaser-3.html`. Tests to pjmdigital (arrived Dec 28 11:55 AM ET) and paulmascetta. Not scheduled: waiting for Paul's go. Segment must exclude `all-skills` |
+| Email campaign | Holiday teaser #3 (subject "[Inside] The 4 AI skills I've never shared", Paul's wording) | `6b32942ede3c2cf3f8895c38` | Preview "A quick look at the four skill sets I've never shared." Link /holiday, no date. Body `emails/2026-12-28-holiday-teaser-3.html`. Tests to pjmdigital (11:55 and 11:58 AM ET) and paulmascetta. Sent now at Paul's go, Dec 28 12:07 PM ET, to (All Openers OR `oa-subscriber`) AND Tag Is Not `all-skills`: 6,584 (31 all-skills contacts removed) |
+
+Promo subjects don't use the [The Operator Advantage] prefix (Paul, Dec 28); the weekly issue keeps it. all-skills tag count: 27 on Dec 27, 31 on Dec 28; the exclusion must drop the count by the live tag count.
