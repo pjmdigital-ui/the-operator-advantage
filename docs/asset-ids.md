@@ -145,3 +145,5 @@ Holiday send schedule (Paul, Dec 27): 8:30 AM and 8:30 PM US/Eastern every day u
 Dec 27: Paul asked to exclude All Skills buyers from mailings. Issue #4 (`6b312d32ef708b28cf46fd2f`) now goes to (All Openers OR `oa-subscriber`) AND Tag Is Not `all-skills`: 6,586 contacts (27 all-skills contacts removed), still Dec 27 8:30 PM ET. Teaser #2 had already sent to the old segment. Use the same three rows for every later send.
 
 Issue #4 sent Dec 27, 8:35 PM ET (shows Dec 28 01:35 UTC). Archive updated Dec 27: /ai-operator-4 page, index, Issue 3 next link, and the "OA - Back issues drip" Archive email (lists Issue #4; workflow still published; test arrived in pjmdigital).
+
+| Email campaign | Holiday teaser #3 "The four I kept to myself" | `6b32942ede3c2cf3f8895c38` | Preview "A quick look at the four skill sets I've never shared." Link /holiday, no date. Body `emails/2026-12-28-holiday-teaser-3.html`. Tests to pjmdigital (arrived Dec 28 11:55 AM ET) and paulmascetta. Not scheduled: waiting for Paul's go. Segment must exclude `all-skills` |
