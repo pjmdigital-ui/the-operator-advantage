@@ -47,17 +47,42 @@ For a limited time, every package below comes with all four bonus sets.
 
 Every skill set I've built for marketing, copy, offers, funnels, courses, building in GoHighLevel and running a content engine, plus every new skill I release, for one payment.
 
+What's included:
+
+- **The E5 Skills (17 skills):** take you from research to a finished, scaled campaign with Todd Brown's E5 Method.
+- **The Copy Skills (17 skills):** one skill for each piece of copy that sells, from the first hook to the last P.S.
+- **The WOMP Skills (16 skills):** built on the Weapons of Mass Persuasion framework and its five emotional levers.
+- **The Strategy Skills (14 skills):** decide what to say, to whom and what to fix, before you write a word.
+- **The Funnel Skills (5 skills):** fast, practical builds for the pages and links that bring in sales.
+- **The Builder Skills (7 skills):** GoHighLevel setups, email sends and the daily routine of working with Claude Code.
+- **The Course Skills (6 skills):** turn what you know into a book, a course and a community.
+- **The Content Engine Skills (13 skills):** run your YouTube channel, Shorts, carousels, Substack, Medium and blog.
+- **All four holiday bonus sets, for good:** All Skills gets every new skill I release.
+
 [ Get All Skills Plus the Four Bonus Sets for $297 → ](https://buy.stripe.com/4gM9AU6X15Ua7DF6bM0ZW0d)
 
 ### E5 Skills, $97
 
 The 17 skills that build your whole E5 campaign with you, from research to scale, following Todd Brown's E5 Method.
 
+What's included:
+
+- **Examine and Engineer (11 skills):** Research Genius, Primary Promise Genius, Unique Mechanism Genius, Mechanism Genius Builder, Marketing Argument Genius, Big Idea Genius, Headline Genius, Lead Genius, Lead-to-Mechanism Bridge, SIN Offer Genius and the full Examine + Engineer run.
+- **Execute (3 skills):** Funnel Builder, Email Sequences and Broadcast Emails.
+- **Evaluate, Enhance and Expand (3 skills):** launch a Minimum Viable Funnel and read the results, sharpen what's working, then scale it safely.
+
 [ Get the E5 Skills Plus the Four Bonus Sets for $97 → ](https://buy.stripe.com/cNi3cw1CH2HYgab1Vw0ZW0e)
 
 ### Content Engine Skills, $97
 
 The 13 skills that run your YouTube content engine: topic research, edits with zooms and B-roll, Shorts, carousels, Substack, Medium and blog posts.
+
+What's included:
+
+- **Plan and film (3 skills):** Content Engine Planner, YouTube Topic Research and Filming Cue Cards.
+- **Edit and publish long-form (4 skills):** Long-Form Edit With Zooms and B-Roll, YouTube Upload Package, Upload and Release Checks, and Faceless Long-Form Videos.
+- **Shorts and social (4 skills):** Shorts From Long-Form, Reaction Shorts, Shorts Posting Queue and Minimal Instagram Carousels.
+- **Written content (2 skills):** Daily Substack and Medium, and SEO Blog Posts.
 
 [ Get the Content Engine Skills Plus the Four Bonus Sets for $97 → ](https://buy.stripe.com/5kQ3cweptciy8HJ0Rs0ZW0f)
 
