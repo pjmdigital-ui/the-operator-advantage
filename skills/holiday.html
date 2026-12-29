@@ -210,7 +210,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .oa .oa-today{flex-wrap:wrap}
   .oa .oa-today b{font-size:32px}
 }
+.oa .oa-cd{font-weight:700;white-space:nowrap}
+.oa .oa-cdbox{margin:28px 0;padding:20px;border-radius:14px;background:#0b0b1f;color:#fff;text-align:center}
+.oa .oa-cdlabel{font-size:15px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.oa .oa-cdbig{font-family:Montserrat,Arial,sans-serif;font-size:34px;letter-spacing:.02em}
+@media(max-width:600px){.oa .oa-cdbig{font-size:26px}}
 </style>
+<script>
+(function(){function t(){var n=Date.now();document.querySelectorAll('.oa-cd').forEach(function(e){var d=new Date(e.getAttribute('data-end')).getTime()-n;if(d<=0){e.textContent='The holiday bonuses have ended.';return;}var s=Math.floor(d/1000),D=Math.floor(s/86400),H=Math.floor(s%86400/3600),M=Math.floor(s%3600/60),S=s%60;e.textContent=(D?D+'d ':'')+H+'h '+('0'+M).slice(-2)+'m '+('0'+S).slice(-2)+'s'+(e.classList.contains('oa-cdbig')?'':' left');});}t();setInterval(t,1000);})();
+</script>
 
 <div class="oa">
   <header class="oa-bar">
@@ -220,13 +228,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     </div>
   </header>
 
-  <div class="oa-banner"><div class="oa-wrap"><b>Limited time only: four new skill sets free with any package.</b> Already a buyer? You get them too.</div></div>
+  <div class="oa-banner"><div class="oa-wrap"><b>The holiday bonuses end Thursday, December 31 at midnight.</b> <span class="oa-cd" data-end="2027-01-01T08:00:00Z"></span></div></div>
 
   <section class="oa-hero">
     <div class="oa-wrap">
       <div class="oa-eyebrow">LIMITED TIME ONLY: THE OPERATOR ADVANTAGE HOLIDAY BONUS EVENT</div>
-      <h1>Get Any Skill Package Now and I'll Add Four Brand-New Skill Sets, Free</h1>
-      <p class="oa-lede">Same prices as always. For a limited time, every package comes with Offer to Live in a Day, List Revival, Client Support and The Conversion Continuum. If you already own a package, they're yours too.</p>
+      <h1>Get Any Skill Package Before December 31 and I'll Add Four Brand-New Skill Sets, Free</h1>
+      <p class="oa-lede">Same prices as always. Until Thursday, December 31 at midnight, every package comes with Offer to Live in a Day, List Revival, Client Support and The Conversion Continuum. If you already own a package, they're yours too.</p>
     </div>
   </section>
 
@@ -241,7 +249,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <p>Those skills became The Operator Advantage library, and they've really resonated with you.</p>
       <p>This year also gave me four more jobs worth turning into skills: getting a new offer live fast, waking up cold email contacts without wrecking your sender reputation, answering customer support emails, and keeping a campaign going well past day three with Todd Brown's Conversion Continuum. I've never shared these with anyone before.</p>
       <p>So for the holidays, I'm giving all four sets away with every package.</p>
-      <p>No discount codes, and no price changes. Pick the package you want, and the four new sets land in your members area next to it. This is a limited-time offer.</p>
+      <p>No discount codes, and no price changes. Pick the package you want, and the four new sets land in your members area next to it. This is a limited-time offer, and it ends Thursday, December 31 at midnight.</p>
+      <div class="oa-cdbox"><div class="oa-cdlabel">The holiday bonuses end in</div><div class="oa-cd oa-cdbig" data-end="2027-01-01T08:00:00Z"></div></div>
       <p>If you already bought, you don't have to do anything. The bonus sets are already in your members area.</p>
       <h2>Pick Your Package</h2>
       <p>For a limited time, every package below comes with all four bonus sets.</p>
@@ -270,11 +279,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <h2>Already Bought? You Get the Bonuses Too</h2>
       <p>If you bought any Operator Advantage skill package before today, all four bonus sets are already in your members area. Sign in the way you always do.</p>
       <h2>This Is a Limited-Time Offer</h2>
-      <p>The holiday bonuses are here for a limited time only. When they end, the E5 and Content Engine packages go back to their regular contents. All Skills keeps the four new sets for good, because All Skills always gets every new skill I release.</p>
+      <p>The holiday bonuses end Thursday, December 31 at midnight. After that, the E5 and Content Engine packages go back to their regular contents. All Skills keeps the four new sets for good, because All Skills always gets every new skill I release.</p>
       <p>Anything you get before then is yours to keep. The bonus sets stay in your members area.</p>
       <p>To your success,</p>
       <div class="oa-sig"><img class="oa-photo" src="https://files.leadconnectorhq.com/file/6b15fe10671301f3092dcc0d/paul-mascetta-headshot.jpg" alt="" width="64" height="64"><span>Paul Mascetta</span></div>
-      <p class="oa-ps"><b>P.S.</b> This is a limited-time offer. The prices don't change, so the only thing that goes away is the four bonus sets. Pick your package while they're still here, and they're yours.</p>
+      <p class="oa-ps"><b>P.S.</b> This is a limited-time offer. The prices don't change, so the only thing that goes away is the four bonus sets. Pick your package before midnight on Thursday, December 31, and they're yours.</p>
     </div>
   </section>
 
