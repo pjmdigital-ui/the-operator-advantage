@@ -150,4 +150,4 @@ Issue #4 sent Dec 27, 8:35 PM ET (shows Dec 28 01:35 UTC). Archive updated Dec 2
 
 Promo subjects don't use the [The Operator Advantage] prefix (Paul, Dec 28); the weekly issue keeps it. all-skills tag count: 27 on Dec 27, 31 on Dec 28; the exclusion must drop the count by the live tag count.
 
-| Email campaign | Holiday teaser #4 "[Inside] Why campaigns go quiet on day 4" | `6b330e43d96940e833af3acc` | Preview "The fix Todd Brown built, now a set of Claude skills." Link /holiday, no date. Body `emails/2026-12-29-holiday-teaser-4.html`. Tests to pjmdigital (arrived Dec 28 8:35 PM ET) and paulmascetta. Not sent: waiting for Paul's go. Segment must exclude `all-skills` |
+| Email campaign | Holiday teaser #4 "[Inside] Why campaigns go quiet on day 4" | `6b330e43d96940e833af3acc` | Preview "The fix Todd Brown built, now a set of Claude skills." Link /holiday, no date. Body `emails/2026-12-29-holiday-teaser-4.html`. Tests to pjmdigital (8:35 and 8:39 PM ET) and paulmascetta. Sent now at Paul's go, Dec 28 9:06 PM ET, to (All Openers OR `oa-subscriber`) AND Tag Is Not `all-skills` (31 removed) |
