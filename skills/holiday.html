@@ -214,7 +214,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .oa .oa-cdbox{margin:28px 0;padding:20px;border-radius:14px;background:#0b0b1f;color:#fff;text-align:center}
 .oa .oa-cdlabel{font-size:15px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
 .oa .oa-cdbig{font-family:Montserrat,Arial,sans-serif;font-size:34px;letter-spacing:.02em}
-@media(max-width:600px){.oa .oa-cdbig{font-size:26px}}
+.oa .oa-cdhero{margin:18px auto 26px;padding:18px 22px;max-width:560px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;text-align:center}
+.oa .oa-cdxl{font-size:48px;line-height:1.1}
+@media(max-width:600px){.oa .oa-cdbig{font-size:26px}.oa .oa-cdxl{font-size:36px}}
 </style>
 <script>
 (function(){function t(){var n=Date.now();document.querySelectorAll('.oa-cd').forEach(function(e){var d=new Date(e.getAttribute('data-end')).getTime()-n;if(d<=0){e.textContent='The holiday bonuses have ended.';return;}var s=Math.floor(d/1000),D=Math.floor(s/86400),H=Math.floor(s%86400/3600),M=Math.floor(s%3600/60),S=s%60;e.textContent=(D?D+'d ':'')+H+'h '+('0'+M).slice(-2)+'m '+('0'+S).slice(-2)+'s'+(e.classList.contains('oa-cdbig')?'':' left');});}t();setInterval(t,1000);})();
@@ -228,11 +230,12 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
     </div>
   </header>
 
-  <div class="oa-banner"><div class="oa-wrap"><b>The holiday bonuses end Thursday, December 31 at midnight.</b> <span class="oa-cd" data-end="2027-01-01T08:00:00Z"></span></div></div>
+  <div class="oa-banner"><div class="oa-wrap"><b>The holiday bonuses end Thursday, December 31 at midnight.</b></div></div>
 
   <section class="oa-hero">
     <div class="oa-wrap">
       <div class="oa-eyebrow">LIMITED TIME ONLY: THE OPERATOR ADVANTAGE HOLIDAY BONUS EVENT</div>
+      <div class="oa-cdhero"><div class="oa-cdlabel">The holiday bonuses end in</div><div class="oa-cd oa-cdbig oa-cdxl" data-end="2027-01-01T08:00:00Z"></div></div>
       <h1>Get Any Skill Package Before December 31 and I'll Add Four Brand-New Skill Sets, Free</h1>
       <p class="oa-lede">Same prices as always. Until Thursday, December 31 at midnight, every package comes with Offer to Live in a Day, List Revival, Client Support and The Conversion Continuum. If you already own a package, they're yours too.</p>
     </div>

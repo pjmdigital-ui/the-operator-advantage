@@ -338,12 +338,15 @@ render("holiday.html", "Holiday Bonus Event | The Operator Advantage Skills",
 _CD_END = "2027-01-01T08:00:00Z"  # Thu Dec 31, 2026, midnight Pacific
 _hp = os.path.join(HERE, "holiday.html"); _h = open(_hp).read()
 _h = _h.replace("CDTIMER", '<span class="oa-cd" data-end="%s"></span>' % _CD_END)
+_h = re.sub(r'(<div class="oa-eyebrow">[^<]*</div>)', r'\1\n      <div class="oa-cdhero"><div class="oa-cdlabel">The holiday bonuses end in</div><div class="oa-cd oa-cdbig oa-cdxl" data-end="%s"></div></div>' % _CD_END, _h, count=1)
 _h = re.sub(r"<p>\s*CDBLOCK\s*</p>", '<div class="oa-cdbox"><div class="oa-cdlabel">The holiday bonuses end in</div><div class="oa-cd oa-cdbig" data-end="%s"></div></div>' % _CD_END, _h)
 _h = _h.replace("</style>\n\n<div class=\"oa\">", """.oa .oa-cd{font-weight:700;white-space:nowrap}
 .oa .oa-cdbox{margin:28px 0;padding:20px;border-radius:14px;background:#0b0b1f;color:#fff;text-align:center}
 .oa .oa-cdlabel{font-size:15px;letter-spacing:.08em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
 .oa .oa-cdbig{font-family:Montserrat,Arial,sans-serif;font-size:34px;letter-spacing:.02em}
-@media(max-width:600px){.oa .oa-cdbig{font-size:26px}}
+.oa .oa-cdhero{margin:18px auto 26px;padding:18px 22px;max-width:560px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;text-align:center}
+.oa .oa-cdxl{font-size:48px;line-height:1.1}
+@media(max-width:600px){.oa .oa-cdbig{font-size:26px}.oa .oa-cdxl{font-size:36px}}
 </style>
 <script>
 (function(){function t(){var n=Date.now();document.querySelectorAll('.oa-cd').forEach(function(e){var d=new Date(e.getAttribute('data-end')).getTime()-n;if(d<=0){e.textContent='The holiday bonuses have ended.';return;}var s=Math.floor(d/1000),D=Math.floor(s/86400),H=Math.floor(s%86400/3600),M=Math.floor(s%3600/60),S=s%60;e.textContent=(D?D+'d ':'')+H+'h '+('0'+M).slice(-2)+'m '+('0'+S).slice(-2)+'s'+(e.classList.contains('oa-cdbig')?'':' left');});}t();setInterval(t,1000);})();

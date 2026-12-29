@@ -6,7 +6,7 @@ Delivery: Operator Advantage AI Skills members area. Bonus access tag `holiday-b
 
 ---
 
-> **The holiday bonuses end Thursday, December 31 at midnight.** CDTIMER
+> **The holiday bonuses end Thursday, December 31 at midnight.**
 
 **LIMITED TIME ONLY: THE OPERATOR ADVANTAGE HOLIDAY BONUS EVENT**
 
