@@ -338,20 +338,20 @@ render("holiday.html", "Holiday Bonus Event | The Operator Advantage Skills",
 _CD_END = "2027-01-01T08:00:00Z"  # Thu Dec 31, 2026, midnight Pacific
 _hp = os.path.join(HERE, "holiday.html"); _h = open(_hp).read()
 _h = _h.replace("CDTIMER", '<span class="oa-cd" data-end="%s"></span>' % _CD_END)
-_h = re.sub(r'(<div class="oa-eyebrow">[^<]*</div>)', r'\1\n      <div class="oa-cdhero"><div class="oa-cdlabel">This offer is closing down in</div><div class="oa-cd oa-cdbig oa-cdxl" data-end="%s"><div class="oa-cdu"><b data-u="d">0</b><small>Days</small></div><div class="oa-cdu"><b data-u="h">0</b><small>Hours</small></div><div class="oa-cdu"><b data-u="m">0</b><small>Minutes</small></div></div></div>' % _CD_END, _h, count=1)
-_h = re.sub(r"<p>\s*CDBLOCK\s*</p>", '<div class="oa-cdbox"><div class="oa-cdlabel">This offer is closing down in</div><div class="oa-cd oa-cdbig" data-end="%s"><div class="oa-cdu"><b data-u="d">0</b><small>Days</small></div><div class="oa-cdu"><b data-u="h">0</b><small>Hours</small></div><div class="oa-cdu"><b data-u="m">0</b><small>Minutes</small></div></div></div>' % _CD_END, _h)
+_h = re.sub(r'(<div class="oa-eyebrow">[^<]*</div>)', r'\1\n      <div class="oa-cdhero"><div class="oa-cdlabel">This offer is closing down in</div><div class="oa-cd oa-cdbig oa-cdxl" data-end="%s"><div class="oa-cdu"><b data-u="d">0</b><small>Days</small></div><div class="oa-cdu"><b data-u="h">0</b><small>Hours</small></div><div class="oa-cdu"><b data-u="m">0</b><small>Minutes</small></div><div class="oa-cdu"><b data-u="s">0</b><small>Seconds</small></div></div></div>' % _CD_END, _h, count=1)
+_h = re.sub(r"<p>\s*CDBLOCK\s*</p>", '<div class="oa-cdbox"><div class="oa-cdlabel">This offer is closing down in</div><div class="oa-cd oa-cdbig" data-end="%s"><div class="oa-cdu"><b data-u="d">0</b><small>Days</small></div><div class="oa-cdu"><b data-u="h">0</b><small>Hours</small></div><div class="oa-cdu"><b data-u="m">0</b><small>Minutes</small></div><div class="oa-cdu"><b data-u="s">0</b><small>Seconds</small></div></div></div>' % _CD_END, _h)
 _h = _h.replace("</style>\n\n<div class=\"oa\">", """.oa .oa-cdbox{margin:28px 0;padding:20px;border-radius:14px;background:#0b0b1f;color:#fff;text-align:center}
 .oa .oa-cdhero{margin:18px auto 26px;padding:18px 16px;max-width:520px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;text-align:center}
 .oa .oa-cdlabel{font-size:14px;letter-spacing:.04em;white-space:nowrap;text-transform:uppercase;opacity:.85;margin-bottom:12px}
 .oa .oa-cdbig{display:flex;justify-content:center;gap:12px}
-.oa .oa-cdu{flex:0 1 110px;min-width:0;display:flex;flex-direction:column;align-items:center}
+.oa .oa-cdu{flex:0 1 100px;min-width:0;display:flex;flex-direction:column;align-items:center}
 .oa .oa-cdu b{display:block;width:100%;box-sizing:border-box;padding:14px 4px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:44px;line-height:1}
 .oa .oa-cdu small{margin-top:8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .oa .oa-cdend{font-weight:700;font-size:20px}
-@media(max-width:600px){.oa .oa-cdlabel{font-size:12px;letter-spacing:.02em}.oa .oa-cdbig{gap:10px}.oa .oa-cdu b{font-size:36px;padding:12px 2px}}
+@media(max-width:600px){.oa .oa-cdlabel{font-size:12px;letter-spacing:.02em}.oa .oa-cdbig{gap:8px}.oa .oa-cdu b{font-size:30px;padding:12px 2px}.oa .oa-cdu small{font-size:11px;letter-spacing:.04em}}
 </style>
 <script>
-(function(){function t(){var n=Date.now();document.querySelectorAll('.oa-cd').forEach(function(e){var d=new Date(e.getAttribute('data-end')).getTime()-n;if(d<=0){e.innerHTML='<span class="oa-cdend">The holiday bonuses have ended.</span>';return;}var s=Math.floor(d/1000),v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60)};e.querySelectorAll('[data-u]').forEach(function(x){var k=x.getAttribute('data-u');x.textContent=k==='d'?v.d:('0'+v[k]).slice(-2);});});}t();setInterval(t,1000);})();
+(function(){function t(){var n=Date.now();document.querySelectorAll('.oa-cd').forEach(function(e){var d=new Date(e.getAttribute('data-end')).getTime()-n;if(d<=0){e.innerHTML='<span class="oa-cdend">The holiday bonuses have ended.</span>';return;}var s=Math.floor(d/1000),v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};e.querySelectorAll('[data-u]').forEach(function(x){var k=x.getAttribute('data-u');x.textContent=k==='d'?v.d:('0'+v[k]).slice(-2);});});}t();setInterval(t,1000);})();
 </script>
 
 <div class="oa">""", 1)
