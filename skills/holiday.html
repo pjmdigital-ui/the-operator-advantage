@@ -218,10 +218,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .oa .oa-cdu b{display:block;width:100%;box-sizing:border-box;padding:14px 4px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:44px;line-height:1}
 .oa .oa-cdu small{margin-top:8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .oa .oa-cdend{font-weight:700;font-size:20px}
+.oa .oa-closedbox{display:none}
+html.oa-closed .oa>*:not(.oa-bar):not(.oa-closedbox){display:none!important}
+html.oa-closed .oa .oa-closedbox{display:block;min-height:70vh}
+html.oa-closed .oa .oa-bar .oa-link{display:none}
 @media(max-width:600px){.oa .oa-cdlabel{font-size:12px;letter-spacing:.02em}.oa .oa-cdbig{gap:8px}.oa .oa-cdu b{font-size:30px;padding:12px 2px}.oa .oa-cdu small{font-size:11px;letter-spacing:.04em}}
 </style>
 <script>
-(function(){function t(){var n=Date.now();document.querySelectorAll('.oa-cd').forEach(function(e){var d=new Date(e.getAttribute('data-end')).getTime()-n;if(d<=0){e.innerHTML='<span class="oa-cdend">The holiday bonuses have ended.</span>';return;}var s=Math.floor(d/1000),v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};e.querySelectorAll('[data-u]').forEach(function(x){var k=x.getAttribute('data-u');x.textContent=k==='d'?v.d:('0'+v[k]).slice(-2);});});}t();setInterval(t,1000);})();
+(function(){var E=new Date('2027-01-01T08:00:00Z').getTime();function c(){document.documentElement.classList.add('oa-closed');}if(Date.now()>=E)c();function t(){var n=Date.now();if(n>=E)c();document.querySelectorAll('.oa-cd').forEach(function(e){var d=new Date(e.getAttribute('data-end')).getTime()-n;if(d<=0){e.innerHTML='<span class="oa-cdend">The holiday bonuses have ended.</span>';return;}var s=Math.floor(d/1000),v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};e.querySelectorAll('[data-u]').forEach(function(x){var k=x.getAttribute('data-u');x.textContent=k==='d'?v.d:('0'+v[k]).slice(-2);});});}t();setInterval(t,1000);})();
 </script>
 
 <div class="oa">
@@ -231,6 +235,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <a class="oa-link" href="https://buy.stripe.com/4gM9AU6X15Ua7DF6bM0ZW0d">Get All Skills</a>
     </div>
   </header>
+
+  <section class="oa-hero oa-closedbox">
+    <div class="oa-wrap">
+      <div class="oa-eyebrow">THE OPERATOR ADVANTAGE HOLIDAY BONUS EVENT</div>
+      <h1>This Offer Has Closed</h1>
+      <p class="oa-lede">The Holiday Bonus Event ended Thursday, December 31 at midnight. Thank you to everyone who joined. If you bought during the event, your four bonus skill sets are already in your members area.</p>
+      <p><a class="oa-btn" href="https://operatoradvantage.io/all-skills">See My Skill Packages &rarr;</a></p>
+    </div>
+  </section>
 
   <div class="oa-banner"><div class="oa-wrap"><b>The holiday bonuses end Thursday, December 31 at midnight.</b></div></div>
 
