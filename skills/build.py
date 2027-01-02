@@ -371,6 +371,71 @@ html.oa-closed .oa .oa-bar .oa-link{display:none}
 <div class="oa">""", 1)
 open(_hp, "w").write(_h)
 
+
+# ---------- Evergreen 3-day price timer (per visitor, Jan 2027) ----------
+# First visit to any of these pages starts one 3-day window (cookie + localStorage, shared across pages).
+# During the window: today's prices and the current Stripe links. After it: higher prices and the LATER links.
+# LATER links are Stripe payment links at the higher price on the SAME Stripe products (Paul creates them).
+EVERGREEN = [
+    # file, current price, later price, current link, later link (None until Paul sends it)
+    ("index.html", "$297", "$397", CHECKOUT, None),
+    ("e5.html", "$97", "$147", E5_CHECKOUT, None),
+    ("content-engine.html", "$97", "$147", CE_CHECKOUT, None),
+]
+_EG_CSS = """.oa .oa-cdhero{margin:18px auto 26px;padding:18px 16px;max-width:520px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;text-align:center}
+.oa .oa-cdlabel{font-size:14px;letter-spacing:.04em;white-space:nowrap;text-transform:uppercase;opacity:.85;margin-bottom:12px}
+.oa .oa-cdbig{display:flex;justify-content:center;gap:12px}
+.oa .oa-cdu{flex:0 1 100px;min-width:0;display:flex;flex-direction:column;align-items:center}
+.oa .oa-cdu b{display:block;width:100%;box-sizing:border-box;padding:14px 4px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:44px;line-height:1}
+.oa .oa-cdu small{margin-top:8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.oa .oa-cdnote{margin-top:12px;font-size:14px;opacity:.85}
+html.oa-eg-late .oa .oa-cdhero,html.oa-eg-late .oa .oa-eg-hide-late{display:none}
+.oa .oa-eg-show-late{display:none}
+html.oa-eg-late .oa .oa-eg-show-late{display:inline}
+@media(max-width:600px){.oa .oa-cdlabel{font-size:12px;letter-spacing:.02em}.oa .oa-cdbig{gap:8px}.oa .oa-cdu b{font-size:30px;padding:12px 2px}.oa .oa-cdu small{font-size:11px;letter-spacing:.04em}}
+"""
+_EG_JS = """<script>
+(function(){var K='oa_eg_deadline',D=72*3600*1000,now=Date.now(),dl=0;
+function rc(){var m=document.cookie.match(/(?:^|; )oa_eg_deadline=(\\d+)/);return m?+m[1]:0;}
+try{dl=rc()||+(localStorage.getItem(K)||0);}catch(e){dl=rc();}
+var q=location.search.match(/[?&]oadl=(\\d{13})/);if(q){var u=+q[1];if(!dl||u<dl)dl=u;}
+if(!dl){dl=now+D;}
+var exp=new Date(dl+400*86400000).toUTCString();document.cookie=K+'='+dl+'; expires='+exp+'; path=/; SameSite=Lax';try{localStorage.setItem(K,String(dl));}catch(e){}
+window.OA_EG_DEADLINE=dl;
+function late(){var h=document.documentElement;if(h.classList.contains('oa-eg-late'))return;h.classList.add('oa-eg-late');
+document.querySelectorAll('.oa-px').forEach(function(e){e.textContent=e.getAttribute('data-later');});
+document.querySelectorAll('a[data-later]').forEach(function(a){a.href=a.getAttribute('data-later');});}
+function tick(){var d=dl-Date.now();if(d<=0){late();return;}var s=Math.floor(d/1000),v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+document.querySelectorAll('.oa-cdhero [data-u]').forEach(function(x){var k=x.getAttribute('data-u');x.textContent=k==='d'?v.d:('0'+v[k]).slice(-2);});}
+function go(){tick();setInterval(tick,1000);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
+</script>
+"""
+def _evergreen(fname, cur, later, link, later_link):
+    fp = os.path.join(HERE, fname); h = open(fp).read()
+    a = h.index('<div class="oa">'); z = h.rindex('OA:END')
+    body = h[a:z]
+    body = body.replace('<span class="oa-val">%s</span>' % cur, '<span class="oa-val">\x00</span>')
+    body = re.sub(re.escape(cur) + r'(?! value)', '<span class="oa-px" data-later="%s">%s</span>' % (later, cur), body)
+    if fname == "e5.html":
+        body = body.replace('<div class="oa-total">', '<div class="oa-total oa-eg-hide-late">', 1)
+        body = body.replace('one payment, introductory price', 'one payment<span class="oa-eg-hide-late">, introductory price</span>')
+        body = body.replace('The E5 Skills will sell for $147. Right now, one payment', '<span class="oa-eg-hide-late">The E5 Skills will sell for $147. Right now, one</span><span class="oa-eg-show-late">One</span> payment')
+    body = body.replace('\x00', cur)
+    if later_link:
+        body = body.replace('href="%s"' % link, 'href="%s" data-later="%s"' % (link, later_link))
+    box = ('<div class="oa-cdhero"><div class="oa-cdlabel">Your price goes up in</div><div class="oa-cd oa-cdbig">'
+           '<div class="oa-cdu"><b data-u="d">3</b><small>Days</small></div><div class="oa-cdu"><b data-u="h">00</b><small>Hours</small></div>'
+           '<div class="oa-cdu"><b data-u="m">00</b><small>Minutes</small></div><div class="oa-cdu"><b data-u="s">00</b><small>Seconds</small></div></div>'
+           '<div class="oa-cdnote">Your price today: %s. After the timer ends: %s.</div></div>' % (cur, later))
+    body, n = re.subn(r'(<div class="oa-eyebrow">[^<]*</div>)', lambda m: m.group(1) + '\n      ' + box, body, count=1)
+    assert n == 1, fname + ": no eyebrow"
+    h = h[:a] + body + h[z:]
+    h = h.replace('</style>\n\n<div class="oa">', _EG_CSS + '</style>\n' + _EG_JS + '\n<div class="oa">', 1)
+    open(fp, "w").write(h)
+    print("evergreen timer:", fname, "later link" if later_link else "NO LATER LINK YET (do not publish)")
+for _e in EVERGREEN: _evergreen(*_e)
+
 render("privacy.html", "Privacy Policy | The Operator Advantage",
        "How The Operator Advantage collects, uses and protects your information.",
        *parse("privacy.md"), '<a class="oa-link" href="/">Subscribe</a>')

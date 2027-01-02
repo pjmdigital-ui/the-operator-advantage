@@ -210,7 +210,34 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   .oa .oa-today{flex-wrap:wrap}
   .oa .oa-today b{font-size:32px}
 }
+.oa .oa-cdhero{margin:18px auto 26px;padding:18px 16px;max-width:520px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);color:#fff;text-align:center}
+.oa .oa-cdlabel{font-size:14px;letter-spacing:.04em;white-space:nowrap;text-transform:uppercase;opacity:.85;margin-bottom:12px}
+.oa .oa-cdbig{display:flex;justify-content:center;gap:12px}
+.oa .oa-cdu{flex:0 1 100px;min-width:0;display:flex;flex-direction:column;align-items:center}
+.oa .oa-cdu b{display:block;width:100%;box-sizing:border-box;padding:14px 4px;border-radius:12px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:44px;line-height:1}
+.oa .oa-cdu small{margin-top:8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.oa .oa-cdnote{margin-top:12px;font-size:14px;opacity:.85}
+html.oa-eg-late .oa .oa-cdhero,html.oa-eg-late .oa .oa-eg-hide-late{display:none}
+.oa .oa-eg-show-late{display:none}
+html.oa-eg-late .oa .oa-eg-show-late{display:inline}
+@media(max-width:600px){.oa .oa-cdlabel{font-size:12px;letter-spacing:.02em}.oa .oa-cdbig{gap:8px}.oa .oa-cdu b{font-size:30px;padding:12px 2px}.oa .oa-cdu small{font-size:11px;letter-spacing:.04em}}
 </style>
+<script>
+(function(){var K='oa_eg_deadline',D=72*3600*1000,now=Date.now(),dl=0;
+function rc(){var m=document.cookie.match(/(?:^|; )oa_eg_deadline=(\d+)/);return m?+m[1]:0;}
+try{dl=rc()||+(localStorage.getItem(K)||0);}catch(e){dl=rc();}
+var q=location.search.match(/[?&]oadl=(\d{13})/);if(q){var u=+q[1];if(!dl||u<dl)dl=u;}
+if(!dl){dl=now+D;}
+var exp=new Date(dl+400*86400000).toUTCString();document.cookie=K+'='+dl+'; expires='+exp+'; path=/; SameSite=Lax';try{localStorage.setItem(K,String(dl));}catch(e){}
+window.OA_EG_DEADLINE=dl;
+function late(){var h=document.documentElement;if(h.classList.contains('oa-eg-late'))return;h.classList.add('oa-eg-late');
+document.querySelectorAll('.oa-px').forEach(function(e){e.textContent=e.getAttribute('data-later');});
+document.querySelectorAll('a[data-later]').forEach(function(a){a.href=a.getAttribute('data-later');});}
+function tick(){var d=dl-Date.now();if(d<=0){late();return;}var s=Math.floor(d/1000),v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+document.querySelectorAll('.oa-cdhero [data-u]').forEach(function(x){var k=x.getAttribute('data-u');x.textContent=k==='d'?v.d:('0'+v[k]).slice(-2);});}
+function go(){tick();setInterval(tick,1000);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
+</script>
 
 <div class="oa">
   <header class="oa-bar">
@@ -225,6 +252,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <section class="oa-hero">
     <div class="oa-wrap">
       <div class="oa-eyebrow">TURN CLAUDE INTO YOUR CONTENT TEAM</div>
+      <div class="oa-cdhero"><div class="oa-cdlabel">Your price goes up in</div><div class="oa-cd oa-cdbig"><div class="oa-cdu"><b data-u="d">3</b><small>Days</small></div><div class="oa-cdu"><b data-u="h">00</b><small>Hours</small></div><div class="oa-cdu"><b data-u="m">00</b><small>Minutes</small></div><div class="oa-cdu"><b data-u="s">00</b><small>Seconds</small></div></div><div class="oa-cdnote">Your price today: $97. After the timer ends: $147.</div></div>
       <h1 class="oa-long">These 13 Skills Make You Omnipresent on YouTube, Instagram, TikTok, Substack, Medium and Your Blog, With Almost No Extra Work</h1>
       <p class="oa-lede">Built for creators, coaches, experts and agencies who run a YouTube channel. Install the skills once. Claude plans your videos from what people search for, edits them with zooms and B-roll, cuts the Shorts, makes the carousels and writes your Substack, Medium and blog posts.</p>
     </div>
@@ -264,8 +292,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <ol class="oa-ol"><li><b>Get instant access.</b> After checkout you get your login to the Operator Advantage AI Skills members area by email.</li><li><b>Add the skills to Claude.</b> A short lesson in the Start Here section shows you how. In Claude Code, you download one file that holds all 13 skills. On claude.ai, you upload each skill's file in Settings.</li><li><b>Ask for what you want.</b> Say "find my next video topics" or "cut Shorts from this video," and Claude uses the right skill. Each lesson also gives you a starter prompt to use word for word.</li></ol>
       <h2>Here's Everything You Get</h2>
       <div class="oa-stackbox"><ul class="oa-stack"><li><span class="oa-item"><b>Plan:</b> Content Engine Planner, YouTube Topic Research and Filming Cue Cards</span><span class="oa-val"></span></li><li><span class="oa-item"><b>Produce:</b> Long-Form Edit With Zooms and B-Roll, YouTube Upload Package, Upload and Release Checks, and Faceless Long-Form Videos</span><span class="oa-val"></span></li><li><span class="oa-item"><b>Distribute:</b> Shorts From Long-Form, Reaction Shorts, Shorts Posting Queue and Minimal Instagram Carousels</span><span class="oa-val"></span></li><li><span class="oa-item"><b>Write:</b> Daily Substack and Medium, and SEO Blog Posts</span><span class="oa-val"></span></li><li><span class="oa-item"><b>Setup guides</b> for the YouTube, Instagram and WordPress connections</span><span class="oa-val"></span></li><li><span class="oa-item"><b>Every improvement</b> to these 13 skills, delivered in the members area</span><span class="oa-val"></span></li><li><span class="oa-item"><b>Every new Content Engine skill</b> I add to the set, at no extra cost</span><span class="oa-val"></span></li></ul></div>
-      <p>Your price: $97, one payment</p>
-      <p class="oa-cta"><a class="oa-btn" href="https://buy.stripe.com/5kQ3cweptciy8HJ0Rs0ZW0f">Yes, Give Me the 13 Content Engine Skills for $97 →</a><span class="oa-trust"><span class="oa-secure"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><rect x="1" y="6.5" width="11" height="8" rx="1.6" fill="currentColor"/><path d="M3.5 6.5V4.5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Secure checkout powered by Stripe</span><span class="oa-cards" aria-label="We accept Visa, Mastercard, American Express and Discover"><svg viewBox="0 0 38 24" width="38" height="24"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d6d4e4"/><text x="19" y="16.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="900" font-style="italic" fill="#1a1f71">VISA</text></svg><svg viewBox="0 0 38 24" width="38" height="24"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d6d4e4"/><circle cx="15.5" cy="12" r="6.5" fill="#eb001b"/><circle cx="22.5" cy="12" r="6.5" fill="#f79e1b"/><path d="M19 6.5a6.5 6.5 0 0 1 0 11a6.5 6.5 0 0 1 0-11z" fill="#ff5f00"/></svg><svg viewBox="0 0 38 24" width="38" height="24"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#2e77bc" stroke="#2e77bc"/><text x="19" y="15.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="900" fill="#fff">AMEX</text></svg><svg viewBox="0 0 38 24" width="38" height="24"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d6d4e4"/><text x="17" y="15" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.4" font-weight="700" fill="#231f20">DISC<tspan fill="#f58220">O</tspan>VER</text></svg></span></span></p>
+      <p>Your price: <span class="oa-px" data-later="$147">$97</span>, one payment</p>
+      <p class="oa-cta"><a class="oa-btn" href="https://buy.stripe.com/5kQ3cweptciy8HJ0Rs0ZW0f">Yes, Give Me the 13 Content Engine Skills for <span class="oa-px" data-later="$147">$97</span> →</a><span class="oa-trust"><span class="oa-secure"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><rect x="1" y="6.5" width="11" height="8" rx="1.6" fill="currentColor"/><path d="M3.5 6.5V4.5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Secure checkout powered by Stripe</span><span class="oa-cards" aria-label="We accept Visa, Mastercard, American Express and Discover"><svg viewBox="0 0 38 24" width="38" height="24"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d6d4e4"/><text x="19" y="16.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="900" font-style="italic" fill="#1a1f71">VISA</text></svg><svg viewBox="0 0 38 24" width="38" height="24"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d6d4e4"/><circle cx="15.5" cy="12" r="6.5" fill="#eb001b"/><circle cx="22.5" cy="12" r="6.5" fill="#f79e1b"/><path d="M19 6.5a6.5 6.5 0 0 1 0 11a6.5 6.5 0 0 1 0-11z" fill="#ff5f00"/></svg><svg viewBox="0 0 38 24" width="38" height="24"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#2e77bc" stroke="#2e77bc"/><text x="19" y="15.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="900" fill="#fff">AMEX</text></svg><svg viewBox="0 0 38 24" width="38" height="24"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d6d4e4"/><text x="17" y="15" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.4" font-weight="700" fill="#231f20">DISC<tspan fill="#f58220">O</tspan>VER</text></svg></span></span></p>
       <h2>You Have Two Choices</h2>
       <p>You can keep posting when you find the time, or hire a team to do it for you.</p>
       <p>Or you can install the 13 Content Engine Skills and let Claude run the engine with you: research, edit, Shorts, carousels and articles, on the same system, every week.</p>
@@ -273,7 +301,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <p class="oa-cta"><a class="oa-btn" href="https://buy.stripe.com/5kQ3cweptciy8HJ0Rs0ZW0f">Get Instant Access to the 13 Content Engine Skills →</a><span class="oa-trust"><span class="oa-secure"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><rect x="1" y="6.5" width="11" height="8" rx="1.6" fill="currentColor"/><path d="M3.5 6.5V4.5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Secure checkout powered by Stripe</span><span class="oa-cards" aria-label="We accept Visa, Mastercard, American Express and Discover"><svg viewBox="0 0 38 24" width="38" height="24"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d6d4e4"/><text x="19" y="16.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="900" font-style="italic" fill="#1a1f71">VISA</text></svg><svg viewBox="0 0 38 24" width="38" height="24"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d6d4e4"/><circle cx="15.5" cy="12" r="6.5" fill="#eb001b"/><circle cx="22.5" cy="12" r="6.5" fill="#f79e1b"/><path d="M19 6.5a6.5 6.5 0 0 1 0 11a6.5 6.5 0 0 1 0-11z" fill="#ff5f00"/></svg><svg viewBox="0 0 38 24" width="38" height="24"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#2e77bc" stroke="#2e77bc"/><text x="19" y="15.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="900" fill="#fff">AMEX</text></svg><svg viewBox="0 0 38 24" width="38" height="24"><rect x=".5" y=".5" width="37" height="23" rx="3.5" fill="#fff" stroke="#d6d4e4"/><text x="17" y="15" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.4" font-weight="700" fill="#231f20">DISC<tspan fill="#f58220">O</tspan>VER</text></svg></span></span></p>
       <p>To your success,</p>
       <div class="oa-sig"><img class="oa-photo" src="https://files.leadconnectorhq.com/file/6b15fe10671301f3092dcc0d/paul-mascetta-headshot.jpg" alt="" width="64" height="64"><span>Paul Mascetta</span></div>
-      <p class="oa-ps"><b>P.S.</b> One payment of $97 gets you all 13 skills, from topic research to the last blog post, plus every improvement I make to them and every new Content Engine skill I add.</p>
+      <p class="oa-ps"><b>P.S.</b> One payment of <span class="oa-px" data-later="$147">$97</span> gets you all 13 skills, from topic research to the last blog post, plus every improvement I make to them and every new Content Engine skill I add.</p>
     </div>
   </section>
 
