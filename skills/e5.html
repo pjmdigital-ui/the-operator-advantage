@@ -226,7 +226,7 @@ html.oa-eg-late .oa .oa-eg-show-late{display:inline}
 (function(){var K='oa_eg_deadline',D=72*3600*1000,now=Date.now(),dl=0;
 function rc(){var m=document.cookie.match(/(?:^|; )oa_eg_deadline=(\d+)/);return m?+m[1]:0;}
 try{dl=rc()||+(localStorage.getItem(K)||0);}catch(e){dl=rc();}
-var q=location.search.match(/[?&]oadl=(\d{13})/);if(q){var u=+q[1];if(!dl||u<dl)dl=u;}
+try{var st=new URLSearchParams(location.search).get('oastart');var u=st?Date.parse(st):NaN;if(u>1.7e12){u+=D;if(!dl||u<dl)dl=u;}}catch(e){}
 if(!dl){dl=now+D;}
 var exp=new Date(dl+400*86400000).toUTCString();document.cookie=K+'='+dl+'; expires='+exp+'; path=/; SameSite=Lax';try{localStorage.setItem(K,String(dl));}catch(e){}
 window.OA_EG_DEADLINE=dl;
